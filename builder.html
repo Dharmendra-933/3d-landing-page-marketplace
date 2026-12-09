@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>Build Your Website | AMJAM Solutions</title>
+<link rel="icon" href="assets/amjam-logo.png">
+<meta name="description" content="Fill in your business details, see a live preview of your 3D website and order it in minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--a:#0b63b0;--b:#00a3dc;--bg:#f5f6fb;--card:#fff;--text:#14142b;--muted:#5f5f7a;--line:rgba(20,20,60,.12);--soft:rgba(20,20,60,.04);--ok:#15803d;--err:#b91c1c;--on:#fff;--shadow:0 14px 44px -22px rgba(30,30,80,.3)}
+  :root[data-theme="dark"]{--a:#3b9bff;--b:#00d4ff;--bg:#07070d;--card:#11111c;--text:#f0f0f7;--muted:#9c9cb6;--line:rgba(255,255,255,.1);--soft:rgba(255,255,255,.05);--ok:#4ade80;--err:#f87171;--on:#07070d;--shadow:none}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  button,input,select,textarea{font-family:inherit}
+  a{color:inherit}
+  em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .wrap{max-width:1080px;margin:auto;padding:0 18px}
+  header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+  .logo{font-weight:800;font-size:1.15rem;display:flex;gap:10px;align-items:center;text-decoration:none}
+  .logo b{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#fff}
+  .theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--text);cursor:pointer;font-size:1rem}
+  h1{font-size:clamp(1.9rem,4.4vw,2.8rem);letter-spacing:-.5px;line-height:1.15}
+  .lead{color:var(--muted);margin:8px 0 22px}
+  /* stepper */
+  .steps{display:flex;gap:8px;margin-bottom:22px;overflow-x:auto}
+  .steps button{flex:1;min-width:120px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;font-size:.88rem;cursor:pointer;text-align:left}
+  .steps button i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:.8rem;flex-shrink:0}
+  .steps button.on{color:var(--text);border-color:var(--a)}
+  .steps button.on i,.steps button.done i{background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+  .steps button:disabled{cursor:not-allowed;opacity:.6}
+  .panel{display:none}.panel.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .card h2{font-size:1.1rem;margin-bottom:4px}
+  .hint{color:var(--muted);font-size:.86rem;margin-bottom:14px}
+  label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+  input,select,textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:.94rem;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 15%,transparent)}
+  select option{background:var(--card);color:var(--text)}
+  textarea{resize:vertical;min-height:70px}
+  input[type=color]{padding:3px;height:44px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .full{grid-column:1/-1}
+  .req::after{content:" *";color:var(--err)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .plan{position:relative;padding:18px;border-radius:16px;border:2px solid var(--line);background:var(--soft);cursor:pointer;transition:.2s}
+  .plan:hover{border-color:color-mix(in srgb,var(--a) 50%,transparent)}
+  .plan.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 8%,var(--card))}
+  .plan b{display:block;font-size:1.05rem}
+  .plan .pr{font-size:1.6rem;font-weight:800;margin:4px 0}
+  .plan small{color:var(--muted);font-size:.8rem;display:block}
+  .plan .pop{position:absolute;top:-10px;right:12px;padding:2px 10px;border-radius:20px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;font-size:.68rem;font-weight:800}
+  .svc{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-bottom:8px}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .swatches button{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:13px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:700;font-size:.96rem;cursor:pointer;text-decoration:none}
+  .btn.main{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border:0}
+  .btn.wa{background:#25d366;color:#fff;border:0}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap}
+  .msg{font-size:.88rem;font-weight:600;margin-top:10px;min-height:1.2em}
+  .msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+  /* preview */
+  .pv-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .pv-bar .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .pv-bar .seg button{padding:9px 14px;border:0;background:var(--card);color:var(--muted);font-weight:700;cursor:pointer}
+  .pv-bar .seg button.on{background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
+  .frame{width:100%;height:min(78vh,760px);border:1px solid var(--line);border-radius:18px;background:#fff;display:block;margin:auto;transition:width .3s;box-shadow:var(--shadow)}
+  .frame.mobile{width:390px;max-width:100%}
+  .note{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#f59e0b 12%,var(--card));border:1px dashed #f59e0b;font-size:.88rem;margin-bottom:14px}
+  /* payment */
+  .sum{display:grid;gap:8px}
+  .sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .sum span{color:var(--muted)}
+  .sum .tot{font-size:1.15rem;font-weight:800;border:0}
+  .paymode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .paymode label{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;border:2px solid var(--line);cursor:pointer;color:var(--text);font-size:.92rem;margin:0}
+  .paymode input{width:auto;accent-color:var(--a)}
+  .paymode label:has(input:checked){border-color:var(--a);background:color-mix(in srgb,var(--a) 8%,var(--card))}
+  .pay{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #qr{padding:10px;background:#fff;border-radius:14px;line-height:0}
+  .pay-btns{display:grid;gap:10px;flex:1;min-width:220px}
+  @media(hover:none){#qr{display:none}}
+  .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .thumb{position:relative;width:92px;height:92px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb.logo img{object-fit:contain;background:#fff}
+  .thumb small{position:absolute;left:4px;bottom:4px;padding:1px 6px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-size:.64rem;font-weight:700}
+  .thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:.8rem;line-height:1}
+  .thumb.busy::after{content:"Uploading…";position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.7);color:#111;font-size:.7rem;font-weight:800}
+  .coupon{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:14px}
+  .coupon .msg{grid-column:1/-1;margin:0;min-height:0}
+  .coupon[hidden]{display:none}
+  .ok-box{text-align:center;padding:30px 20px}
+  .ok-box .big{font-size:3rem}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 50px}
+  @media(max-width:700px){#payGrid{grid-template-columns:1fr!important}.plans{grid-template-columns:1fr}.svc{grid-template-columns:1fr}.paymode{grid-template-columns:1fr}.steps button span{display:none}.steps button{min-width:0;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="logo brandlogo" href="index.html"><img src="assets/amjam-logo.png" alt="AMJAM Solutions logo" style="height:40px;width:auto"><span>AMJAM <em style="font-style:normal;color:var(--b)">SOLUTIONS</em></span></a><button class="theme-btn" id="themeBtn" aria-label="Switch light / dark theme">&#127769;</button></header>
+  <h1>Build Your <em>Website</em> in 5 Minutes</h1>
+  <p class="lead">Fill in your details, see your website live, and order it. We deliver in 24–72 hours.</p>
+
+  <nav class="steps" id="steps">
+    <button type="button" data-s="0" class="on"><i>1</i><span>Plan & Business</span></button>
+    <button type="button" data-s="1" disabled><i>2</i><span>Your Details</span></button>
+    <button type="button" data-s="2" disabled><i>3</i><span>Preview</span></button>
+    <button type="button" data-s="3" disabled><i>4</i><span>Payment</span></button>
+  </nav>
+
+  <!-- STEP 1 -->
+  <section class="panel on" id="p0">
+    <div class="card">
+      <h2>What's your business?</h2>
+      <p class="hint">Pick the closest type. Your website starts from that design.</p>
+      <select id="cat" aria-label="Business type"></select>
+    </div>
+    <div class="card">
+      <h2>Choose your plan</h2>
+      <p class="hint">Domain & hosting charges are extra. You can upgrade later.</p>
+      <div class="plans" id="plans"></div>
+      <p style="margin-top:12px;font-size:.86rem"><a href="index.html#pricing" target="_blank">Compare plans & view demos ↗</a></p>
+    </div>
+    <div class="nav"><span></span><button class="btn main" type="button" data-go="1">Next: Your Details →</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel" id="p1">
+    <div class="card">
+      <h2>Business details</h2>
+      <div class="grid">
+        <div><label class="req">Business name</label><input id="f_brand" maxlength="40" placeholder="e.g. Sharma Dental Care"></div>
+        <div><label>Logo emoji (optional)</label><input id="f_emoji" maxlength="4" placeholder="e.g. 🦷"></div>
+        <div class="full"><label>Main headline</label><input id="f_title" maxlength="60" placeholder="e.g. Your Perfect Smile Starts"></div>
+        <div><label>Highlighted words (coloured)</label><input id="f_highlight" maxlength="30" placeholder="e.g. Here"></div>
+        <div><label>Main button text</label><input id="f_cta" maxlength="24" placeholder="e.g. Book Appointment"></div>
+        <div class="full"><label>Short description (1–2 lines)</label><textarea id="f_sub" maxlength="220" placeholder="What do you offer and why should customers choose you?"></textarea></div>
+        <div class="full"><label>About your business</label><textarea id="f_about" maxlength="400" placeholder="A few lines about your story, experience and quality"></textarea></div>
+        <div class="full"><label>Current offer (optional, shown at the top)</label><input id="f_offer" maxlength="90" placeholder="e.g. Flat 20% off on your first visit"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>More about your business (optional)</h2>
+      <p class="hint">These fill the stats, "Why Choose Us" and footer on your website. Leave empty to keep the sample.</p>
+      <div class="grid">
+        <div><label>Years in business</label><input id="f_years" maxlength="6" placeholder="e.g. 10+"></div>
+        <div><label>Google rating</label><input id="f_rating" maxlength="4" inputmode="decimal" placeholder="e.g. 4.8"></div>
+        <div><label>Happy customers</label><input id="f_customers" maxlength="10" placeholder="e.g. 2000+"></div>
+        <div><label>Instagram page link</label><input id="f_instagram" maxlength="120" placeholder="https://instagram.com/yourpage"></div>
+        <div><label>Facebook page link</label><input id="f_facebook" maxlength="120" placeholder="https://facebook.com/yourpage"></div>
+        <div class="full"><label>Your 4 key highlights (comma separated)</label><input id="f_points" maxlength="160" placeholder="e.g. Free parking, Certified experts, Home service, Easy EMI"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Your services</h2>
+      <p class="hint">Up to 6. Empty rows keep the sample service.</p>
+      <div id="svcList"></div>
+    </div>
+    <div class="card">
+      <h2>Logo & photos (optional)</h2>
+      <p class="hint">Add your logo and up to 4 photos of your shop, work or products. You'll see them in the preview right away.</p>
+      <div class="grid">
+        <div><label for="f_logoFile">Logo</label><input type="file" id="f_logoFile" accept="image/*"></div>
+        <div><label for="f_photoFiles">Photos (up to 4)</label><input type="file" id="f_photoFiles" accept="image/*" multiple></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="msg" id="upMsg"></p>
+    </div>
+    <div class="card">
+      <h2>Contact details</h2>
+      <div class="grid">
+        <div><label class="req">Phone number</label><input id="f_phone" type="tel" inputmode="tel" placeholder="98765 43210"></div>
+        <div><label class="req">WhatsApp number (for enquiries)</label><input id="f_whatsapp" type="tel" inputmode="tel" placeholder="98765 43210"></div>
+        <div><label>Email</label><input id="f_email" type="email" placeholder="you@business.com"></div>
+        <div><label class="req">City</label><input id="f_city" placeholder="e.g. Jaipur"></div>
+        <div class="full"><label>Full address (for the map)</label><input id="f_address" placeholder="Shop no., street, area, city"></div>
+        <div class="full"><label>Timings (optional)</label><input id="f_hours" placeholder="e.g. Mon–Sat 10 AM – 8 PM, Sunday closed"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Look & feel</h2>
+      <div class="grid">
+        <div><label>Brand colour 1</label><input type="color" id="f_c1"></div>
+        <div><label>Brand colour 2</label><input type="color" id="f_c2"></div>
+        <div><label>Design style</label><select id="f_style"><option value="">Recommended for my business</option><option value="elegant">Elegant (dots, uppercase buttons)</option><option value="bold">Bold (CAPITAL headings)</option><option value="friendly">Friendly (3D press buttons)</option><option value="modern">Modern (grid background)</option></select></div>
+      </div>
+      <div class="swatches" id="swatches" aria-label="Colour presets"></div>
+    </div>
+    <div class="nav"><button class="btn" type="button" data-go="0">← Back</button><button class="btn main" type="button" data-go="2">👁 See My Website →</button></div>
+    <p class="msg err" id="m1"></p>
+    <p class="hint" style="margin-top:6px">By continuing, you agree that we may contact you on WhatsApp / phone about your website.</p>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel" id="p2">
+    <div class="note">👁 This is a <b>live preview</b> of your website. Photos, reviews and numbers are samples for now. Send your real photos & logo on WhatsApp after ordering and we'll add them.</div>
+    <div class="pv-bar">
+      <div class="seg"><button type="button" class="on" data-dev="desktop">🖥 Desktop</button><button type="button" data-dev="mobile">📱 Mobile</button></div>
+      <button class="btn" type="button" id="openFull">↗ Open full screen</button>
+      <span style="flex:1"></span>
+      <button class="btn" type="button" data-go="1">✏️ Edit Details</button>
+    </div>
+    <iframe class="frame" id="frame" title="Website preview"></iframe>
+    <div class="nav" style="margin-top:16px"><button class="btn" type="button" data-go="1">← Edit</button><button class="btn main" type="button" data-go="3">Looks Great → Order Now</button></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="panel" id="p3">
+    <div class="grid" style="grid-template-columns:1fr 1.1fr;align-items:start" id="payGrid">
+      <div class="card">
+        <h2>Order summary</h2>
+        <div class="sum" id="sum"></div>
+        <p class="hint" style="margin-top:12px">+ Domain & hosting charges are extra. Delivery after payment confirmation.</p>
+      </div>
+      <div class="card">
+        <h2>Payment</h2>
+        <div class="paymode" id="paymode">
+          <label><input type="radio" name="pm" value="full" checked> Pay full amount</label>
+          <label><input type="radio" name="pm" value="half"> Pay 50% advance now</label>
+        </div>
+        <div class="coupon" id="couponBox" hidden>
+          <input id="f_coupon" placeholder="Have a coupon code?" aria-label="Coupon code" autocomplete="off">
+          <button class="btn" type="button" id="applyCoupon">Apply</button>
+          <p class="msg" id="couponMsg"></p>
+        </div>
+        <div id="payArea"></div>
+        <div style="margin-top:16px;display:grid;gap:10px">
+          <div id="refWrap"><label>UPI transaction ID / UTR (after paying)</label><input id="f_ref" inputmode="numeric" maxlength="30" placeholder="12-digit number from your UPI app"></div>
+          <div><label>Anything else? (optional)</label><textarea id="f_notes" maxlength="400" placeholder="Domain name you want, deadline, special requests…"></textarea></div>
+          <button class="btn wa" type="button" id="sendOrder">💬 Send My Order on WhatsApp</button>
+          <p class="msg" id="m3"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p4">
+    <div class="card ok-box"><div class="big">🎉</div><h2 style="font-size:1.5rem;margin:10px 0">Order sent!</h2>
+      <p class="hint">Your order has opened in WhatsApp. Press <b>send</b> there. We'll confirm your payment and start building. Send your <b>logo and photos</b> in the same chat.</p>
+      <div class="nav" style="justify-content:center"><a class="btn" href="index.html">← Back to home</a><button class="btn" type="button" data-go="3">Send again</button></div></div>
+  </section>
+</div>
+<footer>© <span id="yr"></span> <a href="https://amjamsolutions.com/" target="_blank" rel="noopener"><b>AMJAM Solutions</b></a> · Domain & hosting charges will be extra</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ====== YOUR SETTINGS (filled in by build.ps1) ====== */
+const SELLER = { whatsapp: "918278455190", sheet: "", upi: "", payLink: "", name: "AMJAM Solutions" };
+const UPLOAD = { cloud: "", preset: "" };   // Cloudinary (optional): photos are uploaded and sent with the order
+const COUPONS = {};
+const CATS = [
+    { key: "restaurant", label: "Restaurant & Cafe", emoji: "🍽️", brand: "Spice Garden", la: "#ea580c", lb: "#d97706", group: "Food & Drinks", style: "friendly", n: 1, isNew: false, tags: "" },
+    { key: "gym", label: "Gym & Fitness", emoji: "💪", brand: "IronFit Gym", la: "#16a34a", lb: "#0891b2", group: "Fitness & Sports", style: "bold", n: 2, isNew: false, tags: "" },
+    { key: "clinic", label: "Clinic & Healthcare", emoji: "🩺", brand: "CarePlus Clinic", la: "#0284c7", lb: "#0d9488", group: "Health & Wellness", style: "modern", n: 3, isNew: false, tags: "" },
+    { key: "realestate", label: "Real Estate", emoji: "🏡", brand: "Prime Estates", la: "#b8860b", lb: "#92400e", group: "Real Estate & Construction", style: "modern", n: 4, isNew: false, tags: "" },
+    { key: "salon", label: "Salon & Spa", emoji: "💇", brand: "Glow Studio", la: "#db2777", lb: "#9333ea", group: "Beauty & Fashion", style: "elegant", n: 5, isNew: false, tags: "" },
+    { key: "agency", label: "Digital Agency & IT", emoji: "🚀", brand: "PixelCraft Digital", la: "#6d28d9", lb: "#0891b2", group: "Business & Finance", style: "modern", n: 6, isNew: false, tags: "" },
+    { key: "education", label: "Coaching & Education", emoji: "🎓", brand: "BrightPath Academy", la: "#2563eb", lb: "#ca8a04", group: "Education & Coaching", style: "modern", n: 7, isNew: false, tags: "" },
+    { key: "retail", label: "Retail & Fashion Store", emoji: "🛍️", brand: "Urban Cart", la: "#e11d48", lb: "#ea580c", group: "Products & Shops", style: "modern", n: 8, isNew: false, tags: "" },
+    { key: "photography", label: "Photography Studio", emoji: "📸", brand: "Lens & Light Studio", la: "#b45309", lb: "#be185d", group: "Creators & Personal Brands", style: "elegant", n: 9, isNew: false, tags: "" },
+    { key: "hotel", label: "Hotel & Travel", emoji: "🏨", brand: "The Grand Stay", la: "#a16207", lb: "#0369a1", group: "Travel & Hospitality", style: "elegant", n: 10, isNew: false, tags: "" },
+    { key: "legal", label: "CA, Legal & Finance", emoji: "⚖️", brand: "Sharma & Associates", la: "#1e40af", lb: "#4338ca", group: "Business & Finance", style: "elegant", n: 11, isNew: false, tags: "" },
+    { key: "construction", label: "Construction & Interiors", emoji: "🏗️", brand: "BuildRight Interiors", la: "#ca8a04", lb: "#c2410c", group: "Real Estate & Construction", style: "bold", n: 12, isNew: false, tags: "" },
+    { key: "dental", label: "Dental Clinic", emoji: "🦷", brand: "SmileCare Dental", la: "#0284c7", lb: "#0d9488", group: "Health & Wellness", style: "modern", n: 13, isNew: false, tags: "" },
+    { key: "optical", label: "Eye Care & Optical", emoji: "👓", brand: "ClearView Optics", la: "#2563eb", lb: "#7c3aed", group: "Health & Wellness", style: "modern", n: 14, isNew: false, tags: "" },
+    { key: "yoga", label: "Yoga & Meditation", emoji: "🧘", brand: "Prana Yoga Studio", la: "#65a30d", lb: "#0f766e", group: "Fitness & Sports", style: "friendly", n: 15, isNew: false, tags: "" },
+    { key: "petcare", label: "Pet Clinic & Grooming", emoji: "🐾", brand: "Paws & Care", la: "#ea580c", lb: "#ca8a04", group: "Home & Local Services", style: "friendly", n: 16, isNew: false, tags: "" },
+    { key: "diagnostic", label: "Pathology & Diagnostic Lab", emoji: "🔬", brand: "TrueCare Diagnostics", la: "#0891b2", lb: "#4f46e5", group: "Health & Wellness", style: "modern", n: 17, isNew: false, tags: "" },
+    { key: "nutrition", label: "Dietitian & Nutritionist", emoji: "🥗", brand: "NourishWell", la: "#16a34a", lb: "#d97706", group: "Health & Wellness", style: "friendly", n: 18, isNew: false, tags: "" },
+    { key: "carservice", label: "Car Service & Detailing", emoji: "🚗", brand: "AutoShine Garage", la: "#e11d48", lb: "#ea580c", group: "Auto & Transport", style: "bold", n: 19, isNew: false, tags: "" },
+    { key: "bikeservice", label: "Bike Showroom & Service", emoji: "🏍️", brand: "RideOn Motors", la: "#dc2626", lb: "#b45309", group: "Auto & Transport", style: "bold", n: 20, isNew: false, tags: "" },
+    { key: "homeservices", label: "Home Repair Services", emoji: "🔧", brand: "FixIt Home Services", la: "#ca8a04", lb: "#0284c7", group: "Home & Local Services", style: "bold", n: 21, isNew: false, tags: "" },
+    { key: "cleaning", label: "Cleaning Services", emoji: "🧹", brand: "SparkleClean", la: "#0d9488", lb: "#2563eb", group: "Home & Local Services", style: "friendly", n: 22, isNew: false, tags: "" },
+    { key: "packers", label: "Packers & Movers", emoji: "🚚", brand: "SafeShift Packers & Movers", la: "#ea580c", lb: "#1d4ed8", group: "Auto & Transport", style: "bold", n: 23, isNew: false, tags: "" },
+    { key: "printing", label: "Printing & Signage", emoji: "🖨️", brand: "PrintPoint Graphics", la: "#db2777", lb: "#0891b2", group: "Business & Finance", style: "modern", n: 24, isNew: false, tags: "" },
+    { key: "mobilerepair", label: "Mobile & Laptop Repair", emoji: "📱", brand: "QuickFix Mobile Care", la: "#4f46e5", lb: "#059669", group: "Home & Local Services", style: "modern", n: 25, isNew: false, tags: "" },
+    { key: "wedding", label: "Wedding & Event Planner", emoji: "💍", brand: "Shubh Utsav Events", la: "#db2777", lb: "#b45309", group: "Weddings & Events", style: "elegant", n: 26, isNew: false, tags: "" },
+    { key: "bakery", label: "Bakery & Cake Shop", emoji: "🎂", brand: "Sweet Crumbs Bakery", la: "#e11d48", lb: "#b45309", group: "Food & Drinks", style: "friendly", n: 27, isNew: false, tags: "" },
+    { key: "cafe", label: "Cafe & Coffee House", emoji: "☕", brand: "Brew & Bloom Cafe", la: "#92400e", lb: "#b45309", group: "Food & Drinks", style: "friendly", n: 28, isNew: false, tags: "" },
+    { key: "banquet", label: "Banquet Hall & Lawn", emoji: "🎪", brand: "Royal Celebrations Banquet", la: "#9333ea", lb: "#b45309", group: "Weddings & Events", style: "elegant", n: 29, isNew: false, tags: "" },
+    { key: "florist", label: "Florist & Decorator", emoji: "💐", brand: "Petals & Co.", la: "#be185d", lb: "#4d7c0f", group: "Weddings & Events", style: "elegant", n: 30, isNew: false, tags: "" },
+    { key: "makeup", label: "Bridal Makeup Artist", emoji: "💄", brand: "Glam by Riya", la: "#a21caf", lb: "#e11d48", group: "Beauty & Fashion", style: "elegant", n: 31, isNew: false, tags: "" },
+    { key: "musicdance", label: "Music & Dance Academy", emoji: "🎵", brand: "Sur Taal Academy", la: "#7c3aed", lb: "#db2777", group: "Education & Coaching", style: "friendly", n: 32, isNew: false, tags: "" },
+    { key: "catax", label: "CA & Tax Consultant", emoji: "📊", brand: "Mehta & Associates", la: "#047857", lb: "#1d4ed8", group: "Business & Finance", style: "modern", n: 33, isNew: false, tags: "" },
+    { key: "insurance", label: "Insurance & Financial Advisor", emoji: "🛡️", brand: "SecureLife Advisors", la: "#1d4ed8", lb: "#047857", group: "Business & Finance", style: "modern", n: 34, isNew: false, tags: "" },
+    { key: "architect", label: "Architect & Interior Designer", emoji: "📐", brand: "Form & Space Studio", la: "#3f3f46", lb: "#b45309", group: "Real Estate & Construction", style: "elegant", n: 35, isNew: false, tags: "" },
+    { key: "travel", label: "Travel Agency & Tours", emoji: "✈️", brand: "Wanderlust Holidays", la: "#0369a1", lb: "#b45309", group: "Travel & Hospitality", style: "modern", n: 36, isNew: false, tags: "" },
+    { key: "coaching", label: "Coaching Institute", emoji: "🎯", brand: "Target Academy", la: "#c2410c", lb: "#4338ca", group: "Education & Coaching", style: "modern", n: 37, isNew: false, tags: "" },
+    { key: "visa", label: "Visa & Immigration Consultant", emoji: "🌍", brand: "GlobalPath Immigration", la: "#1e40af", lb: "#dc2626", group: "Travel & Hospitality", style: "modern", n: 38, isNew: false, tags: "" },
+    { key: "pg", label: "PG, Hostel & Co-Living", emoji: "🏠", brand: "NestStay Co-Living", la: "#0f766e", lb: "#be185d", group: "Real Estate & Construction", style: "modern", n: 39, isNew: false, tags: "" },
+    { key: "playschool", label: "Play School & Daycare", emoji: "🧸", brand: "Little Sprouts Preschool", la: "#ca8a04", lb: "#e11d48", group: "Education & Coaching", style: "friendly", n: 40, isNew: false, tags: "" },
+    { key: "driving", label: "Driving School", emoji: "🚘", brand: "SafeDrive Motor Training", la: "#a16207", lb: "#15803d", group: "Auto & Transport", style: "bold", n: 41, isNew: false, tags: "" },
+    { key: "sports", label: "Sports Academy", emoji: "🏏", brand: "Champions Sports Academy", la: "#15803d", lb: "#1d4ed8", group: "Fitness & Sports", style: "bold", n: 42, isNew: false, tags: "" },
+    { key: "boutique", label: "Boutique & Tailoring", emoji: "🧵", brand: "Silk Thread Boutique", la: "#a21caf", lb: "#b45309", group: "Beauty & Fashion", style: "elegant", n: 43, isNew: false, tags: "" },
+    { key: "jewellery", label: "Jewellery Store", emoji: "💎", brand: "Swarna Jewellers", la: "#b45309", lb: "#be185d", group: "Beauty & Fashion", style: "elegant", n: 44, isNew: false, tags: "" },
+    { key: "farmhouse", label: "Farm House & Resort", emoji: "🌾", brand: "Green Acres Farm Stay", la: "#4d7c0f", lb: "#b45309", group: "Travel & Hospitality", style: "friendly", n: 45, isNew: false, tags: "" },
+    { key: "luxuryvillas", label: "Luxury Real Estate", emoji: "🏰", brand: "Aurelia Estates", la: "#9a6b16", lb: "#b45309", group: "Real Estate & Construction", style: "elegant", n: 46, isNew: true, tags: "luxury villa penthouse premium property bungalow farmhouse sale nri" },
+    { key: "interior", label: "Interior Design", emoji: "🛋️", brand: "Nest & Nook Interiors", la: "#8a5a34", lb: "#52796f", group: "Real Estate & Construction", style: "elegant", n: 47, isNew: true, tags: "interior designer home decor modular kitchen wardrobe false ceiling renovation furnishing" },
+    { key: "solar", label: "Solar Energy Company", emoji: "☀️", brand: "SunGrid Solar", la: "#ca8a04", lb: "#15803d", group: "Business & Finance", style: "bold", n: 48, isNew: true, tags: "solar panel rooftop solar installation subsidy pm surya ghar inverter renewable energy" },
+    { key: "logistics", label: "Logistics & Transportation", emoji: "🚚", brand: "SwiftLane Logistics", la: "#1d4ed8", lb: "#c2410c", group: "Auto & Transport", style: "bold", n: 49, isNew: true, tags: "transport truck fleet cargo freight courier warehouse ftl ptl supply chain" },
+    { key: "importexport", label: "Import Export Company", emoji: "🚢", brand: "Oceanic Trade Links", la: "#0369a1", lb: "#0f766e", group: "Business & Finance", style: "modern", n: 50, isNew: true, tags: "export import exim trading merchant exporter shipping container customs iec global trade" },
+    { key: "manufacturing", label: "Manufacturing Industry", emoji: "🏭", brand: "Precision Forge Industries", la: "#334155", lb: "#b45309", group: "Business & Finance", style: "bold", n: 51, isNew: true, tags: "factory manufacturer industry oem cnc machining fabrication plant industrial b2b" },
+    { key: "consulting", label: "Business Consulting", emoji: "💼", brand: "Northstar Advisory", la: "#4338ca", lb: "#0e7490", group: "Business & Finance", style: "modern", n: 52, isNew: true, tags: "business consultant strategy management consulting growth advisor startup mentor sme" },
+    { key: "recruitment", label: "Recruitment Agency", emoji: "🧑‍💼", brand: "TalentBridge Staffing", la: "#6d28d9", lb: "#047857", group: "Business & Finance", style: "modern", n: 53, isNew: true, tags: "placement agency jobs hiring manpower staffing hr consultancy headhunting recruitment" },
+    { key: "aisaas", label: "AI SaaS Platform", emoji: "🤖", brand: "Cognify AI", la: "#7c3aed", lb: "#0891b2", group: "Technology & AI", style: "modern", n: 54, isNew: true, tags: "ai software saas product platform machine learning startup analytics dashboard gpt" },
+    { key: "chatbotagency", label: "AI Chatbot Agency", emoji: "💬", brand: "ChatNova Labs", la: "#15803d", lb: "#1d4ed8", group: "Technology & AI", style: "modern", n: 55, isNew: true, tags: "chatbot whatsapp bot ai assistant customer support automation conversational gpt agent" },
+    { key: "automation", label: "AI Automation Agency", emoji: "⚡", brand: "FlowForge Automation", la: "#c2410c", lb: "#6d28d9", group: "Technology & AI", style: "modern", n: 56, isNew: true, tags: "automation workflow zapier make n8n ai agents rpa crm automation business process" },
+    { key: "cybersecurity", label: "Cybersecurity Company", emoji: "🛡️", brand: "IronVault Cyber", la: "#0e7490", lb: "#4d7c0f", group: "Technology & AI", style: "modern", n: 57, isNew: true, tags: "cyber security vapt penetration testing firewall soc data protection ethical hacking iso 27001" },
+    { key: "cloudhosting", label: "Cloud Hosting", emoji: "☁️", brand: "StratoHost Cloud", la: "#0284c7", lb: "#4f46e5", group: "Technology & AI", style: "modern", n: 58, isNew: true, tags: "web hosting cloud server vps domain wordpress hosting data centre aws managed hosting" },
+    { key: "applaunch", label: "Mobile App Launch", emoji: "🚀", brand: "Spendly App", la: "#be185d", lb: "#6d28d9", group: "Technology & AI", style: "modern", n: 59, isNew: true, tags: "app launch mobile app startup product launch android ios fintech expense tracker" },
+    { key: "softwaredev", label: "Software Development Agency", emoji: "👨‍💻", brand: "CodeCraft Studios", la: "#0e7490", lb: "#4338ca", group: "Technology & AI", style: "modern", n: 60, isNew: true, tags: "software company app development web development it company custom software erp crm developer outsourcing" },
+    { key: "robotics", label: "Robotics Company", emoji: "🦾", brand: "Axon Robotics", la: "#be123c", lb: "#0369a1", group: "Technology & AI", style: "bold", n: 61, isNew: true, tags: "robots robotics automation industrial robot amr cobot warehouse robot stem robotics lab drones" },
+    { key: "smarthome", label: "Smart Home Technology", emoji: "🏡", brand: "HomeIQ Automation", la: "#0f766e", lb: "#b45309", group: "Technology & AI", style: "modern", n: 62, isNew: true, tags: "home automation smart home alexa google home smart lights smart lock security camera iot" },
+    { key: "fintech", label: "FinTech Startup", emoji: "💳", brand: "PayLoom", la: "#047857", lb: "#4338ca", group: "Technology & AI", style: "modern", n: 63, isNew: true, tags: "fintech payments payment gateway upi neo bank lending startup finance app credit invest" },
+    { key: "perfume", label: "Luxury Perfume", emoji: "🌸", brand: "Maison Itra", la: "#a21caf", lb: "#b45309", group: "Products & Shops", style: "elegant", n: 64, isNew: true, tags: "perfume fragrance attar itra eau de parfum scent luxury gift deodorant" },
+    { key: "watches", label: "Luxury Watches", emoji: "⌚", brand: "Chronos & Co.", la: "#8a6d1d", lb: "#475569", group: "Products & Shops", style: "elegant", n: 65, isNew: true, tags: "watch watches luxury watch automatic chronograph swiss timepiece showroom dealer smartwatch" },
+    { key: "sneakers", label: "Sneakers Brand", emoji: "👟", brand: "Stride Lab", la: "#b91c1c", lb: "#a16207", group: "Products & Shops", style: "bold", n: 66, isNew: true, tags: "sneakers shoes footwear streetwear running shoes trainers brand d2c limited drop" },
+    { key: "luxurycars", label: "Luxury Car Showcase", emoji: "🏎️", brand: "Prestige Motors", la: "#334155", lb: "#b91c1c", group: "Auto & Transport", style: "elegant", n: 67, isNew: true, tags: "luxury car dealer pre-owned luxury cars supercar showroom sedan suv premium cars" },
+    { key: "ev", label: "Electric Vehicles", emoji: "⚡", brand: "VoltRide EV", la: "#15803d", lb: "#0e7490", group: "Auto & Transport", style: "bold", n: 68, isNew: true, tags: "ev electric scooter electric bike electric car charging station e-rickshaw battery dealer" },
+    { key: "gaming", label: "Gaming Accessories", emoji: "🎮", brand: "NeonGrip Gaming", la: "#7e22ce", lb: "#0e7490", group: "Products & Shops", style: "bold", n: 69, isNew: true, tags: "gaming accessories controller keyboard mouse headset gaming chair pc gaming console rgb" },
+    { key: "headphones", label: "Premium Headphones", emoji: "🎧", brand: "Aural One", la: "#c2410c", lb: "#334155", group: "Products & Shops", style: "modern", n: 70, isNew: true, tags: "headphones earbuds audio speakers anc noise cancelling wireless earphones sound brand" },
+    { key: "smartphone", label: "Smartphone Launch", emoji: "📱", brand: "Nova X Phones", la: "#2563eb", lb: "#db2777", group: "Products & Shops", style: "modern", n: 71, isNew: true, tags: "smartphone mobile phone launch new phone 5g android phone pre-order mobile store" },
+    { key: "furniture", label: "Luxury Furniture", emoji: "🪑", brand: "Oakhaven Living", la: "#8b5e34", lb: "#3f6b4b", group: "Products & Shops", style: "elegant", n: 72, isNew: true, tags: "furniture store sofa bed dining table wooden furniture luxury furniture showroom home decor" },
+    { key: "skincare", label: "Skincare Products", emoji: "🧴", brand: "Dewy Botanics", la: "#db2777", lb: "#16a34a", group: "Products & Shops", style: "friendly", n: 73, isNew: true, tags: "skincare serum moisturiser sunscreen face wash cosmetics clean beauty d2c ayurvedic skincare" },
+    { key: "cosmetics", label: "Cosmetics Brand", emoji: "💄", brand: "Velvet Muse Cosmetics", la: "#be123c", lb: "#7e22ce", group: "Products & Shops", style: "elegant", n: 74, isNew: true, tags: "cosmetics makeup brand lipstick foundation kajal eyeliner beauty products nail paint" },
+    { key: "chocolate", label: "Premium Chocolate", emoji: "🍫", brand: "Cacao Royale", la: "#5c3317", lb: "#be185d", group: "Food & Drinks", style: "elegant", n: 75, isNew: true, tags: "chocolate chocolatier truffles gift hampers artisanal chocolate cocoa dessert brand corporate gifts" },
+    { key: "burger", label: "Burger Restaurant", emoji: "🍔", brand: "Stack Shack Burgers", la: "#b45309", lb: "#b91c1c", group: "Food & Drinks", style: "bold", n: 76, isNew: true, tags: "burger joint fast food qsr fries shakes takeaway delivery food truck cloud kitchen" },
+    { key: "coffeebrand", label: "Coffee Brand", emoji: "☕", brand: "Hillside Roasters", la: "#78350f", lb: "#4d7c0f", group: "Food & Drinks", style: "friendly", n: 77, isNew: true, tags: "coffee beans roastery specialty coffee filter coffee cold brew coffee subscription d2c coffee brand" },
+    { key: "royalwedding", label: "Royal Rajasthani Wedding", emoji: "👑", brand: "Rajwada Weddings", la: "#b45309", lb: "#9f1239", group: "Weddings & Events", style: "elegant", n: 78, isNew: true, tags: "destination wedding royal wedding palace wedding udaipur jaipur rajasthan wedding planner heritage venue" },
+    { key: "tenthouse", label: "Tent House & Decoration", emoji: "⛺", brand: "Shree Ganesh Tent & Decor", la: "#c2410c", lb: "#a16207", group: "Weddings & Events", style: "friendly", n: 79, isNew: true, tags: "tent house shamiana decoration pandal light decoration chairs catering tent wedding decor jagran" },
+    { key: "catering", label: "Catering Services", emoji: "🍛", brand: "Annapurna Caterers", la: "#c2410c", lb: "#15803d", group: "Food & Drinks", style: "friendly", n: 80, isNew: true, tags: "caterers catering service wedding catering party food buffet halwai live counters tiffin corporate catering" },
+    { key: "astrology", label: "Astrology & Kundli", emoji: "🔮", brand: "Jyotish Darpan", la: "#6d28d9", lb: "#b45309", group: "Indian Heritage & Spiritual", style: "elegant", n: 81, isNew: true, tags: "astrologer jyotish kundli horoscope vastu numerology palmistry matchmaking gemstone pandit" },
+    { key: "ayurveda", label: "Ayurvedic Products", emoji: "🌿", brand: "Vedaroots Ayurveda", la: "#3f6212", lb: "#b45309", group: "Indian Heritage & Spiritual", style: "friendly", n: 82, isNew: true, tags: "ayurveda ayurvedic medicine herbal products ayush wellness hair oil chyawanprash organic herbs panchakarma" },
+    { key: "computerinstitute", label: "Computer Training Institute", emoji: "🖥️", brand: "TechSkill Computer Academy", la: "#1d4ed8", lb: "#15803d", group: "Education & Coaching", style: "modern", n: 83, isNew: true, tags: "computer classes computer course tally gst excel ccc basic computer programming python web designing institute" },
+    { key: "school", label: "School Admission", emoji: "🏫", brand: "Greenwood International School", la: "#15803d", lb: "#1d4ed8", group: "Education & Coaching", style: "friendly", n: 84, isNew: true, tags: "school admission cbse school icse international school k12 day boarding nursery to 12 admissions open" },
+    { key: "political", label: "Political Portfolio", emoji: "🗳️", brand: "Sunil Rathore", la: "#c2410c", lb: "#15803d", group: "Creators & Personal Brands", style: "bold", n: 85, isNew: true, tags: "politician neta leader mla candidate election campaign public representative social worker portfolio jan seva" },
+    { key: "handicrafts", label: "Rajasthani Handicrafts", emoji: "🏺", brand: "Kalaghar Crafts", la: "#1e40af", lb: "#b45309", group: "Indian Heritage & Spiritual", style: "elegant", n: 86, isNew: true, tags: "handicrafts handmade blue pottery block print textiles home decor artisan rajasthani art marble wooden crafts export" },
+    { key: "desertresort", label: "Hotel & Desert Resort", emoji: "🏜️", brand: "Sam Sands Desert Resort", la: "#b45309", lb: "#c2410c", group: "Travel & Hospitality", style: "elegant", n: 87, isNew: true, tags: "desert camp jaisalmer resort luxury tents camel safari dune bashing swiss tents desert stay rajasthan tour" },
+    { key: "influencer", label: "Influencer Portfolio", emoji: "🌟", brand: "Aarohi Sen", la: "#db2777", lb: "#7c3aed", group: "Creators & Personal Brands", style: "elegant", n: 88, isNew: true, tags: "influencer instagram creator content creator brand collaboration media kit ugc lifestyle blogger" },
+    { key: "youtuber", label: "YouTube Creator", emoji: "▶️", brand: "Tech With Kabir", la: "#b91c1c", lb: "#c2410c", group: "Creators & Personal Brands", style: "bold", n: 89, isNew: true, tags: "youtuber youtube channel creator tech reviewer vlogger content creator sponsorship podcast" },
+    { key: "videographer", label: "Cinematic Videographer", emoji: "🎬", brand: "Frame & Fable Films", la: "#b45309", lb: "#475569", group: "Creators & Personal Brands", style: "elegant", n: 90, isNew: true, tags: "videographer cinematographer wedding films pre wedding shoot ad film corporate video drone shoot video production" },
+    { key: "musicartist", label: "Music Artist", emoji: "🎤", brand: "Rehaan Live", la: "#a21caf", lb: "#a16207", group: "Creators & Personal Brands", style: "bold", n: 91, isNew: true, tags: "singer musician band live performance artist booking sufi bollywood singer concert wedding singer dj" },
+    { key: "esports", label: "Gaming & Esports", emoji: "🕹️", brand: "Phoenix Esports", la: "#c2410c", lb: "#7e22ce", group: "Creators & Personal Brands", style: "bold", n: 92, isNew: true, tags: "esports team gaming tournament bgmi valorant free fire gaming cafe streamer gaming academy lan" },
+    { key: "fitnesscoach", label: "Fitness Trainer", emoji: "🏋️", brand: "Coach Rhea Fitness", la: "#047857", lb: "#be123c", group: "Fitness & Sports", style: "bold", n: 93, isNew: true, tags: "personal trainer fitness coach online coaching weight loss transformation home workout diet coach" },
+    { key: "fashiondesigner", label: "Fashion Designer", emoji: "👗", brand: "Ira Khanna Couture", la: "#9f1239", lb: "#8a6d1d", group: "Beauty & Fashion", style: "elegant", n: 94, isNew: true, tags: "fashion designer couture bridal lehenga designer wear label custom outfits trousseau indo western" },
+    { key: "personalbrand", label: "Personal Branding", emoji: "🧑‍🏫", brand: "Dr. Arjun Bhatia", la: "#0369a1", lb: "#b45309", group: "Creators & Personal Brands", style: "modern", n: 95, isNew: true, tags: "personal brand speaker author coach consultant thought leader linkedin keynote mentor portfolio" },
+    { key: "physiotherapy", label: "Physiotherapy Clinic", emoji: "🦴", brand: "MoveWell Physio", la: "#0e7490", lb: "#4d7c0f", group: "Health & Wellness", style: "modern", n: 96, isNew: true, tags: "physiotherapist physio back pain knee pain sports injury rehab neck pain paralysis home physiotherapy" },
+    { key: "ivf", label: "IVF & Fertility Centre", emoji: "👶", brand: "Ankur Fertility Centre", la: "#be185d", lb: "#0369a1", group: "Health & Wellness", style: "elegant", n: 97, isNew: true, tags: "ivf fertility clinic iui icsi infertility test tube baby gynaecologist egg freezing pregnancy" },
+    { key: "carrental", label: "Car Rental", emoji: "🚗", brand: "RoadPal Rentals", la: "#1d4ed8", lb: "#a16207", group: "Auto & Transport", style: "bold", n: 98, isNew: true, tags: "car rental self drive cars taxi outstation cab hire airport transfer tempo traveller chauffeur" },
+    { key: "coworking", label: "Co-working Space", emoji: "🧑‍💻", brand: "HiveWorks Coworking", la: "#b45309", lb: "#4338ca", group: "Real Estate & Construction", style: "modern", n: 99, isNew: true, tags: "coworking space shared office office space hot desk virtual office meeting room managed office startup" },
+    { key: "laundry", label: "Laundry & Dry Cleaning", emoji: "🧺", brand: "FreshFold Laundry", la: "#0284c7", lb: "#7c3aed", group: "Home & Local Services", style: "friendly", n: 100, isNew: true, tags: "laundry dry cleaning dry cleaner ironing wash and fold shoe cleaning carpet cleaning pickup delivery" },
+    { key: "pestcontrol", label: "Pest Control Services", emoji: "🐜", brand: "SafeHome Pest Control", la: "#15803d", lb: "#b91c1c", group: "Home & Local Services", style: "bold", n: 101, isNew: true, tags: "pest control termite treatment cockroach bed bugs mosquito rodent control fumigation disinfection" },
+    { key: "icecream", label: "Ice Cream Parlour", emoji: "🍦", brand: "Scoop Street", la: "#db2777", lb: "#d97706", group: "Food & Drinks", style: "friendly", n: 102, isNew: true, tags: "ice cream parlour gelato sundae waffles desserts kulfi frozen yogurt dessert shop" },
+    { key: "tiffin", label: "Tiffin & Cloud Kitchen", emoji: "🍱", brand: "Ghar Ka Khana Tiffins", la: "#b45309", lb: "#15803d", group: "Food & Drinks", style: "friendly", n: 103, isNew: true, tags: "tiffin service home food dabba meal subscription cloud kitchen lunch box pg food office lunch" },
+    { key: "organicdairy", label: "Organic Dairy & Farm Fresh", emoji: "🥛", brand: "Gaushala Fresh A2 Dairy", la: "#15803d", lb: "#b45309", group: "Food & Drinks", style: "friendly", n: 104, isNew: true, tags: "milk delivery a2 milk desi cow ghee organic dairy farm fresh paneer curd milk subscription" },
+    { key: "tattoo", label: "Tattoo Studio", emoji: "🖋️", brand: "Inkwell Tattoo Studio", la: "#9f1239", lb: "#404040", group: "Beauty & Fashion", style: "bold", n: 105, isNew: true, tags: "tattoo studio tattoo artist piercing permanent tattoo cover up tattoo removal body art ink" },
+    { key: "pharmacy", label: "Pharmacy & Medical Store", emoji: "💊", brand: "CareWell Pharmacy", la: "#047857", lb: "#1d4ed8", group: "Health & Wellness", style: "modern", n: 106, isNew: true, tags: "pharmacy chemist medical store medicines delivery generic medicines health products prescription online pharmacy" },
+    { key: "sweetshop", label: "Sweet Shop & Mithai", emoji: "🍬", brand: "Shree Mishthan Bhandar", la: "#b45309", lb: "#be123c", group: "Food & Drinks", style: "friendly", n: 107, isNew: true, tags: "sweet shop mithai halwai namkeen laddoo kaju katli diwali gift box ghee sweets bengali sweets" },
+    { key: "cctv", label: "CCTV & Security Systems", emoji: "📹", brand: "Sentinel Security Systems", la: "#1d4ed8", lb: "#b91c1c", group: "Home & Local Services", style: "bold", n: 108, isNew: true, tags: "cctv camera installation security camera video door phone biometric attendance alarm system access control" },
+    { key: "trading", label: "Stock Market Academy", emoji: "📈", brand: "Bull's Eye Trading Academy", la: "#15803d", lb: "#0369a1", group: "Education & Coaching", style: "modern", n: 109, isNew: true, tags: "stock market course trading classes share market training options trading technical analysis investing course nism" },
+    { key: "ielts", label: "IELTS & Spoken English", emoji: "🗣️", brand: "FluentEdge Academy", la: "#4338ca", lb: "#be123c", group: "Education & Coaching", style: "friendly", n: 110, isNew: true, tags: "ielts coaching pte toefl spoken english english speaking course personality development study abroad english classes" }
+  ];
+const PLANS = [["basic-999", "Basic", 999, "CSS 3D, reviews, hours, 8 sections"], ["standard-1999", "Standard", 1999, "WebGL 3D, gallery, pricing, map, 14 sections", true], ["premium-2999", "Premium", 2999, "3D glass hero, team, countdown, booking, 20 sections"]];
+const STYLE_OF = { elegant: "salon hotel legal photography wedding banquet florist makeup architect boutique jewellery", bold: "gym construction carservice bikeservice homeservices packers driving sports", friendly: "restaurant petcare nutrition bakery cafe musicdance playschool yoga cleaning farmhouse" };
+const PRESETS = [["#7c3aed", "#0891b2"], ["#e11d48", "#d97706"], ["#047857", "#1d4ed8"], ["#ea580c", "#ca8a04"], ["#0f766e", "#4f46e5"], ["#be185d", "#7c3aed"], ["#1f2937", "#b45309"], ["#0284c7", "#0d9488"]];
+
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// link-preview photo (WhatsApp / Facebook): first gallery photo; a photo embedded in the page (data:) cannot be a preview
+const ogImage = b => { const id = String(((b.gallery || [])[0] || [])[0] || ""); return id.startsWith("data:") ? "" : /[/.]/.test(id) ? id : id && `https://images.unsplash.com/photo-${id}?w=1200&h=630&q=70&auto=format&fit=crop`; };
+const digits = s =>String(s || "").replace(/\D/g, "");
+const waNum = s => { const d = digits(s); return d.length === 10 ? "91" + d : d; };
+const waUrl = t => `https://wa.me/${SELLER.whatsapp}?text=${encodeURIComponent(t)}`;
+// Google Sheet log (only when $SellerSheetUrl is set in build.ps1)
+const logSheet = data => { if (!SELLER.sheet) return; try { fetch(SELLER.sheet, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ time: new Date().toLocaleString("en-IN"), ...data }) }); } catch (e) {} };
+// half-filled orders: save who saw their preview / reached payment, so you can follow up even if they don't pay
+const logged = {};
+function logLead(stage) {
+  const key = stage + "|" + digits(state.whatsapp || state.phone);
+  if (logged[key]) return;
+  logged[key] = true;
+  const p = PLANS.find(x => x[0] === state.plan), c = CATS.find(x => x.key === state.cat);
+  logSheet({ form: "Builder lead: " + stage, business: state.brand, type: c ? c.label : state.cat, plan: p ? p[1] : state.plan, phone: state.phone, whatsapp: state.whatsapp, email: state.email, city: state.city });
+}
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* theme */
+const themeBtn = $("#themeBtn"), isDark = () => document.documentElement.dataset.theme === "dark";
+const syncTheme = () => themeBtn.textContent = isDark() ? "☀️" : "\u{1F319}";
+themeBtn.onclick = () => { if (isDark()) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = "dark"; try { localStorage.setItem("theme", isDark() ? "dark" : "light"); } catch (e) {} syncTheme(); };
+syncTheme();
+
+/* ---------- state (draft is saved in this browser only) ---------- */
+let state = { plan: "standard-1999", cat: CATS[0].key, services: [] };
+try { Object.assign(state, JSON.parse(localStorage.getItem("builderDraft") || "{}")); } catch (e) {}
+const q = new URLSearchParams(location.search);
+if (PLANS.some(p => p[0] === q.get("plan"))) state.plan = q.get("plan");
+if (CATS.some(c => c.key === q.get("cat"))) state.cat = q.get("cat");
+if (q.get("coupon")) state.coupon = q.get("coupon").trim().toUpperCase();   // share links like builder.html?coupon=FIRST100
+const save = () => { try { localStorage.setItem("builderDraft", JSON.stringify(state)); } catch (e) {} };
+const FIELDS = ["brand", "emoji", "title", "highlight", "cta", "sub", "about", "offer", "years", "rating", "customers", "points", "instagram", "facebook", "phone", "whatsapp", "email", "city", "address", "hours", "c1", "c2", "style"];
+
+/* ---------- step 1 ---------- */
+$("#cat").innerHTML = CATS.map(c => `<option value="${c.key}">${c.emoji} ${c.label}</option>`).join("");
+$("#cat").value = state.cat;
+$("#cat").onchange = () => { state.cat = $("#cat").value; demo = null; save(); };
+$("#plans").innerHTML = PLANS.map(p => `<div class="plan" data-p="${p[0]}" role="radio" tabindex="0">${p[4] ? '<span class="pop">POPULAR</span>' : ""}<b>${p[1]}</b><div class="pr">${inr(p[2])}</div><small>${p[3]}</small><small style="margin-top:6px"><a href="${p[0]}/${state.cat}/index.html" target="_blank" class="dl" onclick="event.stopPropagation()">View demo ↗</a></small></div>`).join("");
+const syncPlans = () => {
+  $$(".plan").forEach(el => { el.classList.toggle("on", el.dataset.p === state.plan); el.setAttribute("aria-checked", el.dataset.p === state.plan); el.querySelector(".dl").href = `${el.dataset.p}/${state.cat}/index.html`; });
+};
+$$(".plan").forEach(el => { el.onclick = () => { state.plan = el.dataset.p; demo = null; save(); syncPlans(); }; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+$("#cat").addEventListener("change", syncPlans);
+syncPlans();
+
+/* ---------- demo page (template) ---------- */
+let demo = null;   // { html, biz } of the chosen plan + category
+async function loadDemo() {
+  if (demo && demo.key === state.plan + "/" + state.cat) return demo;
+  const r = await fetch(`${state.plan}/${state.cat}/index.html`, { cache: "no-store" });
+  if (!r.ok) throw new Error("demo not found");
+  const html = await r.text();
+  const bizText = html.slice(html.indexOf("const BIZ = ") + 12, html.indexOf("/* ====== CONTACT DETAILS")).trim().replace(/;$/, "");
+  demo = { key: state.plan + "/" + state.cat, html, biz: JSON.parse(bizText) };
+  return demo;
+}
+
+/* ---------- step 2: form ---------- */
+function fillForm() {
+  const b = demo.biz;
+  // placeholders show the sample content; values keep what the client typed
+  $("#f_title").placeholder = "e.g. " + b.title.replace(/<[^>]+>/g, "");
+  $("#f_cta").placeholder = "e.g. " + b.cta;
+  $("#f_sub").placeholder = b.sub;
+  $("#f_offer").placeholder = "e.g. " + (b.offer || "Flat 20% off on your first visit");
+  FIELDS.forEach(f => { const el = $("#f_" + f); if (el && state[f] !== undefined) el.value = state[f]; });
+  if (!state.c1) { $("#f_c1").value = b.colors.la; $("#f_c2").value = b.colors.lb; }
+  $("#svcList").innerHTML = b.services.slice(0, 6).map((s, i) => `<div class="svc"><input data-sn="${i}" maxlength="30" placeholder="${esc(s[1])}" value="${esc((state.services[i] || [])[0] || "")}" aria-label="Service ${i + 1} name"><input data-sd="${i}" maxlength="110" placeholder="${esc(s[2])}" value="${esc((state.services[i] || [])[1] || "")}" aria-label="Service ${i + 1} description"></div>`).join("");
+}
+$("#swatches").innerHTML = PRESETS.map((p, i) => `<button type="button" data-i="${i}" title="Colour preset" style="background:linear-gradient(135deg,${p[0]} 50%,${p[1]} 50%)"></button>`).join("");
+$("#swatches").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; const p = PRESETS[b.dataset.i]; $("#f_c1").value = p[0]; $("#f_c2").value = p[1]; readForm(); };
+function readForm() {
+  FIELDS.forEach(f => { const el = $("#f_" + f); if (el) state[f] = el.value.trim(); });
+  state.services = [...$$("[data-sn]")].map((el, i) => [el.value.trim(), $(`[data-sd="${i}"]`).value.trim()]);
+  save();
+}
+document.addEventListener("input", e => { if (e.target.closest("#p1")) readForm(); });
+function validate() {
+  const errs = [];
+  if (!state.brand) errs.push("business name");
+  if (digits(state.phone).length < 10) errs.push("a valid phone number");
+  if (digits(state.whatsapp).length < 10) errs.push("a valid WhatsApp number");
+  if (!state.city) errs.push("city");
+  return errs.length ? "Please fill " + errs.join(", ") + "." : "";
+}
+
+/* ---------- logo & photos ---------- */
+// photos are resized in the browser; shown in the preview at once; uploaded to Cloudinary if UPLOAD is set
+const media = { logo: null, photos: [] };   // items: { local: blob URL, url: uploaded link, busy, err }
+async function shrink(file, max, type) {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, type, .84));
+}
+async function uploadBlob(blob) {
+  const fd = new FormData();
+  fd.append("file", blob); fd.append("upload_preset", UPLOAD.preset); fd.append("folder", "website-orders");
+  const r = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(UPLOAD.cloud)}/image/upload`, { method: "POST", body: fd });
+  if (!r.ok) throw new Error("upload " + r.status);
+  return (await r.json()).secure_url;
+}
+async function addMedia(file, kind) {
+  if (!file.type.startsWith("image/")) return;
+  let blob;
+  try { blob = await shrink(file, kind === "logo" ? 512 : 1600, kind === "logo" ? "image/png" : "image/jpeg"); }
+  catch (e) { $("#upMsg").className = "msg err"; $("#upMsg").textContent = `Couldn't read "${file.name}". Try a JPG or PNG photo.`; return; }
+  const item = { local: URL.createObjectURL(blob), url: "", busy: !!UPLOAD.cloud, err: false };
+  if (kind === "logo") media.logo = item; else if (media.photos.length < 4) media.photos.push(item); else return;
+  renderThumbs();
+  if (UPLOAD.cloud) uploadBlob(blob).then(u => item.url = u).catch(() => item.err = true).finally(() => { item.busy = false; renderThumbs(); });
+}
+function renderThumbs() {
+  const all = [...(media.logo ? [["logo", media.logo]] : []), ...media.photos.map((p, i) => ["p" + i, p])];
+  $("#thumbs").innerHTML = all.map(([k, it]) => `<div class="thumb${k === "logo" ? " logo" : ""}${it.busy ? " busy" : ""}"><img src="${it.local}" alt=""><small>${k === "logo" ? "Logo" : "Photo " + (+k.slice(1) + 1)}</small><button type="button" data-rm="${k}" aria-label="Remove">×</button></div>`).join("");
+  const failed = all.some(([, it]) => it.err), busy = all.some(([, it]) => it.busy);
+  $("#upMsg").className = "msg " + (failed ? "err" : "ok");
+  $("#upMsg").textContent = busy ? "Uploading photos…" : failed ? "Some photos couldn't upload. They still show in the preview; please also send them on WhatsApp." :
+    all.length ? (UPLOAD.cloud ? "✓ Photos added and uploaded." : "✓ Photos added to your preview. Please also send them on WhatsApp after ordering.") : "";
+}
+$("#f_logoFile").addEventListener("change", e => { if (e.target.files[0]) addMedia(e.target.files[0], "logo"); e.target.value = ""; });
+$("#f_photoFiles").addEventListener("change", e => { [...e.target.files].slice(0, 4 - media.photos.length).forEach(f => addMedia(f, "photo")); e.target.value = ""; });
+$("#thumbs").addEventListener("click", e => {
+  const b = e.target.closest("[data-rm]"); if (!b) return;
+  if (b.dataset.rm === "logo") media.logo = null; else media.photos.splice(+b.dataset.rm.slice(1), 1);
+  renderThumbs();
+});
+const mediaBusy = () => [media.logo, ...media.photos].some(it => it && it.busy);
+// links that can travel with the order (only uploaded ones) vs. everything for the preview
+const mediaFor = preview => ({
+  logo: media.logo ? (media.logo.url || (preview ? media.logo.local : "")) : "",
+  photos: media.photos.map(p => p.url || (preview ? p.local : "")).filter(Boolean)
+});
+
+/* ---------- build the client's page from the demo ---------- */
+const lighten = (hex, amt) => {   // lighter colour for dark theme
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const m = c => Math.round(c + (255 - c) * amt).toString(16).padStart(2, "0");
+  return "#" + m(r) + m(g) + m(b);
+};
+const styleFor = key => state.style || (CATS.find(c => c.key === key) || {}).style || Object.keys(STYLE_OF).find(s => STYLE_OF[s].split(" ").includes(key)) || "modern";
+function applyOrder(biz, o) {
+  biz.brand = o.brand;
+  if (o.emoji) biz.emoji = o.emoji;
+  if (o.title) biz.title = esc(o.title) + (o.highlight ? ` <em>${esc(o.highlight)}</em>` : "");
+  if (o.sub) biz.sub = o.sub;
+  if (o.cta) biz.cta = o.cta;
+  if (o.about) biz.about.text = o.about;
+  if (o.offer) biz.offer = o.offer;
+  (o.services || []).forEach((s, i) => { if (s && s[0] && biz.services[i]) biz.services[i] = [biz.services[i][0], s[0], s[1] || biz.services[i][2]]; });
+  if (o.hours) biz.hours = [["Timings", o.hours]];
+  if (o.logo) biz.logo = o.logo;
+  (o.photos || []).forEach((u, i) => { if (u && biz.gallery && biz.gallery[i]) biz.gallery[i][0] = u; });
+  applyExtras(biz, o);
+  const c1 = /^#[0-9a-f]{6}$/i.test(o.c1) ? o.c1 : biz.colors.la, c2 = /^#[0-9a-f]{6}$/i.test(o.c2) ? o.c2 : biz.colors.lb;
+  biz.colors = { la: c1, lb: c2, a: lighten(c1, .35), b: lighten(c2, .35) };
+  return biz;
+}
+// years / rating / customers / highlights -> stats, about badge, tick points (same rules in generator.html)
+function applyExtras(biz, o) {
+  const numSuf = v => { const m = String(v).trim().match(/^([\d.]+)\s*(.*)$/); return m ? [+m[1], m[2]] : null; };
+  biz.stats = Array.isArray(biz.stats) ? biz.stats : [];
+  const setStat = (test, row) => { const i = biz.stats.findIndex(test); if (i >= 0) biz.stats[i] = row; else biz.stats.push(row); };
+  if (o.years) {
+    biz.about.years = o.years;
+    const n = numSuf(o.years); if (n) setStat(s => /year/i.test(s[2]), [n[0], n[1] || "+", "Years Experience"]);
+  }
+  if (o.rating && numSuf(o.rating)) setStat(s => String(s[1]).includes("★"), [numSuf(o.rating)[0], "★", "Google Rating"]);
+  if (o.customers) { const n = numSuf(o.customers.replace(/,/g, "")); if (n) setStat((s, i) => i === 0, [n[0], n[1] || "+", "Happy Customers"]); }
+  if (o.points) {
+    const pts = o.points.split(",").map(s => s.trim()).filter(Boolean).slice(0, 6);
+    if (pts.length) biz.about.checks = pts;
+  }
+}
+function buildPage() {
+  const o = { ...state, ...mediaFor(true) }, biz = applyOrder(JSON.parse(JSON.stringify(demo.biz)), o);
+  const cfgSet = (h, k, v) => h.replace(new RegExp(`(\\n\\s*${k}: )"[^"]*"`), `$1${JSON.stringify(v)}`);
+  let h = demo.html;
+  const bS = h.indexOf("const BIZ = "), bE = h.indexOf("/* ====== CONTACT DETAILS");
+  h = h.slice(0, bS) + "const BIZ = " + JSON.stringify(biz, null, 2) + ";\n" + h.slice(bE);
+  h = cfgSet(h, "phone", o.phone); h = cfgSet(h, "whatsapp", waNum(o.whatsapp)); h = cfgSet(h, "email", o.email || "");
+  h = cfgSet(h, "address", o.address || o.city); h = cfgSet(h, "mapQuery", o.address || o.city);
+  ["instagram", "facebook"].forEach(k => { if (o[k]) h = h.replace(new RegExp(`(social: \\{[^}]*${k}: )"[^"]*"`), `$1${JSON.stringify(o[k])}`); });
+  h = h.replace(/(:root\{\s*--a:)[^;]+(; --b:)[^;]+/, `$1${biz.colors.la}$2${biz.colors.lb}`)
+       .replace(/(:root\[data-theme="dark"\]\{\s*--a:)[^;]+(; --b:)[^;]+/, `$1${biz.colors.a}$2${biz.colors.b}`)
+       .replace(/data-style="\w+"/, `data-style="${styleFor(state.cat)}"`)
+       .replace(/<title>[^<]*<\/title>/, `<title>${esc(biz.brand)}</title>`)
+       .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(biz.sub)}`)
+       .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(biz.brand)}`)
+       .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(biz.sub)}`)
+       .replace(/(<meta property="og:image" content=")[^"]*/, `$1${esc(ogImage(biz))}`)
+       .replace(/(<meta name="theme-color" content=")[^"]*/, `$1${biz.colors.la}`)
+       .replace(/<!-- ===== DEMO BAR[\s\S]*?END DEMO BAR ===== -->\n?/, "");
+  const ribbon = `<div style="position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:3000;pointer-events:none;padding:6px 14px;border-radius:30px;background:#f59e0b;color:#1a1200;font:800 12px Inter,sans-serif;letter-spacing:1px;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)">👁 PREVIEW${media.photos.length ? "" : " · sample photos"}</div>`;
+  const i = h.lastIndexOf("</body>");
+  return h.slice(0, i) + ribbon + h.slice(i);
+}
+
+/* ---------- step 3: preview ---------- */
+let lastPage = "";
+async function showPreview() {
+  await loadDemo();
+  lastPage = buildPage();
+  $("#frame").srcdoc = lastPage;
+}
+$$(".seg button").forEach(b => b.onclick = () => { $$(".seg button").forEach(x => x.classList.toggle("on", x === b)); $("#frame").classList.toggle("mobile", b.dataset.dev === "mobile"); });
+$("#openFull").onclick = () => { const w = open(URL.createObjectURL(new Blob([lastPage], { type: "text/html" })), "_blank"); if (!w) alert("Please allow pop-ups to open the full preview."); };
+
+/* ---------- step 4: payment ---------- */
+const planOf = () => PLANS.find(p => p[0] === state.plan);
+// coupons from _source\coupons.json: { CODE: { off | percent, plans?, expires?, note? } }
+let coupon = null;   // { code, discount, note }
+function checkCoupon(raw) {
+  const code = String(raw || "").trim().toUpperCase(), c = COUPONS[code];
+  if (!code) return null;
+  if (!c) return "This code isn't valid.";
+  if (c.expires && new Date(c.expires + "T23:59:59") < new Date()) return "This code has expired.";
+  if (c.plans && !c.plans.includes(state.plan)) return `This code works only on the ${c.plans.map(k => (PLANS.find(p => p[0] === k) || [, k])[1]).join(" / ")} plan.`;
+  const price = planOf()[2], discount = Math.min(price, Math.round(c.off != null ? +c.off : price * (+c.percent || 0) / 100));
+  return { code, discount, note: c.note || "" };
+}
+const totals = () => {
+  const price = planOf()[2], discount = coupon ? coupon.discount : 0, total = price - discount;
+  const half = $("input[name=pm]:checked").value === "half";
+  return { price, discount, total, due: half ? Math.ceil(total / 2) : total, half };
+};
+const amountDue = () => totals().due;
+$("#applyCoupon").onclick = () => {
+  const r = checkCoupon($("#f_coupon").value);
+  if (typeof r === "string") { coupon = null; $("#couponMsg").className = "msg err"; $("#couponMsg").textContent = r; }
+  else { coupon = r; state.coupon = r ? r.code : ""; save(); $("#couponMsg").className = "msg ok"; $("#couponMsg").textContent = r ? `✓ ${r.code} applied: −${inr(r.discount)}${r.note ? " · " + r.note : ""}` : ""; }
+  renderPayment();
+};
+$("#f_coupon").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#applyCoupon").click(); } });
+function renderPayment() {
+  $("#couponBox").hidden = !Object.keys(COUPONS).length;
+  if (!coupon && state.coupon) { const r = checkCoupon(state.coupon); if (r && typeof r !== "string") { coupon = r; $("#f_coupon").value = r.code; $("#couponMsg").className = "msg ok"; $("#couponMsg").textContent = `✓ ${r.code} applied: −${inr(r.discount)}${r.note ? " · " + r.note : ""}`; } }
+  if (coupon) { const r = checkCoupon(coupon.code); coupon = typeof r === "string" ? null : r; }   // re-check if the plan changed
+  const p = planOf(), c = CATS.find(x => x.key === state.cat), t = totals(), due = t.due;
+  $("#sum").innerHTML = `<div><span>Plan</span><b>${p[1]}</b></div><div><span>Business type</span><b>${c.label}</b></div><div><span>Business name</span><b>${esc(state.brand)}</b></div>
+    <div><span>Plan price</span><b>${inr(t.price)}</b></div>${t.discount ? `<div><span>Coupon ${coupon.code}</span><b style="color:var(--ok)">−${inr(t.discount)}</b></div><div><span>Total</span><b>${inr(t.total)}</b></div>` : ""}
+    ${t.half ? `<div><span>Balance on delivery</span><b>${inr(t.total - due)}</b></div>` : ""}<div class="tot"><span>Pay now</span><b>${inr(due)}</b></div>`;
+  const upiUrl = SELLER.upi ? `upi://pay?pa=${encodeURIComponent(SELLER.upi)}&pn=${encodeURIComponent(SELLER.name)}&am=${due}&cu=INR&tn=${encodeURIComponent("Website " + p[1] + " - " + state.brand).slice(0, 80)}` : "";
+  if (!SELLER.upi && !SELLER.payLink) {
+    $("#payArea").innerHTML = `<p class="hint">Send your order on WhatsApp and we'll share the payment details right away.</p>`;
+    $("#refWrap").hidden = true;
+  } else {
+    $("#refWrap").hidden = !SELLER.upi;
+    $("#payArea").innerHTML = `<div class="pay">${SELLER.upi ? '<div id="qr"></div>' : ""}<div class="pay-btns">
+      ${SELLER.upi ? `<a class="btn main" href="${upiUrl}">Pay ${inr(due)} with UPI</a><small class="hint" style="margin:0">UPI ID: ${esc(SELLER.upi)} · scan the QR or tap the button on your phone</small>` : ""}
+      ${SELLER.payLink ? `<a class="btn ${SELLER.upi ? "" : "main"}" href="${SELLER.payLink}" target="_blank" rel="noopener">Pay by Card / Netbanking ↗</a>` : ""}</div></div>`;
+    if (SELLER.upi && window.QRCode) new QRCode($("#qr"), { text: upiUrl, width: 150, height: 150 });
+  }
+}
+$("#paymode").addEventListener("change", renderPayment);
+
+// order code: everything the client filled, so the seller's generator can import it
+const toB64 = s => { const b = new TextEncoder().encode(s); let t = ""; b.forEach(x => t += String.fromCharCode(x)); return btoa(t); };
+$("#sendOrder").onclick = () => {
+  if (mediaBusy()) { $("#m3").className = "msg err"; $("#m3").textContent = "Your photos are still uploading. Please wait a few seconds and try again."; return; }
+  const p = planOf(), c = CATS.find(x => x.key === state.cat), t = totals(), due = t.due, ref = $("#f_ref").value.trim(), notes = $("#f_notes").value.trim();
+  const order = { v: 1, plan: state.plan, cat: state.cat, style: styleFor(state.cat) };
+  FIELDS.forEach(f => order[f] = state[f] || "");
+  order.services = state.services;
+  const up = mediaFor(false);   // only uploaded photo links travel with the order
+  if (up.logo) order.logo = up.logo;
+  if (up.photos.length) order.photos = up.photos;
+  if (coupon) order.coupon = coupon.code;
+  const code = toB64(JSON.stringify(order));
+  const priceLine = `${inr(t.total)}${t.discount ? ` (coupon ${coupon.code}: −${inr(t.discount)})` : ""}`;
+  const payLine = !SELLER.upi && !SELLER.payLink ? `Payment: please share payment details · total ${priceLine}` :
+    `Payment: ${inr(due)} ${t.half ? "(50% advance)" : "(full)"} of ${priceLine}${ref ? " · UTR/Txn ID: " + ref : " · (will share transaction ID)"}`;
+  const local = (media.logo && !media.logo.url ? 1 : 0) + media.photos.filter(x => !x.url).length;
+  const photoLine = up.logo || up.photos.length ? `Photos uploaded: ${[up.logo ? "logo" : "", up.photos.length ? up.photos.length + " photo(s)" : ""].filter(Boolean).join(" + ")}${local ? " · sending the rest here" : ""}` :
+    local ? `I'll send my logo & ${media.photos.length} photo(s) in this chat.` : "I'll send my logo & photos in this chat.";
+  const opt = (v, label) => v ? `${label}: ${v}` : null;   // optional line, skipped when empty
+  const text = [`*New website order* 🛒`, `Plan: ${p[1]} (${inr(p[2])})`, `Business type: ${c.label}`, `Business name: ${state.brand}`,
+    `Phone: ${state.phone}`, `WhatsApp: ${state.whatsapp}`, opt(state.email, "Email"), `City: ${state.city}`, opt(state.address, "Address"),
+    payLine, opt(notes, "Notes"), "", photoLine, "", `ORDER-CODE: ${code}`].filter(x => x !== null).join("\n");
+  logSheet({ form: "Website order", plan: p[1], business: state.brand, type: c.label, phone: state.phone, whatsapp: state.whatsapp, city: state.city,
+    total: t.total, coupon: coupon ? coupon.code : "", paidNow: due, utr: ref, notes, photos: [up.logo, ...up.photos].filter(Boolean).join(" "), orderCode: code });
+  const w = window.open(waUrl(text), "_blank");
+  if (!w) location.href = waUrl(text);
+  go(4);
+};
+
+/* ---------- step navigation ---------- */
+let maxStep = 0;
+async function go(n) {
+  $("#m1").textContent = "";
+  if (n >= 1) {
+    try { await loadDemo(); } catch (e) { alert("Couldn't load the design. Please open this page from the website (not as a file) and try again."); return; }
+    if (n === 1) fillForm();
+  }
+  if (n >= 2) { readForm(); const err = validate(); if (err) { n = 1; fillForm(); $("#m1").textContent = err; } }
+  if (n === 2) { await showPreview(); logLead("saw preview"); }
+  if (n === 3) { renderPayment(); logLead("reached payment"); }
+  maxStep = Math.max(maxStep, Math.min(n, 3));
+  $$(".panel").forEach((p, i) => p.classList.toggle("on", i === n));
+  $$("#steps button").forEach((b, i) => { b.classList.toggle("on", i === n); b.classList.toggle("done", i < n); b.disabled = i > maxStep; });
+  scrollTo({ top: 0, behavior: "smooth" });
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(+b.dataset.go); });
+$("#steps").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b && !b.disabled) go(+b.dataset.s); });
+</script>
+</body>
+</html>

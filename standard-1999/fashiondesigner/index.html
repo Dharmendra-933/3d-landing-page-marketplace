@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en" data-style="elegant" data-layout="reverse">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>Ira Khanna Couture | Fashion Designer</title>
+<meta name="description" content="Handcrafted bridal lehengas, festive couture and contemporary Indo-western wear, made to measure in our Delhi atelier.">
+<meta property="og:title" content="Ira Khanna Couture">
+<meta property="og:description" content="Handcrafted bridal lehengas, festive couture and contemporary Indo-western wear, made to measure in our Delhi atelier.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&amp;h=630&amp;q=70&amp;auto=format&amp;fit=crop">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#9f1239">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ===== BRAND COLOURS: light theme (default) / dark theme ===== */
+  :root{
+    --a:#9f1239; --b:#8a6d1d; --on:#ffffff;
+    --bg:#f7f7fc; --card:#ffffff; --text:#14142b; --muted:#5f5f7a; --line:rgba(20,20,60,.1);
+    --soft:rgba(20,20,60,.04); --nav:rgba(255,255,255,.85); --panel:rgba(255,255,255,.9); --glass:rgba(255,255,255,.62);
+    --shadow:0 14px 44px -20px rgba(30,30,80,.28); --okc:#15803d; --errc:#b45309; --scheme:light;
+  }
+  :root[data-theme="dark"]{
+    --a:#e11d48; --b:#d4af37; --on:#0b0b14;
+    --bg:#06060c; --card:#10101b; --text:#f0f0f7; --muted:#9c9cb6; --line:rgba(255,255,255,.09);
+    --soft:rgba(255,255,255,.05); --nav:rgba(8,8,14,.78); --panel:rgba(12,12,20,.9); --glass:rgba(18,18,30,.55);
+    --shadow:none; --okc:#6ee7a0; --errc:#fbbf24; --scheme:dark;
+  }
+
+  /* ===== shared: theme toggle, gradient text, contact form ===== */
+  body{transition:background-color .4s,color .4s}
+  button,input,select,textarea{font-family:inherit}   /* buttons & fields use Inter too (browsers default them to Arial) */
+  .has-logo{background:#fff!important;overflow:hidden;padding:2px}
+  .has-logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}
+  nav .logo [data-brand]{display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(40vw,300px);vertical-align:middle}   /* long business names stay on one line */
+  em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-r{display:flex;align-items:center;gap:10px}
+  .theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--text);cursor:pointer;font-size:1.05rem;display:grid;place-items:center;transition:transform .4s,border-color .3s;flex-shrink:0}
+  .theme-btn:hover{transform:rotate(25deg);border-color:var(--muted)}
+  input,select,textarea{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:border-color .3s,box-shadow .3s;color-scheme:var(--scheme)}
+  select option{background:var(--card);color:var(--text)}
+  textarea{resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 18%,transparent)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-msg{display:none;padding:12px 14px;border-radius:12px;font-weight:600;font-size:.92rem;text-align:center}
+  .form-msg.ok{display:block;background:rgba(34,197,94,.12);color:var(--okc)}
+  .form-msg.err{display:block;background:rgba(245,158,11,.15);color:var(--errc)}
+  button[disabled]{opacity:.6;cursor:wait}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+
+  /* ===== DESIGN STYLES: <html data-style="elegant|bold|friendly|modern"> (set per category in build.ps1) ===== */
+  [data-style="elegant"] h1,[data-style="elegant"] h2,[data-style="elegant"] h3,[data-style="elegant"] .logo{font-family:Inter,sans-serif;font-weight:700;letter-spacing:0}
+  [data-style="elegant"] .btn{border-radius:6px;text-transform:uppercase;letter-spacing:1.6px;font-size:.84rem}
+  [data-style="elegant"] body{background-image:radial-gradient(color-mix(in srgb,var(--a) 10%,transparent) 1px,transparent 1.5px);background-size:26px 26px}
+  [data-style="elegant"] .kicker{letter-spacing:3px}
+
+  [data-style="bold"] h1,[data-style="bold"] h2,[data-style="bold"] .logo{font-family:Inter,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  [data-style="bold"] h3{font-family:Inter,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  [data-style="bold"] .btn{border-radius:4px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+  [data-style="bold"] .btn-main{clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
+  [data-style="bold"] body{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--a) 5%,transparent) 0 2px,transparent 2px 24px)}
+
+  [data-style="friendly"] body{font-family:Inter,sans-serif;background-image:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--b) 12%,transparent) 0 120px,transparent 121px),radial-gradient(circle at 88% 62%,color-mix(in srgb,var(--a) 9%,transparent) 0 160px,transparent 161px);background-attachment:fixed}
+  [data-style="friendly"] h1,[data-style="friendly"] h2,[data-style="friendly"] h3,[data-style="friendly"] .logo{font-family:Inter,sans-serif;font-weight:600;letter-spacing:0}
+  [data-style="friendly"] .btn{border-radius:18px}
+  [data-style="friendly"] .btn-main{box-shadow:0 6px 0 color-mix(in srgb,var(--a) 60%,#000)}
+  [data-style="friendly"] .btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 0 color-mix(in srgb,var(--a) 60%,#000)}
+  [data-style="friendly"] .btn-main:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--a) 60%,#000)}
+
+  [data-style="modern"] h1,[data-style="modern"] h2,[data-style="modern"] h3,[data-style="modern"] .logo{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-1px}
+  [data-style="modern"] .btn{border-radius:12px}
+  [data-style="modern"] body{background-image:linear-gradient(color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px);background-size:56px 56px}
+
+  /* reverse hero (desktop): 3D on the left, text on the right */
+  @media(min-width:1001px){
+    [data-layout="reverse"] .hero .wrap{direction:rtl}
+    [data-layout="reverse"] .hero .wrap>*{direction:ltr}
+    [data-layout="reverse"] .hero-text,[data-layout="reverse"] .hero-in{margin-left:auto}
+  }
+
+  /* ===== CONVERSION BOOSTERS (category pages) ===== */
+  .offer-strip{position:fixed;top:0;left:0;right:0;z-index:120;height:38px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 44px 0 14px;background:linear-gradient(90deg,var(--a),var(--b));color:var(--on);font-size:.86rem;font-weight:600;white-space:nowrap}
+  .offer-strip span{overflow:hidden;text-overflow:ellipsis}
+  .offer-strip b{padding:3px 12px;border-radius:30px;background:color-mix(in srgb,var(--on) 18%,transparent);flex-shrink:0}
+  .offer-strip button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:inherit;font-size:1.2rem;cursor:pointer;padding:4px 8px}
+  body.has-strip nav{top:38px}
+  body.has-strip{--top-off:38px}   /* pushes the 3D box down below the offer strip */
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.88rem;font-weight:600;color:var(--muted)}
+  .trust span{display:inline-flex;align-items:center;gap:6px}
+  .trust b{color:var(--text)}
+  .rv-toast{position:fixed;left:18px;bottom:92px;z-index:150;width:min(320px,calc(100vw - 36px));display:flex;gap:12px;align-items:flex-start;padding:14px 34px 14px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 50px -18px rgba(0,0,0,.4);backdrop-filter:blur(14px);font-size:.85rem;opacity:0;transform:translateY(20px);pointer-events:none;transition:.45s cubic-bezier(.2,.8,.2,1)}
+  .rv-toast.on{opacity:1;transform:none;pointer-events:auto}
+  .rv-toast img{width:40px;height:40px;border-radius:50%;flex-shrink:0}
+  .rv-toast .st{color:#f5a524;font-size:.75rem;letter-spacing:1px}
+  .rv-toast p{line-height:1.4;margin:2px 0 4px}
+  .rv-toast small{color:var(--muted)}
+  .rv-toast button{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer}
+  .cbar{display:none}
+  .exit-pop{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(10,10,20,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.35s}
+  .exit-pop.on{opacity:1;pointer-events:auto}
+  .exit-pop .box{max-width:440px;width:100%;padding:38px 32px;border-radius:24px;background:var(--card);color:var(--text);text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);transform:scale(.92);transition:.35s}
+  .exit-pop.on .box{transform:none}
+  .exit-pop .big{font-size:3rem;line-height:1}
+  .exit-pop h3{font-size:1.7rem;margin:12px 0 8px}
+  .exit-pop p{color:var(--muted);margin-bottom:22px}
+  .exit-pop .btn{width:100%}
+  .exit-pop .no{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);cursor:pointer;font-family:inherit;font-size:.88rem}
+  @media(max-width:640px){
+    .offer-strip{font-size:.78rem;gap:8px;justify-content:flex-start}
+    .cbar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:140;padding:10px 12px;background:var(--panel);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+    body.has-cbar .cbar .btn,body.has-cbar .mbar .btn{flex:1;padding:12px 6px;font-size:.84rem;white-space:nowrap;clip-path:none}
+    body.has-cbar .wa{display:none}
+    body.has-cbar footer{padding-bottom:100px}
+    .rv-toast{bottom:84px;left:12px}
+  }
+
+  /* ===== GALLERY LIGHTBOX: click a photo to zoom ===== */
+  #gallery a,.works .work,.gal>div,.deal .pic{cursor:zoom-in}
+  .lb{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;background:rgba(5,5,12,.93);opacity:0;pointer-events:none;transition:opacity .3s}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb figure{margin:0;max-width:min(92vw,1400px);text-align:center}
+  .lb .lb-frame{overflow:hidden;border-radius:12px;display:inline-block;max-width:100%}
+  .lb img{display:block;max-width:100%;max-height:78vh;object-fit:contain;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1);cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+  .lb.on img{transform:none}
+  .lb img.zoomed{transform:scale(2.2);cursor:zoom-out}
+  .lb figcaption{color:#fff;margin-top:14px;font-weight:600;font-size:.95rem}
+  .lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.9rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+  .lb button:hover{background:rgba(255,255,255,.28)}
+  .lb .lb-x{top:18px;right:18px}
+  .lb .lb-p{left:18px;top:50%;transform:translateY(-50%)}
+  .lb .lb-n{right:18px;top:50%;transform:translateY(-50%)}
+  .lb.single .lb-p,.lb.single .lb-n{display:none}
+  .lb .lb-c{position:absolute;top:32px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:.85rem;font-weight:600}
+  @media(max-width:640px){.lb .lb-p,.lb .lb-n{top:auto;bottom:22px;transform:none}.lb .lb-p{left:calc(50% - 66px)}.lb .lb-n{right:calc(50% - 66px)}}
+
+  /* ===== ADD-ONS: payment box, Google review button, language switch ===== */
+  .paybox{margin-top:6px;padding:18px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--a) 50%,transparent);background:color-mix(in srgb,var(--a) 6%,transparent);text-align:left}
+  .paybox b{display:block;font-size:1rem;margin-bottom:2px}
+  .paybox p{color:var(--muted);font-size:.86rem;margin-bottom:12px}
+  .pay-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .pay-qr{padding:8px;background:#fff;border-radius:12px;line-height:0}
+  .pay-btns{display:grid;gap:8px;flex:1;min-width:180px}
+  .pay-btns .btn{width:100%;padding:12px 16px;font-size:.92rem}
+  .pay-btns small{color:var(--muted);font-size:.78rem;word-break:break-all}
+  @media(hover:none){.pay-qr{display:none}}
+  .g-review-wrap{text-align:center;padding:14px 0 6px}
+  .g-review{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;font-size:.9rem}
+  .g-review:hover{border-color:var(--a)}
+  .lang{width:auto;padding:9px 10px;border-radius:40px;font-size:.82rem;font-weight:600;cursor:pointer;background:var(--soft)}
+  .goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt{display:none!important}
+  body{top:0!important}
+  @media(max-width:640px){.lang{padding:8px 6px;font-size:.76rem;max-width:84px}}
+/* visitors who switched on 'reduce motion' on their phone / computer get a calm page (content still appears) */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+  /* small phones: nothing may push the page sideways (long brand names, big stat numbers) */
+  @media(max-width:640px){
+    nav .wrap{gap:8px}
+    nav .logo{min-width:0;flex:1 1 auto;overflow:hidden}
+    nav .logo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    nav .logo>i,nav .logo>b{flex-shrink:0}
+    .nav-r{flex-shrink:0;gap:6px}
+    .stats .wrap>*,.stats>*,.stat{min-width:0}
+    .stat{padding-left:10px;padding-right:10px}
+    .stat h3{font-size:clamp(1.45rem,7.4vw,2.4rem);overflow-wrap:anywhere}
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+  h1,h2,h3,h4{line-height:1.15;letter-spacing:-.5px}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1200px;margin:auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 30px;border-radius:50px;font-weight:600;transition:.3s;border:0;cursor:pointer;font-size:1rem;font-family:inherit;color:var(--text)}
+  .btn-main{background:linear-gradient(90deg,var(--a),var(--b));color:var(--on);box-shadow:0 10px 30px -10px var(--a)}
+  .btn-main:hover{transform:translateY(-3px);box-shadow:0 20px 40px -12px var(--a)}
+  .btn-ghost{border:1px solid var(--line);background:var(--soft)}
+  .btn-ghost:hover{border-color:var(--b)}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto;z-index:50;padding:20px 0;transition:.35s}
+  nav.scrolled{background:var(--nav);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 0}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .logo{font-weight:800;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+  .logo i{font-style:normal;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;background:linear-gradient(135deg,var(--a),var(--b))}
+  .links{display:flex;gap:30px;color:var(--muted);font-size:.95rem}
+  .links a:hover{color:var(--text)}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer;padding:0 6px}
+
+  /* HERO */
+  .hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding:calc(100px + var(--top-off,0px)) 0 70px}
+  /* 3D lives in its own fixed box (right half, or left half in reverse layout) so it never covers the nav or text */
+  #bg3d{position:absolute;top:calc(96px + var(--top-off,0px));left:50%;width:50%;height:calc(100% - 140px - var(--top-off,0px));z-index:0}
+  [data-layout="reverse"] #bg3d{left:0}
+  .hero::after{content:"";position:absolute;inset:auto 0 0;height:200px;background:linear-gradient(transparent,var(--bg));z-index:1}
+  .hero .wrap{position:relative;z-index:2;width:100%}
+  .hero-text{max-width:min(600px,48%)}
+  .tag{display:inline-flex;gap:8px;align-items:center;padding:7px 16px;border-radius:50px;border:1px solid var(--line);background:var(--soft);backdrop-filter:blur(8px);font-size:.86rem;font-weight:600;margin-bottom:24px}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:800;margin-bottom:22px;letter-spacing:-1px}
+  .hero p{color:var(--muted);font-size:1.15rem;margin-bottom:36px;max-width:520px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:2px solid var(--muted);border-radius:20px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:4px;background:var(--text);transform:translateX(-50%);animation:sc 1.6s infinite}
+  @keyframes sc{to{top:24px;opacity:0}}
+
+  /* STATS */
+  .stats{margin-top:-60px;position:relative;z-index:5}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .stat{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center;box-shadow:var(--shadow)}
+  .stat h3{font-size:2.4rem}
+  .stat p{color:var(--muted);font-size:.9rem}
+
+  section{padding:110px 0}
+  .head{text-align:center;max-width:640px;margin:0 auto 60px}
+  .head small{color:var(--b);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;font-size:.78rem}
+  .head h2{font-size:clamp(2rem,4vw,3rem);margin:10px 0 14px}
+  .head p{color:var(--muted)}
+
+  /* ABOUT */
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .stack{position:relative;height:460px;perspective:1200px}
+  .stack div{position:absolute;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 30px 60px -25px rgba(0,0,0,.5);transition:.6s}
+  .stack img{width:100%;height:100%;object-fit:cover}
+  .stack .i1{width:72%;height:80%;top:0;left:0;transform:rotateY(12deg)}
+  .stack .i2{width:58%;height:60%;bottom:0;right:0;border:6px solid var(--bg);transform:rotateY(-12deg) translateZ(60px)}
+  .stack:hover .i1{transform:rotateY(0)} .stack:hover .i2{transform:rotateY(0) translateZ(90px)}
+  .about h2{font-size:clamp(2rem,3.5vw,2.7rem);margin-bottom:18px}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 32px}
+  .feat div{display:flex;gap:10px;align-items:center;font-weight:600}
+  .feat span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a);font-size:.8rem;flex-shrink:0}
+
+  /* SERVICES - tilt */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px 30px;transform-style:preserve-3d;transition:transform .15s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--a) 16%,transparent),transparent 40%);opacity:0;transition:.3s}
+  .card:hover::before{opacity:1}
+  .card:hover{border-color:color-mix(in srgb,var(--a) 45%,transparent);box-shadow:0 30px 60px -25px var(--a)}
+  .card .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,var(--a),var(--b));margin-bottom:22px;transform:translateZ(40px)}
+  .card h3{font-size:1.2rem;margin-bottom:10px;transform:translateZ(30px)}
+  .card p{color:var(--muted);font-size:.94rem;transform:translateZ(20px)}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+  .gallery a{border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--a),var(--b))}
+  .gallery a:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .gallery a:nth-child(4){grid-column:span 2}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:.7s}
+  .gallery a::after{content:attr(data-t);position:absolute;inset:auto 0 0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:700;transform:translateY(100%);transition:.4s}
+  .gallery a:hover img{transform:scale(1.1)}
+  .gallery a:hover::after{transform:none}
+
+  /* TESTIMONIALS */
+  .slider{max-width:780px;margin:auto;position:relative;overflow:hidden}
+  .track{display:flex;transition:transform .7s cubic-bezier(.7,0,.3,1)}
+  .t{min-width:100%;text-align:center;padding:10px 20px}
+  .t blockquote{font-size:1.3rem;font-weight:600;line-height:1.5;margin-bottom:28px}
+  .t .who{display:flex;justify-content:center;align-items:center;gap:14px}
+  .t img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--a)}
+  .t .who div{text-align:left}.t small{color:var(--muted)}
+  .stars{color:#f5b301;letter-spacing:3px;margin-bottom:16px}
+  .dots{display:flex;justify-content:center;gap:10px;margin-top:30px}
+  .dots button{width:10px;height:10px;border-radius:10px;border:0;background:var(--line);cursor:pointer;transition:.3s}
+  .dots button.on{width:30px;background:linear-gradient(90deg,var(--a),var(--b))}
+
+  /* FAQ */
+  .faq{max-width:800px;margin:auto;display:grid;gap:14px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .q button{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:22px 26px;font-size:1.05rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-family:inherit}
+  .q button span{transition:.3s;color:var(--b);font-size:1.3rem}
+  .q .a{max-height:0;overflow:hidden;transition:max-height .4s;color:var(--muted);padding:0 26px}
+  .q.open .a{max-height:240px;padding-bottom:22px}
+  .q.open button span{transform:rotate(45deg)}
+
+  /* CONTACT */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+  .cinfo{display:grid;gap:16px;align-content:start}
+  .ci{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .ci .ic{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
+  .ci small{color:var(--muted);display:block}
+  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);height:220px}
+  .map iframe{width:100%;height:100%;border:0}
+  :root[data-theme="dark"] .map iframe{filter:invert(.9) hue-rotate(180deg)}
+  .cform{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;display:grid;gap:14px;align-content:start;box-shadow:var(--shadow)}
+  .cform h3{font-size:1.5rem;margin-bottom:4px}
+
+  /* BADGE STRIP */
+  .badges{padding:56px 0 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .bd-row{display:flex;gap:16px;width:max-content;animation:bdm 32s linear infinite}
+  .badges:hover .bd-row{animation-play-state:paused}
+  .bd-row span{padding:12px 22px;border-radius:40px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-weight:600;font-size:.92rem;white-space:nowrap}
+  @keyframes bdm{to{transform:translateX(-50%)}}
+
+  /* WHY US */
+  .why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .why-list{display:grid;gap:18px;margin-top:30px}
+  .why-item{display:flex;gap:18px;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:.35s}
+  .why-item:hover{transform:translateX(8px);border-color:color-mix(in srgb,var(--a) 45%,transparent)}
+  .why-item .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--a) 14%,transparent);flex-shrink:0}
+  .why-item h3{font-size:1.08rem;margin-bottom:4px}
+  .why-item p{color:var(--muted);font-size:.92rem}
+  .why-pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 40px 80px -40px var(--a)}
+  .why-pic img{width:100%;height:100%;object-fit:cover}
+  .why-pic .chip{position:absolute;left:20px;bottom:20px;right:20px;padding:18px 20px;border-radius:18px;background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);display:flex;align-items:center;gap:14px}
+  .why-pic .chip b{font-size:1.8rem;line-height:1}
+  .why-pic .chip small{color:var(--muted)}
+
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:st}
+  .step{position:relative;padding:34px 26px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:.35s}
+  .step:hover{transform:translateY(-8px)}
+  .step::before{counter-increment:st;content:"0" counter(st);font-size:2.8rem;font-weight:900;line-height:1;display:block;margin-bottom:16px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .step:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:44px;color:var(--b);font-weight:800;font-size:1.2rem;z-index:2}
+  .step h3{font-size:1.1rem;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.92rem}
+
+  /* PRICING */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:center}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px 32px;box-shadow:var(--shadow);transition:.4s;position:relative}
+  .plan:hover{transform:translateY(-8px)}
+  .plan.pop{border:2px solid var(--a);transform:scale(1.04);box-shadow:0 30px 70px -30px var(--a)}
+  .plan.pop:hover{transform:scale(1.04) translateY(-8px)}
+  .plan .rib{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:30px;background:linear-gradient(90deg,var(--a),var(--b));color:var(--on);font-size:.72rem;font-weight:800;white-space:nowrap}
+  .plan h3{font-size:1.3rem}
+  .plan .price{font-size:2.5rem;font-weight:800;margin:12px 0 2px}
+  .plan .price small{font-size:.95rem;color:var(--muted);font-weight:600}
+  .plan ul{list-style:none;margin:20px 0 28px;display:grid;gap:10px;color:var(--muted)}
+  .plan li::before{content:"✓  ";color:var(--b);font-weight:800}
+  .plan .btn{width:100%}
+
+  /* CTA BANNER */
+  .banner{position:relative;overflow:hidden;border-radius:32px;padding:64px 54px;background:linear-gradient(120deg,var(--a),var(--b));color:var(--on);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;box-shadow:0 40px 80px -40px var(--a)}
+  .banner::before,.banner::after{content:"";position:absolute;border-radius:50%;border:2px solid color-mix(in srgb,var(--on) 22%,transparent)}
+  .banner::before{width:340px;height:340px;right:-90px;top:-150px}
+  .banner::after{width:220px;height:220px;right:120px;bottom:-140px}
+  .banner h2{font-size:clamp(1.8rem,3.6vw,2.7rem);max-width:620px;position:relative}
+  .banner p{opacity:.9;margin-top:10px;position:relative;max-width:560px}
+  .banner .cta{position:relative;z-index:1}
+  .banner .btn{background:var(--on);color:var(--a)}
+  .banner .btn-ghost{background:transparent;color:var(--on);border:1px solid color-mix(in srgb,var(--on) 55%,transparent)}
+
+  /* HOURS */
+  .hours{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);font-size:.93rem}
+  .hours h4{margin-bottom:8px}
+  .hours div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:var(--muted);border-bottom:1px dashed var(--line)}
+  .hours div:last-child{border:0}
+  .hours b{color:var(--text);text-align:right}
+
+  footer{border-top:1px solid var(--line);padding:70px 0 30px}
+  .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px;margin-bottom:40px}
+  .fcols h4{margin-bottom:16px}
+  .fcols a:not(.logo){display:block;color:var(--muted);margin-bottom:9px;transition:.3s}
+  .fcols a:not(.logo):hover{color:var(--b)}
+  .fcols p{color:var(--muted);font-size:.93rem;margin:16px 0}
+  .fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:24px}
+  .soc{display:flex;gap:12px}
+  .soc a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;transition:.3s;font-size:.85rem;font-weight:700}
+  .soc a:hover{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on);transform:translateY(-4px)}
+  .copy{color:var(--muted);font-size:.9rem}
+
+  .wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:60;animation:pulse 2s infinite}
+  .wa svg{width:30px;fill:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  .top{position:fixed;right:30px;bottom:94px;width:42px;height:42px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;z-index:60;opacity:0;pointer-events:none;transition:.3s}
+  .top.show{opacity:1;pointer-events:auto}
+
+  .reveal{opacity:0;transform:translateY(50px) scale(.98);transition:1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+
+  @media(max-width:1000px){
+    /* phones & tablets: 3D box on top, text below it */
+    .hero{height:auto;min-height:0;padding:calc(44vh + 90px + var(--top-off,0px)) 0 70px}
+    #bg3d,[data-layout="reverse"] #bg3d{top:calc(76px + var(--top-off,0px));left:0;width:100%;height:44vh}
+    .hero-text{max-width:none}
+    .scroll-hint{display:none}
+  }
+  @media(max-width:960px){
+    .about .wrap,.contact .wrap,.why .wrap{grid-template-columns:1fr}
+    .why-pic{aspect-ratio:16/11}
+    .steps,.fcols{grid-template-columns:1fr 1fr}.step::after{display:none}
+    .plans{grid-template-columns:1fr}.plan.pop,.plan.pop:hover{transform:none}
+    .banner{padding:44px 30px}
+    .grid{grid-template-columns:1fr 1fr}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery a:nth-child(1),.gallery a:nth-child(4){grid-column:span 2;grid-row:span 1}
+    .burger{display:block}
+    .links{position:fixed;inset:70px 16px auto;flex-direction:column;background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;padding:24px;gap:18px;transform:translateY(-20px);opacity:0;pointer-events:none;transition:.3s}
+    .links.open{transform:none;opacity:1;pointer-events:auto}
+    .nav-r .btn-main{display:none}
+  }
+  @media(max-width:560px){
+    .grid,.feat,.steps,.fcols{grid-template-columns:1fr}
+    section{padding:80px 0}.stack{height:340px}
+    .t blockquote{font-size:1.1rem}
+    .cform{padding:28px 22px}
+  }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Ctext%20y%3D'.9em'%20font-size%3D'88'%3E%F0%9F%91%97%3C%2Ftext%3E%3C%2Fsvg%3E">
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo"><i data-emoji></i><span data-brand></span></a>
+  <div class="links" id="links"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Gallery</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <div class="nav-r"><button class="theme-btn" id="themeBtn" aria-label="Switch light / dark theme" title="Light / Dark">&#127769;</button><a href="#contact" class="btn btn-main" style="padding:11px 24px">Enquire Now</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button></div>
+</div></nav>
+
+<header class="hero">
+  <canvas id="bg3d"></canvas>
+  <div class="wrap"><div class="hero-text">
+    <span class="tag" id="hTag"></span>
+    <h1 id="hTitle"></h1>
+    <p id="hSub"></p>
+    <div class="cta"><a href="#contact" class="btn btn-main" data-cta></a><a href="#work" class="btn btn-ghost">▶ See Gallery</a></div>
+  </div></div>
+  <div class="scroll-hint"></div>
+</header>
+
+<div class="stats"><div class="wrap" id="stats"></div></div>
+
+<div class="badges" id="badges"><div class="bd-row" id="bdRow"></div></div>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="stack reveal"><div class="i1"><img id="aImg1" alt="" onerror="this.remove()"></div><div class="i2"><img id="aImg2" alt="" onerror="this.remove()"></div></div>
+  <div class="reveal">
+    <div class="head" style="text-align:left;margin:0 0 6px"><small>About Us</small></div>
+    <h2 id="aTitle"></h2>
+    <p id="aText"></p>
+    <div class="feat" id="aChecks"></div>
+    <a href="#contact" class="btn btn-main">Talk To Us</a>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="head reveal"><small>Our Services</small><h2>What We Do <em>Best</em></h2><p>Hover over the cards to see them come alive in 3D.</p></div>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section class="why" id="why" style="padding-top:20px"><div class="wrap">
+  <div class="reveal">
+    <div class="head" style="text-align:left;margin:0"><small>Why Choose Us</small><h2>Why People <em>Trust Us</em></h2><p>Quality you can see, service you can feel.</p></div>
+    <div class="why-list" id="whyList"></div>
+  </div>
+  <div class="why-pic reveal"><img id="whyImg" alt="" loading="lazy" onerror="this.remove()"><div class="chip"><b><em id="whyStat"></em></b><small id="whyStatL"></small></div></div>
+</div></section>
+
+<section id="process" style="padding-top:20px"><div class="wrap">
+  <div class="head reveal"><small>How It Works</small><h2>Simple <em>4-Step</em> Process</h2><p>From your first message to a happy result.</p></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="work" style="padding-top:20px"><div class="wrap">
+  <div class="head reveal"><small>Gallery</small><h2>A Look <em>Inside</em></h2><p>A glimpse of what we do every day.</p></div>
+  <div class="gallery reveal" id="gallery"></div>
+</div></section>
+
+<section id="pricing" style="padding-top:20px"><div class="wrap">
+  <div class="head reveal"><small>Pricing</small><h2>Simple, Honest <em>Packages</em></h2><p>No hidden charges. Pick what suits you.</p></div>
+  <div class="plans" id="planList"></div>
+</div></section>
+
+<section id="reviews" style="background:radial-gradient(ellipse at center,color-mix(in srgb,var(--a) 10%,transparent),transparent 70%)"><div class="wrap">
+  <div class="head reveal"><small>Testimonials</small><h2>What Customers <em>Say</em></h2></div>
+  <div class="slider reveal"><div class="track" id="track"></div><div class="dots" id="dots"></div></div>
+</div></section>
+
+<section style="padding:20px 0 40px"><div class="wrap">
+  <div class="banner reveal">
+    <div><h2 id="bnTitle">Ready To Get Started?</h2><p id="bnText"></p></div>
+    <div class="cta"><a href="#contact" class="btn" data-cta></a><a class="btn btn-ghost" data-wa target="_blank">💬 WhatsApp</a></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head reveal"><small>FAQ</small><h2>Frequently Asked <em>Questions</em></h2></div>
+  <div class="faq" id="faqList"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="cinfo reveal">
+    <div class="head" style="text-align:left;margin:0"><small>Contact</small><h2>Let's <em>Talk</em></h2><p>Send us a message, call, or visit us.</p></div>
+    <a class="ci" data-tel><div class="ic">📞</div><div><small>Call Us</small><b data-phone></b></div></a>
+    <a class="ci" data-mail><div class="ic">✉️</div><div><small>Email</small><b data-email></b></div></a>
+    <div class="ci"><div class="ic">📍</div><div><small>Visit Us</small><b data-addr></b></div></div>
+    <div class="hours" id="hoursBox"><h4>🕒 Opening Hours</h4></div>
+    <div class="map"><iframe id="map" loading="lazy" title="Map"></iframe></div>
+  </div>
+  <form class="cform reveal" data-contact>
+    <h3>Contact Form</h3>
+    <div class="row"><input name="name" placeholder="Your Name" required autocomplete="name"><input name="phone" type="tel" placeholder="Phone Number" required pattern="[0-9+\s\-]{10,15}" autocomplete="tel"></div>
+    <input name="email" type="email" placeholder="Email (optional)" autocomplete="email">
+    <select name="service" data-services aria-label="Service"></select>
+    <textarea name="message" rows="5" placeholder="Your Message"></textarea>
+    <button type="submit" class="btn btn-main">Send Message →</button>
+    <div class="form-msg" role="status"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><a href="#" class="logo"><i data-emoji></i><span data-brand></span></a><p id="fAbout"></p>
+      <div class="soc"><a data-social="instagram" aria-label="Instagram">IG</a><a data-social="facebook" aria-label="Facebook">FB</a><a data-social="youtube" aria-label="YouTube">YT</a><a data-social="linkedin" aria-label="LinkedIn">IN</a></div></div>
+    <div><h4>Explore</h4><a href="#about">About Us</a><a href="#services">Services</a><a href="#work">Gallery</a><a href="#pricing">Pricing</a></div>
+    <div><h4>Help</h4><a href="#process">How It Works</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+    <div><h4>Contact</h4><a data-tel>📞 <span data-phone></span></a><a data-mail>✉️ <span data-email></span></a><a>📍 <span data-addr></span></a></div>
+  </div>
+  <div class="fbot copy"><span>© <span data-year></span> <span data-brand></span>. All rights reserved.</span><span>Made with ♥ in India</span></div>
+</div></footer>
+
+<a class="top" id="toTop" href="#">↑</a>
+<a class="wa" data-wa target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3 29l6.5-2.1c2 1.1 4.2 1.7 6.5 1.7 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm6.3 17.6c-.3.8-1.5 1.5-2.4 1.6-.6.1-1.5.2-4.3-1-3.6-1.5-5.9-5.1-6.1-5.4-.2-.2-1.4-1.9-1.4-3.7s.9-2.6 1.3-3c.3-.3.7-.4 1-.4h.7c.2 0 .5 0 .8.6.3.7 1 2.4 1.1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.1.8-.1.2-.3.9-1.1 1.2-1.4.2-.4.5-.3.8-.2.3.1 2.1 1 2.5 1.2.4.2.6.3.7.4.1.3.1.9-.2 1.5z"/></svg></a>
+
+<script>
+/* ====== PAGE CONTENT: edit text, services, photos, prices here ====== */
+const BIZ = {
+  "badges": ["⭐ 4.9 Rated on Google","✅ Verified Business","🏅 Award Winning Service","🔒 Safe \u0026 Secure Payments","⚡ Replies Within Minutes","💯 Satisfaction Guaranteed"],
+  "team": [["Arjun Mehta","Founder",68],["Sneha Kapoor","Head Expert",45],["Vikram Singh","Senior Specialist",59],["Neha Joshi","Customer Care",44]],
+  "process": [["Get In Touch","Fill the form, call or WhatsApp us. It takes less than a minute."],["Free Consultation","We understand your needs and suggest the best option for your budget."],["We Deliver","Our experts take care of everything with quality and attention to detail."],["Happy You","Enjoy the results, plus after-service support whenever you need it."]],
+  "why": [["🏆","Experienced Experts","Years of hands-on experience and hundreds of happy customers who keep coming back."],["💰","Honest, Clear Pricing","Upfront prices with no hidden charges. You know exactly what you pay for."],["⏱️","Always On Time","We respect your time: quick replies, fixed slots and on-time delivery, every time."],["🤝","Customer-First Care","Friendly support before and after the service, on call or WhatsApp."]],
+  "key": "fashiondesigner",
+  "label": "Fashion Designer",
+  "emoji": "👗",
+  "brand": "Ira Khanna Couture",
+  "group": "Beauty & Fashion",
+  "style": "elegant",
+  "model": "dress",
+  "tags": "fashion designer couture bridal lehenga designer wear label custom outfits trousseau indo western",
+  "offer": "Bridal trunk show this month: complimentary styling consultation",
+  "colors": {"a":"#e11d48","b":"#d4af37","la":"#9f1239","lb":"#8a6d1d"},
+  "tag": "👗 Couture · Bridal · Indo-Western",
+  "title": "Couture Crafted For <em>Your</em> Moment",
+  "sub": "Handcrafted bridal lehengas, festive couture and contemporary Indo-western wear, made to measure in our Delhi atelier.",
+  "cta": "Book Atelier Appointment",
+  "stats": [
+    [1800,"+","Brides Dressed"],
+    [3,"","Fashion Weeks"],
+    [400,"+","Hours Per Bridal Piece"],
+    [12,"+","Years of Couture"]
+  ],
+  "about": {
+    "title": "Heritage Craft, <em>Modern</em> Silhouettes",
+    "text": "Each Ira Khanna piece is hand-embroidered by master karigars using zardozi, gota and resham techniques, then fitted to perfection in multiple trials at our atelier.",
+    "checks": ["Made To Measure","Hand Embroidery","Multiple Fittings","Worldwide Shipping"],
+    "years": "12+"
+  },
+  "services": [
+    ["👰","Bridal Lehengas","Heirloom bridal couture with hand embroidery."],
+    ["✨","Festive Couture","Statement outfits for sangeet, mehendi and parties."],
+    ["🤵","Menswear","Sherwanis, bandhgalas and Indo-western sets."],
+    ["👗","Indo-Western","Contemporary drapes, gowns and co-ords."],
+    ["💎","Trousseau Styling","Complete wedding wardrobe planning."],
+    ["🌍","Virtual Consultations","Design and fittings for clients abroad."]
+  ],
+  "cats": ["Bridal","Couture"],
+  "gallery": [
+    ["1558769132-cb1aea458c5e","Atelier Sketches",1],
+    ["1445205170230-053b83016050","Couture Collection",1],
+    ["1610030469983-98e550d6193c","Bridal Lehenga",0],
+    ["1583391733956-3750e0ff4e8b","Festive Edit",0]
+  ],
+  "plans": [
+    ["Festive Couture","₹45,000","onwards",["Made to measure","2 fittings","Dupatta & blouse"]],
+    ["Bridal Lehenga","₹2.5 L","onwards",["Custom design","Hand embroidery","3 fittings","Styling session"]],
+    ["Trousseau Package","₹6 L","onwards",["5 outfits","Coordinated family looks","Priority atelier time"]]
+  ],
+  "faq": [
+    ["How early should brides order?","Ideally 4–6 months before the wedding for bridal couture."],
+    ["Can I customise colours and embroidery?","Yes, every piece is customised with you."],
+    ["Do you ship abroad?","Yes, with virtual consultations and measurement guidance."],
+    ["How many fittings are included?","Bridal orders include three fittings."]
+  ],
+  "reviews": [
+    ["Aditi Malhotra","Bride",47,"My lehenga was a dream. Everyone asked who designed it."],
+    ["Sonam Kapoor","Client, London",44,"Virtual fittings worked perfectly. Fit was flawless."],
+    ["Raghav Sethi","Groom",12,"The sherwani matched my bride's lehenga beautifully."],
+    ["Priya Bansal","Bride's Sister",25,"Coordinated family looks made our photos stunning."],
+    ["Nikita Arora","Festive Client",49,"The craftsmanship is extraordinary."],
+    ["Kiran Joshi","Bride",9,"They made my vision even better than I imagined."]
+  ],
+  "hours": [
+    ["Atelier","Tue – Sun, 11 AM – 7 PM"],
+    ["Bridal Appointments","By booking"],
+    ["Virtual Consults","Worldwide"]
+  ],
+  "contact": {"phone":"+91 98110 49927","whatsapp":"919811049927","email":"atelier@irakhanna.com","address":"Shahpur Jat, New Delhi","map":"Shahpur Jat New Delhi"}
+};
+/* ====== CONTACT DETAILS: edit here ====== */
+const CONFIG = {
+  phone: "+91 98110 49927",
+  whatsapp: "918278455190",   // country code + number, no "+"  (demo: goes to you; put the client's number here when delivering)
+  email: "atelier@irakhanna.com",
+  address: "Shahpur Jat, New Delhi",
+  mapQuery: "Shahpur Jat New Delhi",        // location used for the Google Map
+  formEmail: "",                     // put an email here to receive contact-form messages by email (free via formsubmit.co: confirm the first message they send). Leave "" to receive them on WhatsApp.
+  social: { instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/", youtube: "https://www.youtube.com/", linkedin: "" },   // the business's social pages ("" = icon hidden)
+
+  /* ----- optional add-ons: fill a value to switch it on ----- */
+  sheetUrl: "",   // Google Sheet lead log (Apps Script web-app link)
+  upi: "",            // UPI ID, e.g. "shopname@okhdfcbank" -> "Pay advance" box with QR under the form
+  payLink: "",        // Razorpay / PhonePe / Instamojo payment link
+  payAmount: "",      // advance amount in rupees, e.g. "500" ("" = customer enters amount)
+  gaId: "",           // Google Analytics 4 ID, e.g. "G-ABC123"
+  pixelId: "",        // Meta (Facebook/Instagram) Pixel ID
+  reviewUrl: "",      // Google "write a review" link -> "Review us on Google" button
+  translate: "hi,mr,gu,ta,te,bn,pa"   // language switch, e.g. "hi,mr,gu" ("" = off)
+};
+/* ---------- shared helpers ---------- */
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+// photo: an Unsplash id ("1517248135467-4c7edcad34c4"), or your own image link / file ("photos/shop.jpg", "https://...")
+const IMG = (id, w = 1000) => /[/.]/.test(id) ? id : `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+const waLink = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+
+$$("[data-brand]").forEach(e => e.textContent = BIZ.brand);
+// logo: BIZ.logo = image link / file ("logo.png"), otherwise the emoji
+$$("[data-emoji]").forEach(e => {
+  if (BIZ.logo) { e.innerHTML = `<img src="${BIZ.logo}" alt="${BIZ.brand} logo">`; e.classList.add("has-logo"); }
+  else e.textContent = BIZ.emoji;
+});
+$$("[data-phone]").forEach(e => e.textContent = CONFIG.phone);
+$$("[data-email]").forEach(e => e.textContent = CONFIG.email);
+$$("[data-addr]").forEach(e => e.textContent = CONFIG.address);
+$$("[data-tel]").forEach(e => e.href = "tel:" + CONFIG.phone.replace(/[^\d+]/g, ""));
+$$("[data-mail]").forEach(e => e.href = "mailto:" + CONFIG.email);
+$$("[data-wa]").forEach(e => e.href = waLink(`Hi ${BIZ.brand}! I'd like to know more.`));
+$$("[data-cta]").forEach(e => e.textContent = BIZ.cta + " →");
+$$("[data-year]").forEach(e => e.textContent = new Date().getFullYear());
+$$("[data-services]").forEach(s => s.innerHTML = `<option value="">Select a service</option>` + BIZ.services.map(x => `<option>${x[1]}</option>`).join("") + "<option>Other</option>");
+// social icons: link from CONFIG.social, hidden when empty
+$$("[data-social]").forEach(a => {
+  const url = (CONFIG.social || {})[a.dataset.social];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else a.remove();
+});
+
+/* ---------- light / dark theme toggle (light is the default) ---------- */
+const themeBtn = $("#themeBtn");
+const isDark = () => document.documentElement.dataset.theme === "dark";
+const syncTheme = () => themeBtn.textContent = isDark() ? "☀️" : "\u{1F319}";
+themeBtn.onclick = () => {
+  const dark = !isDark();
+  if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  syncTheme();
+  dispatchEvent(new Event("themechange"));
+};
+syncTheme();
+
+/* ---------- contact form: email (if CONFIG.formEmail is set) or WhatsApp ---------- */
+// every filled field goes into the message, in form order (extra fields like "guests" are included too)
+const FIELD_LABELS = { name: "Name", phone: "Phone", email: "Email", service: "Service", date: "Preferred date", time: "Preferred time", message: "Message" };
+const formTitle = form => `${form.dataset.contact || "New enquiry"} - ${BIZ.brand}`;
+const enquiryText = (d, title) => [`*${title}*`, ...Object.entries(d).filter(([k, v]) => v && !k.startsWith("_"))
+  .map(([k, v]) => `${FIELD_LABELS[k] || k[0].toUpperCase() + k.slice(1)}: ${v}`)].join("\n");
+const formAlert = (el, cls, text) => { el.className = "form-msg " + cls; el.textContent = text; };
+
+// optional: every lead is also saved to a Google Sheet (CONFIG.sheetUrl = your Apps Script web-app link)
+const logLead = data => {
+  if (!CONFIG.sheetUrl) return;
+  const body = JSON.stringify({ time: new Date().toLocaleString("en-IN"), business: BIZ.brand, page: location.href, ...data });
+  try { fetch(CONFIG.sheetUrl, { method: "POST", mode: "no-cors", body, keepalive: true }); } catch (e) {}
+};
+// optional: tell Google Analytics / Meta Pixel that a lead happened
+const trackLead = label => {
+  try { window.gtag && gtag("event", "generate_lead", { event_label: label }); } catch (e) {}
+  try { window.fbq && fbq("track", "Lead", { content_name: label }); } catch (e) {}
+};
+
+$$("form[data-contact]").forEach(form => form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form)), msg = form.querySelector(".form-msg"), btn = form.querySelector("[type=submit]"), title = formTitle(form);
+  logLead({ form: form.dataset.contact || "Enquiry", ...d });
+  trackLead(form.dataset.contact || "Enquiry");
+  if (!CONFIG.formEmail) {
+    formAlert(msg, "ok", "✓ Opening WhatsApp with your message…");
+    window.open(waLink(enquiryText(d, title)), "_blank");
+    form.reset();
+    return;
+  }
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.formEmail)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ ...d, _subject: title, _template: "table", _captcha: "false" })
+    });
+    if (!r.ok) throw new Error(r.status);
+    formAlert(msg, "ok", "✓ Thank you! Your message has been sent. We'll contact you shortly.");
+    form.reset();
+  } catch (err) {
+    // browsers block pop-ups opened after a network wait, so give a link to tap instead
+    msg.className = "form-msg err";
+    msg.innerHTML = `Couldn't send right now. <a href="${waLink(enquiryText(d, title))}" target="_blank" rel="noopener" style="text-decoration:underline">Send it on WhatsApp →</a>`;
+  } finally {
+    btn.disabled = false; btn.textContent = label;
+  }
+}));
+
+/* ---------- conversion boosters (business category pages only: <html data-style>) ---------- */
+if (document.documentElement.dataset.style) {
+  const store = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: k => { try { sessionStorage.setItem(k, "1"); } catch (e) {} } };
+
+  // 1. offer strip at the top
+  if (BIZ.offer && !store.get("stripClosed")) {
+    const s = document.createElement("div");
+    s.className = "offer-strip";
+    s.innerHTML = `<span>🎁 ${BIZ.offer}</span><b><a href="#contact">${BIZ.cta} →</a></b><button type="button" aria-label="Close offer">×</button>`;
+    s.querySelector("button").onclick = () => { s.remove(); document.body.classList.remove("has-strip"); store.set("stripClosed"); };
+    document.body.prepend(s);
+    document.body.classList.add("has-strip");
+  }
+
+  // 2. trust badges under the hero buttons (premium already shows stats there)
+  const heroCta = document.querySelector(".hero .cta");
+  if (heroCta && !document.getElementById("hStats") && BIZ.stats) {
+    const rating = BIZ.stats.find(s => String(s[1]).includes("★")), crowd = BIZ.stats[0];
+    const t = document.createElement("div");
+    t.className = "trust";
+    t.innerHTML = [rating && `⭐ <b>${rating[0]}</b> ${rating[2]}`, crowd && crowd !== rating && `👥 <b>${crowd[0]}${crowd[1]}</b> ${crowd[2]}`,
+      BIZ.about && BIZ.about.years && !/year/i.test(crowd && crowd[2]) && `🏆 <b>${BIZ.about.years}</b> Years`, `⚡ Quick reply on WhatsApp`].filter(Boolean).map(x => `<span>${x}</span>`).join("");
+    heroCta.after(t);
+  }
+
+  // 3. rotating customer-review popups (from this business's own reviews)
+  if (Array.isArray(BIZ.reviews) && BIZ.reviews.length) {
+    const toast = document.createElement("div");
+    toast.className = "rv-toast"; toast.setAttribute("role", "status");
+    document.body.appendChild(toast);
+    let n = 0, stopped = false, hideT;
+    const show = () => {
+      if (stopped || document.hidden) return;
+      const r = BIZ.reviews[n++ % BIZ.reviews.length];
+      toast.innerHTML = `<img src="https://i.pravatar.cc/80?img=${r[2]}" alt=""><div><div class="st">★★★★★</div><p>"${r[3]}"</p><small>${r[0]} · ${r[1]}</small></div><button type="button" aria-label="Close">×</button>`;
+      toast.querySelector("button").onclick = () => { stopped = true; toast.classList.remove("on"); };
+      toast.classList.add("on"); clearTimeout(hideT); hideT = setTimeout(() => toast.classList.remove("on"), 6500);
+    };
+    setTimeout(() => { show(); setInterval(show, 28000); }, 12000);
+  }
+
+  // 4. sticky Call / WhatsApp / Enquire bar on phones (premium already has one: add WhatsApp to it)
+  let mbar = document.querySelector(".mbar");
+  if (!mbar) {
+    mbar = document.createElement("div");
+    mbar.className = "cbar";
+    mbar.innerHTML = `<a class="btn btn-ghost" href="tel:${CONFIG.phone.replace(/[^\d+]/g, "")}">📞 Call</a><a class="btn btn-main" href="#contact">Enquire</a>`;
+    document.body.appendChild(mbar);
+  }
+  const waBtn = document.createElement("a");
+  waBtn.className = "btn btn-ghost"; waBtn.target = "_blank"; waBtn.textContent = "💬 WhatsApp";
+  waBtn.href = waLink(`Hi ${BIZ.brand}! I'd like to know more.`);
+  mbar.children[0].after(waBtn);
+  document.body.classList.add("has-cbar");   // on phones this hides the floating WhatsApp button (it's in the bar now)
+
+  // 5. exit-intent offer (desktop, once per visit)
+  if (BIZ.offer && matchMedia("(hover: hover)").matches && !store.get("exitShown")) {
+    const t0 = Date.now();
+    const pop = document.createElement("div");
+    pop.className = "exit-pop";
+    pop.innerHTML = `<div class="box"><div class="big">🎁</div><h3>Wait! Before you go…</h3><p>${BIZ.offer}</p>
+      <a class="btn btn-main" target="_blank" href="${waLink(`Hi ${BIZ.brand}! I'd like this offer: ${BIZ.offer}`)}">💬 Claim on WhatsApp</a><button type="button" class="no">No thanks</button></div>`;
+    document.body.appendChild(pop);
+    const close = () => pop.classList.remove("on");
+    pop.querySelector(".no").onclick = close;
+    pop.addEventListener("click", e => e.target === pop && close());
+    pop.querySelector(".btn").addEventListener("click", close);
+    document.addEventListener("mouseout", e => {
+      if (e.relatedTarget || e.clientY > 0 || Date.now() - t0 < 8000 || store.get("exitShown")) return;
+      store.set("exitShown"); pop.classList.add("on");
+    });
+  }
+}
+
+/* ---------- gallery lightbox: click any gallery photo to open it big (zoom, prev/next, swipe) ---------- */
+(() => {
+  const ITEMS = "#gallery a, .works .work, .gal > div, .deal .pic", GROUPS = "#gallery, .works, .gal, .deals";
+  const box = document.createElement("div");
+  box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Photo viewer");
+  box.innerHTML = `<button type="button" class="lb-x" aria-label="Close">×</button><button type="button" class="lb-p" aria-label="Previous photo">‹</button>
+    <figure><div class="lb-frame"><img alt=""></div><figcaption></figcaption></figure><button type="button" class="lb-n" aria-label="Next photo">›</button><div class="lb-c"></div>`;
+  document.body.appendChild(box);
+  const img = box.querySelector("img"), cap = box.querySelector("figcaption"), cnt = box.querySelector(".lb-c");
+  let list = [], i = 0, lastFocus = null, sx = 0;
+  const big = src => src.replace(/([?&])w=\d+/, "$1w=1600");
+  const show = k => {
+    i = (k + list.length) % list.length;
+    const im = list[i].querySelector("img");
+    img.classList.remove("zoomed");
+    img.src = big(im.currentSrc || im.src); img.alt = im.alt;
+    cap.textContent = im.alt || "";
+    cnt.textContent = list.length > 1 ? `${i + 1} / ${list.length}` : "";
+    box.classList.toggle("single", list.length < 2);
+  };
+  const close = () => { box.classList.remove("on"); document.documentElement.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); };
+  document.addEventListener("click", e => {
+    const item = e.target.closest(ITEMS);
+    if (!item || e.target.closest("a[href], button") && !e.target.closest("#gallery a")) return;   // let real links/buttons inside cards work
+    const group = item.closest(GROUPS) || item.parentElement;
+    list = [...group.querySelectorAll(ITEMS)].filter(el => el.querySelector("img") && el.offsetParent !== null);
+    if (!list.length) return;
+    e.preventDefault();
+    lastFocus = document.activeElement;
+    show(list.indexOf(item));
+    box.classList.add("on"); document.documentElement.style.overflow = "hidden";
+    box.querySelector(".lb-x").focus();
+  });
+  box.querySelector(".lb-x").onclick = close;
+  box.querySelector(".lb-p").onclick = () => show(i - 1);
+  box.querySelector(".lb-n").onclick = () => show(i + 1);
+  box.addEventListener("click", e => { if (e.target === box || e.target.tagName === "FIGURE") close(); });
+  // click the big photo to zoom in further; move the mouse to look around
+  img.addEventListener("click", e => {
+    const r = img.getBoundingClientRect();
+    img.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`;
+    img.classList.toggle("zoomed");
+  });
+  img.addEventListener("mousemove", e => {
+    if (!img.classList.contains("zoomed")) return;
+    const r = img.getBoundingClientRect();
+    img.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`;
+  });
+  document.addEventListener("keydown", e => {
+    if (!box.classList.contains("on")) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowRight") show(i + 1); else if (e.key === "ArrowLeft") show(i - 1);
+  });
+  box.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50 && !img.classList.contains("zoomed")) show(i + (dx < 0 ? 1 : -1));
+  });
+})();
+
+/* ---------- optional add-ons (switched on by filling the CONFIG block) ---------- */
+// WhatsApp clicks count as leads in Analytics / Pixel
+document.addEventListener("click", e => { if (e.target.closest('a[href*="wa.me/"]')) trackLead("WhatsApp click"); });
+
+// Google Analytics 4 (CONFIG.gaId = "G-XXXXXXX")
+if (CONFIG.gaId) {
+  const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.gaId);
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", CONFIG.gaId);
+}
+// Meta (Facebook / Instagram) Pixel (CONFIG.pixelId = "1234567890")
+if (CONFIG.pixelId) {
+  const q = window.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+  if (!window._fbq) window._fbq = q;
+  q.push = q; q.loaded = true; q.version = "2.0"; q.queue = [];
+  const s = document.createElement("script"); s.async = true; s.src = "https://connect.facebook.net/en_US/fbevents.js";
+  document.head.appendChild(s);
+  fbq("init", CONFIG.pixelId); fbq("track", "PageView");
+}
+
+// small loader for the QR code library (used by the payment box)
+const loadQR = () => window.QRCode ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+
+// online payment / advance booking (CONFIG.upi = "name@okbank" and/or CONFIG.payLink = Razorpay / PhonePe payment link)
+if (CONFIG.upi || CONFIG.payLink) {
+  const amt = CONFIG.payAmount ? String(CONFIG.payAmount).replace(/[^\d.]/g, "") : "";
+  const upiUrl = CONFIG.upi ? `upi://pay?pa=${encodeURIComponent(CONFIG.upi)}&pn=${encodeURIComponent(BIZ.brand)}&cu=INR${amt ? "&am=" + amt : ""}&tn=${encodeURIComponent("Advance - " + BIZ.brand)}` : "";
+  $$("form[data-contact]:not(.news)").forEach((form, i) => {
+    const box = document.createElement("div");
+    box.className = "paybox";
+    box.innerHTML = `<b>💳 Pay advance${amt ? " · ₹" + Number(amt).toLocaleString("en-IN") : ""}</b><p>Secure your booking instantly.${CONFIG.upi ? " Scan the QR or tap to pay with any UPI app." : ""}</p>
+      <div class="pay-row">${CONFIG.upi ? `<div class="pay-qr" id="payQr${i}"></div>` : ""}<div class="pay-btns">
+      ${CONFIG.upi ? `<a class="btn btn-main" href="${upiUrl}">Pay with UPI</a><small>UPI ID: ${CONFIG.upi}</small>` : ""}
+      ${CONFIG.payLink ? `<a class="btn ${CONFIG.upi ? "btn-ghost" : "btn-main"}" href="${CONFIG.payLink}" target="_blank" rel="noopener">Pay by Card / Netbanking</a>` : ""}</div></div>`;
+    form.appendChild(box);
+    if (CONFIG.upi) loadQR().then(() => new QRCode(document.getElementById("payQr" + i), { text: upiUrl, width: 116, height: 116 })).catch(() => {});
+  });
+}
+
+// Google reviews (CONFIG.reviewUrl = the "write a review" link from Google Business Profile)
+if (CONFIG.reviewUrl) {
+  const f = document.querySelector("footer");
+  if (f) f.insertAdjacentHTML("beforeend", `<div class="g-review-wrap"><a class="g-review" href="${CONFIG.reviewUrl}" target="_blank" rel="noopener">⭐ Review us on Google</a></div>`);
+  document.addEventListener("click", e => { const r = e.target.closest(".trust span"); if (r && /★|⭐/.test(r.textContent)) open(CONFIG.reviewUrl, "_blank"); });
+}
+
+// language switch via Google Translate (CONFIG.translate = "hi,mr,gu,ta,te,bn,pa,kn,ml")
+if (CONFIG.translate && themeBtn && themeBtn.parentElement.classList.contains("nav-r")) {
+  const NAMES = { hi: "हिन्दी", mr: "मराठी", gu: "ગુજરાતી", ta: "தமிழ்", te: "తెలుగు", bn: "বাংলা", pa: "ਪੰਜਾਬੀ", kn: "ಕನ್ನಡ", ml: "മലയാളം", ur: "اردو", or: "ଓଡ଼ିଆ" };
+  const cur = (document.cookie.match(/googtrans=\/en\/(\w+)/) || [])[1] || "en";
+  const sel = document.createElement("select");
+  sel.className = "lang notranslate"; sel.setAttribute("aria-label", "Language");
+  sel.innerHTML = ["en", ...CONFIG.translate.split(",").map(x => x.trim()).filter(Boolean)].map(c => `<option value="${c}"${c === cur ? " selected" : ""}>${c === "en" ? "🌐 EN" : NAMES[c] || c}</option>`).join("");
+  themeBtn.before(sel);
+  sel.onchange = () => {
+    const v = sel.value, host = location.hostname;
+    const set = val => { document.cookie = `googtrans=${val};path=/`; if (host) document.cookie = `googtrans=${val};path=/;domain=${host}`; };
+    set(v === "en" ? "/en/en" : `/en/${v}`);
+    location.reload();
+  };
+  if (cur !== "en") {
+    const holder = document.createElement("div"); holder.id = "gt_el"; holder.style.display = "none"; document.body.appendChild(holder);
+    window.gtInit = () => new google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "gt_el");
+    const s = document.createElement("script"); s.src = "https://translate.google.com/translate_a/element.js?cb=gtInit"; document.body.appendChild(s);
+  }
+}
+
+/* ---------- Google business info (schema.org LocalBusiness), built from BIZ + CONFIG so it always matches the page ---------- */
+try {
+  const ld = {
+    "@context": "https://schema.org", "@type": "LocalBusiness",
+    name: BIZ.brand, description: BIZ.sub, url: location.href.split("#")[0],
+    telephone: CONFIG.phone || undefined, email: CONFIG.email || undefined,
+    image: BIZ.gallery?.[0] && !String(BIZ.gallery[0][0]).startsWith("data:") ? new URL(IMG(BIZ.gallery[0][0], 1200), location.href).href : undefined,
+    address: CONFIG.address ? { "@type": "PostalAddress", streetAddress: CONFIG.address, addressCountry: "IN" } : undefined,
+    sameAs: Object.values(CONFIG.social || {}).filter(u => /^https?:\/\/[^/]+\/[^/?#]+/.test(u)),   // real profile links only, not a bare instagram.com/
+    makesOffer: (BIZ.services || []).slice(0, 8).map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s[1], description: s[2] } })),
+  };
+  let tag = document.querySelector('script[type="application/ld+json"]');
+  if (!tag) { tag = document.createElement("script"); tag.type = "application/ld+json"; document.head.appendChild(tag); }
+  tag.textContent = JSON.stringify(ld);
+} catch (e) { /* never break the page for this */ }
+
+
+/* ---------- page content ---------- */
+$("#hTag").textContent = BIZ.tag;
+$("#hTitle").innerHTML = BIZ.title;
+$("#hSub").textContent = BIZ.sub;
+$("#stats").innerHTML = BIZ.stats.slice(0, 4).map(s => `<div class="stat reveal"><h3><em data-count="${s[0]}" data-suf="${s[1]}">0</em></h3><p>${s[2]}</p></div>`).join("");
+$("#aImg1").src = IMG(BIZ.gallery[0][0], 900);
+$("#aImg2").src = IMG(BIZ.gallery[1][0], 700);
+$("#aTitle").innerHTML = BIZ.about.title;
+$("#aText").textContent = BIZ.about.text;
+$("#aChecks").innerHTML = BIZ.about.checks.map(c => `<div><span>✓</span>${c}</div>`).join("");
+$("#svc").innerHTML = BIZ.services.map(s => `<div class="card reveal"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("");
+$("#gallery").innerHTML = BIZ.gallery.map((g, i) => `<a data-t="${g[1]}"><img src="${IMG(g[0], i === 0 || i === 3 ? 1000 : 600)}" alt="${g[1]}" loading="lazy" onerror="this.remove()"></a>`).join("");
+$("#track").innerHTML = BIZ.reviews.map(r => `<div class="t"><div class="stars">★★★★★</div><blockquote>"${r[3]}"</blockquote><div class="who"><img src="https://i.pravatar.cc/100?img=${r[2]}" alt=""><div><b>${r[0]}</b><br><small>${r[1]}</small></div></div></div>`).join("");
+$("#faqList").innerHTML = BIZ.faq.map(f => `<div class="q reveal"><button type="button">${f[0]} <span>+</span></button><div class="a">${f[1]}</div></div>`).join("");
+$("#map").src = "https://maps.google.com/maps?q=" + encodeURIComponent(CONFIG.mapQuery) + "&z=14&output=embed";
+
+// newer sections (each hides itself when its list is empty)
+const list = k => Array.isArray(BIZ[k]) ? BIZ[k] : [];
+const drop = (sel, arr) => { if (!arr.length) { const s = $(sel); s && s.remove(); } };
+$("#bdRow").innerHTML = [...list("badges"), ...list("badges")].map(b => `<span>${b}</span>`).join("");
+drop("#badges", list("badges"));
+$("#whyList").innerHTML = list("why").slice(0, 4).map(w => `<div class="why-item"><div class="ic">${w[0]}</div><div><h3>${w[1]}</h3><p>${w[2]}</p></div></div>`).join("");
+$("#whyImg").src = IMG((BIZ.gallery[2] || BIZ.gallery[0])[0], 800);
+{ const s = list("stats").find(x => String(x[1]).includes("★")) || list("stats")[0]; if (s) { $("#whyStat").textContent = s[0] + s[1]; $("#whyStatL").textContent = s[2]; } else $(".why-pic .chip").remove(); }
+drop("#why", list("why"));
+$("#steps").innerHTML = list("process").slice(0, 4).map(p => `<div class="step reveal"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
+drop("#process", list("process"));
+$("#planList").innerHTML = list("plans").map((p, i) => `<div class="plan reveal${i === 1 ? " pop" : ""}">${i === 1 ? '<span class="rib">★ MOST POPULAR</span>' : ""}
+  <h3>${p[0]}</h3><div class="price"><em>${p[1]}</em><small> ${p[2]}</small></div><ul>${(p[3] || []).map(f => `<li>${f}</li>`).join("")}</ul>
+  <a href="#contact" class="btn ${i === 1 ? "btn-main" : "btn-ghost"}" data-plan="${p[0]}">Choose ${p[0]}</a></div>`).join("");
+drop("#pricing", list("plans"));
+$$("[data-plan]").forEach(a => a.addEventListener("click", () => { $("form[data-contact] [name=message]").value = `I'm interested in the ${a.dataset.plan} package.`; }));
+$("#bnTitle").innerHTML = BIZ.offer ? "🎁 Special Offer <span style='opacity:.85'>For You</span>" : "Ready To Get Started?";
+$("#bnText").textContent = BIZ.offer || "Message us now and get a quick reply. We are happy to help.";
+$("#hoursBox").insertAdjacentHTML("beforeend", list("hours").map(h => `<div><span>${h[0]}</span><b>${h[1]}</b></div>`).join(""));
+drop("#hoursBox", list("hours"));
+$("#fAbout").textContent = BIZ.sub;
+
+// nav + mobile menu + back to top
+addEventListener("scroll", () => { $("#nav").classList.toggle("scrolled", scrollY > 40); $("#toTop").classList.toggle("show", scrollY > 600); });
+$("#burger").onclick = () => $("#links").classList.toggle("open");
+$$("#links a").forEach(a => a.addEventListener("click", () => $("#links").classList.remove("open")));
+
+// reveal + counters
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("show");
+  const c = e.target.querySelector("[data-count]");
+  if (c && !c.done) {
+    c.done = true;
+    const end = +c.dataset.count, dec = end % 1 ? 1 : 0, t0 = performance.now();
+    const step = t => { const p = Math.min((t - t0) / 1800, 1); c.textContent = (end * (1 - Math.pow(1 - p, 3))).toFixed(dec) + c.dataset.suf; p < 1 && requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+}), { threshold: .15 });
+$$(".reveal").forEach(el => io.observe(el));
+
+// 3D tilt cards
+$$(".card").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.style.transform = `perspective(900px) rotateY(${(x - .5) * 16}deg) rotateX(${(.5 - y) * 16}deg) translateY(-6px)`;
+    card.style.setProperty("--mx", x * 100 + "%"); card.style.setProperty("--my", y * 100 + "%");
+  });
+  card.addEventListener("mouseleave", () => card.style.transform = "");
+});
+
+// testimonials slider
+const track = $("#track"), dots = $("#dots"), slides = track.children.length; let cur = 0;
+const go = i => { cur = i; track.style.transform = `translateX(-${i * 100}%)`; [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i)); };
+for (let i = 0; i < slides; i++) { const b = document.createElement("button"); b.setAttribute("aria-label", "Review " + (i + 1)); b.onclick = () => go(i); dots.appendChild(b); }
+go(0); setInterval(() => go((cur + 1) % slides), 5000);
+
+// FAQ
+$$(".q button").forEach(b => b.onclick = () => b.parentElement.classList.toggle("open"));
+</script>
+
+<script type="module">
+  import * as THREE from "three";
+  const canvas = document.getElementById("bg3d");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, 1, .1, 100);
+  camera.position.z = 8;
+
+  scene.add(new THREE.AmbientLight(0xffffff, .35));
+  const l1 = new THREE.PointLight(0xffffff, 60); l1.position.set(5, 3, 5); scene.add(l1);
+  const l2 = new THREE.PointLight(0xffffff, 60); l2.position.set(-5, -3, 4); scene.add(l2);
+
+  // central object
+  const group = new THREE.Group(); scene.add(group);
+  const matA = new THREE.MeshStandardMaterial({ metalness: .7, roughness: .2, flatShading: true });
+  const matB = new THREE.MeshStandardMaterial({ metalness: .6, roughness: .3 });
+  const matC = new THREE.MeshStandardMaterial({ color: 0xf2f2f8, metalness: .25, roughness: .35, flatShading: true });
+  /* ===== 3D HERO MODELS: one per business type (BIZ.model). Used by the standard + premium pages. =====
+   M = { a: main material, b: accent material, c: neutral material }. Each model fits in a ~2.2 radius around the centre.
+   A model can animate parts through group.userData.tick(t). */
+function makeModel(THREE, kind, M) {
+  const G = new THREE.Group(), PI = Math.PI;
+  const mesh = (geo, mat, p = [0, 0, 0], r = [0, 0, 0], s) => { const m = new THREE.Mesh(geo, mat); m.position.set(...p); m.rotation.set(...r); if (s) m.scale.set(...s); return m; };
+  const add = (...a) => { const m = mesh(...a); G.add(m); return m; };
+  const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  const C = (rt, rb, h, s = 48) => new THREE.CylinderGeometry(rt, rb, h, s);
+  const S = (r, ...x) => new THREE.SphereGeometry(r, 48, 32, ...x);
+  const T = (r, t, arc = PI * 2) => new THREE.TorusGeometry(r, t, 24, 96, arc);
+  const Lathe = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 64);
+  const Cone = (r, h, s = 48) => new THREE.ConeGeometry(r, h, s);
+  const ticks = [];
+  switch (kind) {
+    case "city": {   // real estate, hotel, architect, construction
+      [[-0.9, -0.3, 2.6], [0.25, -0.85, 1.8], [0.3, 0.45, 3.2], [-0.45, 0.95, 1.4], [1.25, 0.3, 2.2]].forEach(([x, z, h], i) => {
+        add(B(.8, h, .8), i % 2 ? M.a : M.c, [x, h / 2 - 1.6, z]);
+        add(B(.9, .08, .9), M.b, [x, h - 1.58, z]);
+        for (let y = -1.2; y < h - 1.8; y += .42) add(B(.82, .06, .82), M.b, [x, y, z]);   // floor lines
+      });
+      add(C(2.1, 2.1, .12), M.b, [0, -1.66, 0]);
+      break;
+    }
+    case "gem": {   // jewellery
+      add(C(.7, 1.25, .45, 8), M.c, [0, .5, 0]);
+      add(Cone(1.25, 1.3, 8), M.c, [0, -.375, 0], [PI, 0, 0]);
+      add(T(1.9, .09), M.b, [0, -.2, 0], [PI / 2.4, 0, 0]);
+      add(new THREE.OctahedronGeometry(.25), M.a, [1.6, 1.2, 0]);
+      add(new THREE.OctahedronGeometry(.18), M.a, [-1.7, -1, .4]);
+      break;
+    }
+    case "rings": {   // wedding
+      // two interlocked rings, both turned towards the viewer so neither reads as a flat line
+      add(T(1.05, .2), M.b, [-.55, -.15, 0], [.15, .45, 0]);
+      add(T(1.05, .2), M.a, [.55, -.15, .05], [-.2, -.55, .25]);
+      add(C(.2, .12, .18, 8), M.b, [-.55, .97, 0]);
+      add(new THREE.OctahedronGeometry(.34), M.c, [-.55, 1.3, 0], [0, 0, 0], [1, .8, 1]);
+      add(S(.16), M.a, [1.5, 1.4, .3]); add(S(.1), M.b, [-1.7, 1.3, -.2]);
+      break;
+    }
+    case "dumbbell": {   // gym
+      const g = new THREE.Group(); G.add(g); g.rotation.z = .3;
+      g.add(mesh(C(.12, .12, 3.6), M.c, [0, 0, 0], [0, 0, PI / 2]));
+      [-1, 1].forEach(s => {
+        g.add(mesh(C(.85, .85, .3), M.a, [s * 1.1, 0, 0], [0, 0, PI / 2]));
+        g.add(mesh(C(.68, .68, .26), M.b, [s * 1.42, 0, 0], [0, 0, PI / 2]));
+        g.add(mesh(C(.2, .2, .16), M.c, [s * 1.7, 0, 0], [0, 0, PI / 2]));
+      });
+      break;
+    }
+    case "medical": {   // clinic, dental, diagnostic
+      add(B(.7, 2.2, .7), M.a); add(B(2.2, .7, .7), M.a);
+      add(new THREE.CapsuleGeometry(.3, 1, 8, 24), M.b, [1.45, -1.05, .6], [0, 0, .8]);
+      add(new THREE.CapsuleGeometry(.26, .8, 8, 24), M.c, [-1.45, 1.1, .3], [0, 0, -.6]);
+      add(S(.16), M.b, [-1.5, -1.3, .4]);
+      break;
+    }
+    case "gear": {   // bike service, home services
+      const gear = (r, n, mat, x, y, dir) => {
+        const g = new THREE.Group(); g.position.set(x, y, 0); G.add(g);
+        g.add(mesh(C(r, r, .4), mat, [0, 0, 0], [PI / 2, 0, 0]));
+        g.add(mesh(T(r * .32, .1), M.c, [0, 0, .21]));
+        for (let i = 0; i < n; i++) { const a = i / n * PI * 2; g.add(mesh(B(.3, .32, .4), mat, [Math.cos(a) * (r + .12), Math.sin(a) * (r + .12), 0], [0, 0, a])); }
+        ticks.push(t => g.rotation.z = dir * t * .6);
+      };
+      gear(1.05, 12, M.a, -.5, .35, 1); gear(.68, 8, M.b, 1.2, -.85, -1.55);
+      break;
+    }
+    case "cap": {   // education
+      add(B(2.6, .12, 2.6), M.a, [0, .6, 0], [0, PI / 4, 0]);
+      add(C(.95, 1.05, .75), M.a, [0, .2, 0]);
+      add(S(.13), M.b, [0, .72, 0]);
+      add(C(.025, .025, 1), M.b, [1.25, .15, 0]);
+      add(C(.08, .15, .35), M.b, [1.25, -.45, 0]);
+      add(B(2.3, .36, 1.6), M.c, [0, -.75, 0], [0, .15, 0]);
+      add(B(2.1, .36, 1.5), M.b, [0, -1.13, 0], [0, -.12, 0]);
+      break;
+    }
+    case "blocks": {   // play school
+      [[-1, -1, 0], [0, -1, 0], [1, -1, 0], [-.5, -.05, 0], [.5, -.05, 0], [0, .9, 0]].forEach((p, i) =>
+        add(B(.88, .88, .88), [M.a, M.b, M.c][i % 3], p, [0, (i % 2 ? .15 : -.12), (i % 3 - 1) * .04]));
+      add(S(.22), M.a, [1.5, .9, .3]);
+      break;
+    }
+    case "dish": {   // restaurant
+      add(C(1.95, 1.65, .14), M.c, [0, -1.05, 0]);
+      add(S(1.4, 0, PI * 2, 0, PI / 2), M.a, [0, -.97, 0]);
+      add(T(1.4, .07), M.b, [0, -.97, 0], [PI / 2, 0, 0]);
+      add(S(.22), M.b, [0, .55, 0]);
+      add(C(.06, .06, .2), M.b, [0, .4, 0]);
+      break;
+    }
+    case "coffee": {   // cafe
+      add(Lathe([[0, 0], [.7, 0], [.9, .12], [1.02, 1.5], [.96, 1.5], [.86, .18], [0, .18]]), M.c, [0, -1, 0]);
+      add(C(.93, .93, .04), M.a, [0, .35, 0]);
+      add(T(.38, .1, PI), M.c, [1.05, -.3, 0], [0, 0, -PI / 2]);
+      add(C(1.6, 1.3, .12), M.b, [0, -1.06, 0]);
+      for (let i = 0; i < 3; i++) { const st = add(T(.22 + i * .05, .03, PI), M.b, [(i - 1) * .3, .75 + i * .3, 0], [0, 0, i % 2 ? PI : 0]); ticks.push(t => st.position.y = .75 + i * .3 + Math.sin(t * 1.5 + i) * .1); }
+      break;
+    }
+    case "cake": {   // bakery, banquet
+      add(C(1.5, 1.5, .8), M.c, [0, -1.05, 0]); add(T(1.5, .08), M.b, [0, -.65, 0], [PI / 2, 0, 0]);
+      add(C(1.1, 1.1, .7), M.a, [0, -.3, 0]); add(T(1.1, .07), M.b, [0, .05, 0], [PI / 2, 0, 0]);
+      add(C(.7, .7, .6), M.c, [0, .35, 0]); add(T(.7, .06), M.b, [0, .65, 0], [PI / 2, 0, 0]);
+      add(S(.2), M.a, [-.25, .82, .1]);
+      add(C(.05, .05, .55), M.c, [.2, .93, 0]);
+      const fl = add(S(.09), M.b, [.2, 1.28, 0], [0, 0, 0], [1, 1.6, 1]);
+      ticks.push(t => fl.scale.y = 1.6 + Math.sin(t * 9) * .25);
+      break;
+    }
+    case "globe": {   // travel, visa
+      add(S(1.35), M.a);
+      add(T(1.38, .035), M.b, [0, 0, 0], [PI / 2, 0, 0]);
+      add(T(1.38, .035), M.b);
+      add(T(1.38, .035), M.b, [0, 0, 0], [0, PI / 2, 0]);
+      const orbit = new THREE.Group(); orbit.rotation.set(.45, 0, .25); G.add(orbit);
+      orbit.add(mesh(T(2.05, .02), M.c, [0, 0, 0], [PI / 2, 0, 0]));
+      const plane = new THREE.Group(); orbit.add(plane);
+      plane.add(mesh(new THREE.CapsuleGeometry(.11, .55, 6, 16), M.c, [0, 0, 0], [PI / 2, 0, 0]));
+      plane.add(mesh(B(.9, .04, .2), M.b)); plane.add(mesh(B(.35, .04, .12), M.b, [0, 0, -.3]));
+      ticks.push(t => { const a = t * .8; plane.position.set(Math.cos(a) * 2.05, 0, Math.sin(a) * 2.05); plane.rotation.y = -a; });
+      break;
+    }
+    case "coins": {   // CA / tax
+      for (let i = 0; i < 6; i++) add(C(.85, .85, .16), M.b, [.35 + (i % 2) * .05, -1.2 + i * .17, 0]);
+      for (let i = 0; i < 3; i++) add(C(.7, .7, .16), M.c, [1.6, -1.2 + i * .17, .5]);
+      add(T(.68, .04), M.a, [.4, -.26, 0], [PI / 2, 0, 0]);
+      add(B(.24, 1.7, .24), M.a, [-1.3, -.15, 0]);
+      add(Cone(.42, .6, 4), M.a, [-1.3, 1, 0]);
+      break;
+    }
+    case "shield": {   // insurance
+      const s = new THREE.Shape();
+      s.moveTo(0, 1.5); s.quadraticCurveTo(.9, 1.3, 1.3, 1.2); s.lineTo(1.3, .2); s.quadraticCurveTo(1.2, -1, 0, -1.6);
+      s.quadraticCurveTo(-1.2, -1, -1.3, .2); s.lineTo(-1.3, 1.2); s.quadraticCurveTo(-.9, 1.3, 0, 1.5);
+      const geo = new THREE.ExtrudeGeometry(s, { depth: .35, bevelEnabled: true, bevelThickness: .08, bevelSize: .08, bevelSegments: 4, curveSegments: 24 }); geo.center();
+      add(geo, M.a);
+      add(B(.24, .7, .16), M.c, [-.35, -.1, .3], [0, 0, .75]);
+      add(B(.24, 1.3, .16), M.c, [.22, .15, .3], [0, 0, -.6]);
+      break;
+    }
+    case "scales": {   // legal
+      add(C(.08, .08, 2.6), M.c); add(C(.75, .95, .2), M.b, [0, -1.35, 0]);
+      add(B(2.9, .1, .1), M.b, [0, 1.1, 0]); add(S(.16), M.b, [0, 1.32, 0]);
+      [-1, 1].forEach(s => {
+        add(C(.015, .015, 1.05), M.c, [s * 1.35, .58, 0]);
+        add(S(.58, 0, PI * 2, PI / 2, PI / 2), M.a, [s * 1.35, .08, 0]);
+      });
+      break;
+    }
+    case "camera": {   // photography
+      add(B(2.6, 1.6, 1), M.a);
+      add(C(.72, .78, .6), M.c, [0, 0, .75], [PI / 2, 0, 0]);
+      add(C(.52, .52, .62), M.b, [0, 0, .8], [PI / 2, 0, 0]);
+      add(T(.72, .05), M.b, [0, 0, 1.06]);
+      add(B(.55, .3, .3), M.c, [.8, .95, 0]);
+      add(C(.18, .18, .15), M.b, [-.8, .88, 0]);
+      break;
+    }
+    case "lotus": {   // yoga
+      const ring = (n, tilt, mat, len) => { for (let i = 0; i < n; i++) {
+        const pv = new THREE.Group(); pv.rotation.y = i / n * PI * 2 + (n % 2 ? .3 : 0); pv.position.y = -.5;
+        const inner = new THREE.Group(); inner.rotation.x = tilt; pv.add(inner);
+        inner.add(mesh(S(.5), mat, [0, len, 0], [0, 0, 0], [.48, 1.25, .2])); G.add(pv);
+      } };
+      ring(8, 1.05, M.a, .62); ring(6, .5, M.c, .58); ring(4, .18, M.a, .5);
+      add(S(.32), M.b, [0, -.3, 0]);
+      add(S(2, 0, PI * 2, 0, PI), M.b, [0, -.75, 0], [0, 0, 0], [1, .06, 1]);
+      G.scale.setScalar(1.35); G.position.y = .25;   // it is wide and low, so show it larger
+      break;
+    }
+    case "flower": {   // florist
+      const head = new THREE.Group(); head.position.y = .55; G.add(head);
+      for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2; head.add(mesh(S(.55), M.a, [Math.cos(a) * .82, Math.sin(a) * .82, 0], [0, 0, a - PI / 2], [.55, 1.05, .22])); }
+      head.add(mesh(S(.42), M.b, [0, 0, .1], [0, 0, 0], [1, 1, .6]));
+      add(C(.06, .06, 2.1), M.c, [0, -1.05, -.05]);
+      add(S(.5), M.c, [.45, -1.1, 0], [0, 0, -.8], [.35, .9, .15]);
+      ticks.push(t => head.rotation.z = t * .3);
+      break;
+    }
+    case "scissors": {   // salon
+      [-1, 1].forEach(s => {
+        const g = new THREE.Group(); G.add(g);
+        g.add(mesh(Cone(.18, 2.5, 4), M.c, [0, 1.15, 0], [0, 0, 0], [1, 1, .35]));
+        g.add(mesh(B(.16, .9, .1), M.c, [0, -.4, 0]));
+        g.add(mesh(T(.42, .1), M.a, [s * .16, -1.2, 0]));
+        ticks.push(t => g.rotation.z = s * (.24 + Math.sin(t * 1.6) * .12));
+      });
+      add(S(.13), M.b, [0, 0, .1]);
+      add(new THREE.OctahedronGeometry(.18), M.b, [1.5, 1.2, .3]);
+      break;
+    }
+    case "lipstick": {   // makeup
+      add(C(.55, .55, 1.15), M.b, [0, -1.05, 0]);
+      add(C(.5, .5, .8), M.c, [0, -.08, 0]);
+      add(C(.42, .42, .6), M.a, [0, .6, 0]);
+      add(C(.18, .42, .55), M.a, [0, 1.15, 0], [0, 0, .28]);
+      add(S(.55, 0, PI * 2, 0, PI / 2), M.b, [1.55, -1.3, .2], [0, 0, 0], [1, .55, 1]);
+      add(C(.55, .55, .05), M.c, [1.55, -1.32, .2]);
+      break;
+    }
+    case "bag": {   // retail, boutique
+      add(B(2, 2, .9), M.a, [-.2, -.45, 0]);
+      add(T(.55, .08, PI), M.c, [-.2, .55, 0]);
+      add(B(.42, .55, .04), M.b, [.65, .05, .47], [0, 0, .2]);
+      add(B(1.1, 1.1, .5), M.b, [1.25, -.95, -.6]);
+      add(T(.3, .05, PI), M.c, [1.25, -.4, -.6]);
+      break;
+    }
+    case "phone": {   // mobile repair
+      add(B(1.45, 2.85, .18), M.c);
+      add(B(1.28, 2.6, .02), M.a, [0, 0, .1]);
+      add(B(.4, .07, .02), M.c, [0, 1.18, .12]);   // notch
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++)   // app icons on the screen
+        add(B(.26, .26, .03), (r + c) % 3 ? M.c : M.b, [(c - 1) * .38, .7 - r * .42, .125]);
+      add(B(.9, .07, .02), M.c, [0, -1.05, .12]);   // home bar
+      // repair wrench beside the phone
+      const wr = new THREE.Group(); wr.position.set(1.05, -.9, .5); wr.rotation.z = .7; G.add(wr);
+      wr.add(mesh(B(.16, 1.3, .1), M.b));
+      wr.add(mesh(T(.2, .07, PI * 1.5), M.b, [0, .75, 0], [0, 0, -PI * .25]));
+      [[1.35, 1, .5], [-1.35, .7, .4], [1.4, -.8, .3], [-1.3, -1.1, .6]].forEach(([x, y, z], i) => {
+        const tile = add(B(.42, .42, .1), [M.a, M.b][i % 2], [x, y, z], [0, 0, .2]);
+        ticks.push(t => tile.position.y = y + Math.sin(t * 1.4 + i) * .12);
+      });
+      break;
+    }
+    case "glasses": {   // optical
+      [-1, 1].forEach(s => {
+        add(T(.62, .09), M.a, [s * .8, 0, 0]);
+        add(C(.58, .58, .03), M.c, [s * .8, 0, 0], [PI / 2, 0, 0]);
+        add(B(.08, .08, 1.8), M.a, [s * 1.43, .1, -.9]);
+      });
+      add(T(.22, .07, PI), M.a, [0, .1, 0]);
+      break;
+    }
+    case "paw": {   // pet care
+      add(S(.85), M.a, [0, -.35, 0], [0, 0, 0], [1, .82, .45]);
+      [[-1, .55], [-.38, 1.05], [.38, 1.05], [1, .55]].forEach(([x, y]) => add(S(.36), M.a, [x, y, 0], [0, 0, 0], [1, 1.18, .5]));
+      add(C(.13, .13, 1.6), M.c, [0, -1.65, .3], [0, 0, PI / 2]);
+      [-1, 1].forEach(s => { add(S(.19), M.c, [s * .82, -1.55, .3]); add(S(.19), M.c, [s * .82, -1.77, .3]); });
+      break;
+    }
+    case "trophy": {   // coaching
+      add(Lathe([[0, 0], [.22, 0], [.26, .15], [.16, .5], [.22, .75], [.85, 1.15], [1, 2], [.92, 2], [.8, 1.22], [0, 1.02]]), M.b, [0, -1.45, 0]);
+      [-1, 1].forEach(s => add(T(.36, .07, PI), M.b, [s * .95, .1, 0], [0, 0, s * PI / 2]));
+      add(B(1.3, .32, 1.3), M.a, [0, -1.6, 0]);
+      const st = add(new THREE.OctahedronGeometry(.28), M.c, [0, 1.05, 0]);
+      ticks.push(t => { st.rotation.y = t * 2; st.position.y = 1.05 + Math.sin(t * 2) * .08; });
+      break;
+    }
+    case "ball": {   // sports
+      add(S(1.35), M.c);
+      add(T(1.36, .045), M.a);
+      add(T(1.36, .045), M.a, [0, 0, 0], [0, PI / 2, 0]);
+      add(T(1.36, .045), M.b, [0, 0, 0], [PI / 2, 0, 0]);
+      break;
+    }
+    case "music": {   // music & dance
+      add(S(.38), M.a, [-.8, -1, 0], [0, 0, .4], [1.3, .9, .6]);
+      add(S(.38), M.a, [.85, -.6, 0], [0, 0, .4], [1.3, .9, .6]);
+      add(C(.06, .06, 2.05), M.c, [-.38, .02, 0]); add(C(.06, .06, 2.05), M.c, [1.27, .42, 0]);
+      add(B(1.75, .3, .12), M.a, [.45, 1.18, 0], [0, 0, .23]);
+      for (let i = 0; i < 5; i++) { const bar = add(B(.2, 1, .2), M.b, [-1.6 + i * .3, -1.9, .4]); ticks.push(t => bar.scale.y = .35 + Math.abs(Math.sin(t * 3 + i)) * .8); }
+      break;
+    }
+    case "house": {   // cleaning, PG, farmhouse
+      add(B(2, 1.5, 1.8), M.c, [0, -.6, 0]);
+      add(Cone(1.75, 1.1, 4), M.a, [0, .7, 0], [0, PI / 4, 0]);
+      add(B(.45, .8, .05), M.b, [0, -.95, .92]);
+      [-1, 1].forEach(s => add(B(.4, .4, .05), M.b, [s * .6, -.4, .92]));
+      add(B(.3, .6, .3), M.a, [.6, .95, -.3]);
+      add(C(2, 2, .1), M.b, [0, -1.4, 0]);
+      break;
+    }
+    case "boxes": {   // packers & movers
+      add(B(1.5, 1, 1.25), M.a, [0, -1, 0]); add(B(.32, .02, 1.26), M.b, [0, -.49, 0]);
+      add(B(1.15, .82, 1), M.c, [-.05, -.08, 0], [0, .3, 0]); add(B(.28, .02, 1.01), M.b, [-.05, .34, 0], [0, .3, 0]);
+      add(B(.8, .62, .7), M.a, [.05, .64, 0], [0, -.2, 0]); add(B(.22, .02, .71), M.b, [.05, .96, 0], [0, -.2, 0]);
+      break;
+    }
+    case "car": {   // car service, driving school
+      add(B(3, .7, 1.4), M.a, [0, -.3, 0]);
+      add(B(1.6, .62, 1.3), M.c, [-.15, .36, 0]);
+      [-1, 1].forEach(s => add(B(.05, .16, .3), M.b, [1.52, -.2, s * .45]));
+      const wheels = [];
+      [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([x, z]) => {
+        const w = new THREE.Group(); w.position.set(x * 1, -.68, z * .72); G.add(w);
+        w.add(mesh(C(.42, .42, .3), M.c, [0, 0, 0], [PI / 2, 0, 0]));
+        w.add(mesh(C(.2, .2, .32), M.b, [0, 0, 0], [PI / 2, 0, 0]));
+        w.add(mesh(B(.06, .7, .33), M.b)); wheels.push(w);
+      });
+      ticks.push(t => wheels.forEach(w => w.rotation.z = -t * 3));
+      break;
+    }
+    case "cards": {   // printing
+      for (let i = 0; i < 5; i++) add(B(2.2, 1.3, .04), [M.a, M.c, M.b][i % 3], [(i - 2) * .12, (i - 2) * .1, i * .07], [0, 0, (i - 2) * .18]);
+      [M.a, M.b, M.c].forEach((m, i) => add(S(.2), m, [-1.4 + i * .5, -1.4, .5]));
+      break;
+    }
+    case "apple": {   // nutrition
+      add(S(1.2), M.a, [0, -.2, 0], [0, 0, 0], [1, .92, 1]);
+      add(C(.05, .07, .5), M.c, [0, 1.05, 0], [0, 0, .15]);
+      add(S(.4), M.b, [.38, 1.1, 0], [0, 0, -.5], [1, .22, .5]);
+      add(S(.28), M.b, [-1.5, -1, .5], [0, 0, .6], [1, .22, .5]);
+      break;
+    }
+    /* ---------- models for the newer categories ---------- */
+    case "rocket": {   // app launch, startups
+      const R = new THREE.Group(); R.rotation.z = -.45; G.add(R);
+      R.add(mesh(Lathe([[0, -1.3], [.55, -1.2], [.62, -.2], [.55, .6], [.32, 1.2], [0, 1.55]]), M.c));
+      R.add(mesh(C(.26, .26, .08), M.a, [0, .35, .52], [PI / 2, 0, 0])); R.add(mesh(T(.27, .05), M.b, [0, .35, .56]));
+      for (let i = 0; i < 3; i++) { const f = new THREE.Group(); f.rotation.y = i * PI * 2 / 3; f.add(mesh(B(.08, .7, .55), M.a, [0, -1.05, .7], [-.3, 0, 0])); R.add(f); }
+      const fl = mesh(Cone(.35, .9, 24), M.b, [0, -1.75, 0], [PI, 0, 0]); R.add(fl);
+      ticks.push(t => { fl.scale.y = .8 + Math.sin(t * 18) * .2; R.position.y = Math.sin(t * 1.5) * .12; });
+      break;
+    }
+    case "robot": {   // robotics, AI chatbot
+      add(B(1.5, 1.15, 1.1), M.c, [0, .75, 0]);
+      [-1, 1].forEach(s => { add(S(.17), M.b, [s * .35, .82, .56]); add(C(.1, .1, .3), M.a, [s * .82, .75, 0], [0, 0, PI / 2]); });
+      add(B(.6, .08, .05), M.a, [0, .45, .56]);
+      add(C(.04, .04, .45), M.a, [0, 1.5, 0]); const ant = add(S(.12), M.b, [0, 1.78, 0]);
+      add(B(1.25, 1.15, .9), M.a, [0, -.65, 0]); add(C(.22, .22, .05), M.b, [0, -.55, .47], [PI / 2, 0, 0]);
+      [-1, 1].forEach(s => { const arm = new THREE.Group(); arm.position.set(s * .8, -.25, 0); arm.add(mesh(C(.13, .13, .95), M.c, [0, -.45, 0])); arm.add(mesh(S(.18), M.b, [0, -.98, 0])); G.add(arm); ticks.push(t => arm.rotation.z = s * (.25 + Math.sin(t * 2 + s) * .18)); });
+      ticks.push(t => ant.scale.setScalar(1 + Math.sin(t * 6) * .25));
+      break;
+    }
+    case "chip": {   // AI SaaS, tech
+      add(B(2, 2, .3), M.a); add(B(1.3, 1.3, .34), M.c);
+      for (let i = 0; i < 5; i++) { const o = (i - 2) * .36; [[o, 1.2, 0], [o, -1.2, 0], [1.2, o, PI / 2], [-1.2, o, PI / 2]].forEach(([x, y, r]) => add(B(.08, .42, .08), M.b, [x, y, 0], [0, 0, r])); }
+      const glow = add(new THREE.OctahedronGeometry(.32), M.b, [0, 0, .45]);
+      ticks.push(t => { glow.rotation.y = t * 2; glow.rotation.x = t; });
+      break;
+    }
+    case "lock": {   // cyber security
+      add(B(2, 1.7, .75), M.a, [0, -.6, 0]);
+      add(T(.65, .17, PI), M.c, [0, .25, 0]);
+      [-1, 1].forEach(s => add(C(.17, .17, .3), M.c, [s * .65, .15, 0]));
+      add(C(.2, .2, .1), M.b, [0, -.45, .38], [PI / 2, 0, 0]); add(B(.12, .45, .1), M.b, [0, -.8, .38]);
+      const r = add(T(1.9, .03), M.b, [0, -.3, 0], [PI / 2.3, 0, 0]); ticks.push(t => r.rotation.z = t);
+      break;
+    }
+    case "cloud": {   // cloud hosting
+      [[0, .25, .95], [-.85, -.1, .7], [.85, -.1, .72], [-.35, -.3, .6], [.4, -.35, .6]].forEach(([x, y, r]) => add(S(r), M.c, [x, y, 0]));
+      for (let i = 0; i < 3; i++) { const d = add(B(1.4, .26, .7), i === 1 ? M.b : M.a, [0, -1.25 - i * .32, 0]); add(S(.04), M.b, [.55, -1.25 - i * .32, .36]); }
+      const up = add(Cone(.2, .4, 4), M.b, [0, -.2, .9]); ticks.push(t => up.position.y = -.2 + ((t * .6) % 1) * .9);
+      break;
+    }
+    case "truck": {   // logistics
+      add(B(2.3, 1.35, 1.3), M.c, [-.45, .05, 0]);
+      add(B(1.05, 1.05, 1.25), M.a, [1.25, -.1, 0]); add(B(.5, .45, 1.27), M.b, [1.42, .12, 0]);
+      add(B(3.4, .15, 1.2), M.b, [0, -.68, 0]);
+      const wh = [];
+      [-1.1, -.3, 1.25].forEach(x => [-1, 1].forEach(z => { const w = mesh(C(.33, .33, .22), M.a, [x, -.85, z * .62], [PI / 2, 0, 0]); G.add(w); wh.push(w); }));
+      ticks.push(t => wh.forEach(w => w.rotation.y = t * 3));
+      break;
+    }
+    case "solar": {   // solar energy
+      const P = new THREE.Group(); P.rotation.x = 1.05; P.position.y = -.35;   // tilted towards the viewer so the cells are visible G.add(P);
+      P.add(mesh(B(2.8, .08, 1.9), M.b));
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) P.add(mesh(B(.62, .1, .56), M.a, [-1.02 + c * .68, .03, -.62 + r * .62]));
+      add(C(.07, .07, 1.1), M.c, [0, -1.25, .2]);
+      const sun = add(S(.42), M.b, [1.3, 1.45, -.4]);
+      for (let i = 0; i < 8; i++) { const ray = add(B(.06, .25, .06), M.b, [1.3 + Math.cos(i * PI / 4) * .65, 1.45 + Math.sin(i * PI / 4) * .65, -.4], [0, 0, i * PI / 4 - PI / 2]); }
+      ticks.push(t => sun.scale.setScalar(1 + Math.sin(t * 2) * .08));
+      break;
+    }
+    case "watch": {   // luxury watches
+      add(C(1.05, 1.05, .32), M.b, [0, 0, 0], [PI / 2, 0, 0]);
+      add(C(.92, .92, .34), M.c, [0, 0, 0], [PI / 2, 0, 0]);
+      add(T(1.05, .08), M.b);
+      add(B(.95, 1.4, .18), M.a, [0, 1.6, -.05]); add(B(.95, 1.4, .18), M.a, [0, -1.6, -.05]);
+      add(C(.12, .12, .25), M.b, [1.15, 0, 0], [0, 0, PI / 2]);
+      for (let i = 0; i < 12; i++) add(B(.05, i % 3 ? .1 : .2, .02), M.b, [Math.sin(i * PI / 6) * .78, Math.cos(i * PI / 6) * .78, .18], [0, 0, -i * PI / 6]);
+      const hh = new THREE.Group(), mh = new THREE.Group(); hh.position.z = mh.position.z = .2; G.add(hh, mh);
+      hh.add(mesh(B(.07, .45, .02), M.a, [0, .2, 0])); mh.add(mesh(B(.05, .68, .02), M.a, [0, .32, .02]));
+      ticks.push(t => { mh.rotation.z = -t * .8; hh.rotation.z = -t * .07; });
+      break;
+    }
+    case "perfume": {   // perfume
+      add(B(1.5, 1.7, .85), M.c, [0, -.55, 0]);
+      add(B(1.2, 1.4, .6), M.a, [0, -.55, 0]);
+      add(C(.2, .25, .3), M.b, [0, .45, 0]);
+      add(B(.75, .55, .55), M.b, [0, .85, 0]);
+      for (let i = 0; i < 6; i++) { const d = add(S(.06), M.c, [.6, 1, 0]); ticks.push(t => { const p = (t * .5 + i / 6) % 1; d.position.set(.6 + p * 1.2, 1 + Math.sin(p * 6) * .2, Math.cos(i) * p * .5); d.scale.setScalar(1 - p); }); }
+      break;
+    }
+    case "shoe": {   // sneakers
+      add(B(2.7, .3, 1), M.c, [0, -.9, 0]);
+      add(B(2.5, .65, .95), M.a, [.05, -.45, 0]);
+      add(S(.65), M.a, [1.05, -.5, 0], [0, 0, 0], [1.1, .75, .75]);
+      add(B(1.1, 1, .9), M.a, [-.75, .1, 0], [0, 0, .12]);
+      add(B(1.15, .15, .05), M.b, [-.2, -.35, .5], [0, 0, -.25]);
+      for (let i = 0; i < 4; i++) add(B(.5, .05, .05), M.c, [.15 + i * .22, -.05 - i * .05, .45], [0, .25, 0]);
+      add(B(.5, .2, .95), M.b, [-1.3, -.55, 0]);
+      break;
+    }
+    case "headphones": {   // premium audio
+      add(T(1.35, .14, PI), M.c, [0, -.2, 0]);
+      [-1, 1].forEach(s => { add(C(.6, .6, .42), M.a, [s * 1.35, -.55, 0], [0, 0, PI / 2]); add(C(.48, .48, .1), M.b, [s * 1.12, -.55, 0], [0, 0, PI / 2]); });
+      for (let i = 0; i < 3; i++) { const w = add(T(.5 + i * .3, .03, PI / 2), M.b, [1.6, -.55, 0], [0, 0, -PI / 4]); ticks.push(t => w.scale.setScalar(1 + ((t + i * .4) % 1.2) * .4)); }
+      break;
+    }
+    case "gamepad": {   // gaming
+      add(B(2.4, 1, .55), M.c);
+      [-1, 1].forEach(s => add(S(.68), M.c, [s * 1.05, -.35, 0], [0, 0, 0], [1, 1.1, .45]));
+      add(B(.5, .14, .2), M.a, [-.8, .05, .3]); add(B(.14, .5, .2), M.a, [-.8, .05, .3]);
+      [[.75, .25], [1.05, 0], [.75, -.25], [.45, 0]].forEach(([x, y], i) => add(S(.12), i % 2 ? M.b : M.a, [x, y, .3]));
+      add(C(.18, .18, .15), M.b, [-.3, -.35, .28], [PI / 2, 0, 0]); add(C(.18, .18, .15), M.b, [.3, -.35, .28], [PI / 2, 0, 0]);
+      break;
+    }
+    case "burger": {   // burger restaurant
+      add(S(1.25, 0, PI * 2, 0, PI / 2), M.b, [0, .35, 0], [0, 0, 0], [1, .75, 1]);
+      add(C(1.3, 1.3, .3), M.a, [0, .05, 0]);
+      add(C(1.38, 1.38, .08, 6), M.c, [0, .25, 0], [0, .3, 0]);
+      add(C(1.25, 1.2, .12), M.b, [0, -.18, 0]);
+      add(C(1.22, 1.15, .45), M.b, [0, -.5, 0]);
+      for (let i = 0; i < 8; i++) add(S(.06), M.c, [Math.cos(i) * .7, 1.07 - Math.abs(Math.sin(i)) * .2, Math.sin(i * 1.7) * .6]);
+      break;
+    }
+    case "chocolate": {   // chocolate
+      const bar = new THREE.Group(); bar.rotation.set(.3, 0, -.2); G.add(bar);
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) bar.add(mesh(B(.62, .62, .25), M.a, [-.66 + c * .66, -1 + r * .66, 0]));
+      bar.add(mesh(B(2.05, 2.7, .12), M.a, [0, -.01, -.15]));
+      bar.add(mesh(B(2.15, 1.6, .2), M.b, [0, -.55, -.08]));
+      add(S(.35), M.c, [1.5, 1.2, .3]); add(S(.25), M.a, [-1.5, 1.3, 0]);
+      break;
+    }
+    case "sofa": {   // interior design
+      add(B(2.8, .45, 1.2), M.a, [0, -.65, 0]);
+      add(B(2.8, 1.05, .35), M.a, [0, -.05, -.45]);
+      [-1, 1].forEach(s => add(B(.35, .75, 1.2), M.a, [s * 1.4, -.35, 0]));
+      [-1, 1].forEach(s => add(B(1.15, .2, 1), M.c, [s * .62, -.33, .05]));
+      [-1, 1].forEach(s => add(B(.6, .55, .18), M.b, [s * .8, .05, -.2], [-.2, 0, s * .1]));
+      [[-1.3, .5], [1.3, .5], [-1.3, -.5], [1.3, -.5]].forEach(([x, z]) => add(C(.06, .04, .3), M.b, [x, -1.02, z]));
+      add(C(.04, .04, 2.2), M.b, [-1.9, -.1, -.3]); add(Cone(.4, .45, 32), M.c, [-1.9, 1.1, -.3]);
+      break;
+    }
+    case "chair": {   // luxury furniture
+      add(B(1.5, .3, 1.4), M.a, [0, -.45, 0]);
+      add(B(1.5, 1.6, .3), M.a, [0, .45, -.6], [-.12, 0, 0]);
+      [-1, 1].forEach(s => add(B(.25, .55, 1.3), M.c, [s * .85, -.2, 0]));
+      [[-.6, .55], [.6, .55], [-.6, -.55], [.6, -.55]].forEach(([x, z]) => add(C(.06, .04, .9), M.b, [x, -1.05, z]));
+      add(C(.7, .7, .06), M.b, [1.6, -.35, .5]); add(C(.05, .05, .95), M.b, [1.6, -.85, .5]);
+      break;
+    }
+    case "jar": {   // skincare
+      add(C(.95, .95, 1.05), M.c, [-.55, -.8, 0]); add(C(1, 1, .42), M.a, [-.55, 0, 0]);
+      add(Lathe([[0, 0], [.42, 0], [.45, 1.6], [.2, 1.85], [.12, 2.1], [0, 2.1]]), M.c, [.95, -1.35, .2]);
+      add(C(.15, .15, .45), M.a, [.95, .95, .2]); add(B(.3, .1, .12), M.a, [1.1, 1.15, .2]);
+      for (let i = 0; i < 3; i++) { const b = add(S(.13), M.b, [-1.4 + i * .5, 1, .5]); ticks.push(t => b.position.y = 1 + Math.sin(t * 2 + i) * .2); }
+      break;
+    }
+    case "laptop": {   // software, computer institute, co-working
+      add(B(2.8, .12, 1.9), M.c, [0, -.9, .2]);
+      const lid = new THREE.Group(); lid.position.set(0, -.84, -.75); lid.rotation.x = -.25; G.add(lid);
+      lid.add(mesh(B(2.8, 1.85, .1), M.c, [0, .93, 0])); lid.add(mesh(B(2.55, 1.6, .02), M.a, [0, .93, .06]));
+      for (let i = 0; i < 5; i++) lid.add(mesh(B(.4 + (i * 37 % 9) / 9, .1, .02), i % 2 ? M.b : M.c, [-.7 + ((i * 37 % 9) / 18), 1.45 - i * .25, .08]));
+      add(B(.9, .02, .5), M.a, [0, -.83, .65]);
+      const cur = add(B(.06, .2, .02), M.b, [0, .35, -.55]); ticks.push(t => cur.visible = Math.sin(t * 6) > 0);
+      break;
+    }
+    case "mic": {   // music artist, political, influencer
+      add(S(.62), M.c, [0, .95, 0], [0, 0, 0], [1, 1.15, 1]);
+      for (let i = -2; i <= 2; i++) add(T(.62 * Math.cos(i * .3), .02), M.b, [0, .95 + Math.sin(i * .3) * .7, 0], [PI / 2, 0, 0]);
+      add(C(.3, .2, 1.5), M.a, [0, -.2, 0]);
+      add(T(.75, .06, PI), M.b, [0, .5, 0], [0, 0, PI]);
+      add(C(.07, .07, .9), M.b, [0, -1.25, 0]); add(C(.7, .8, .12), M.a, [0, -1.72, 0]);
+      for (let i = 0; i < 3; i++) { const w = add(T(1.1 + i * .3, .03, PI / 2), M.b, [0, .95, 0], [0, 0, -PI / 4]); ticks.push(t => w.scale.setScalar(1 + ((t * .8 + i * .33) % 1) * .3)); }
+      break;
+    }
+    case "crown": {   // royal wedding, personal brand
+      add(C(1.25, 1.15, .55, 48), M.b, [0, -.7, 0]);
+      for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2; add(Cone(.28, 1, 4), M.b, [Math.cos(a) * 1.15, .05, Math.sin(a) * 1.15]); add(S(.13), M.c, [Math.cos(a) * 1.15, .62, Math.sin(a) * 1.15]); add(new THREE.OctahedronGeometry(.12), M.a, [Math.cos(a) * 1.22, -.7, Math.sin(a) * 1.22]); }
+      add(T(1.22, .06), M.c, [0, -.95, 0], [PI / 2, 0, 0]);
+      const g = add(new THREE.OctahedronGeometry(.3), M.a, [0, .2, 0]); ticks.push(t => g.rotation.y = t * 1.5);
+      break;
+    }
+    case "chart": {   // consulting, fintech, trading
+      [.7, 1.2, .95, 1.7, 2.3].forEach((h, i) => { const b = add(B(.45, h, .45), i % 2 ? M.c : M.a, [-1.3 + i * .65, h / 2 - 1.5, 0]); ticks.push(t => b.scale.y = 1 + Math.sin(t * 1.5 + i) * .06); });
+      const pts = [[-1.3, -.3], [-.65, .2], [0, -.05], [.65, .75], [1.3, 1.35]];
+      pts.slice(1).forEach((p, i) => { const q = pts[i], dx = p[0] - q[0], dy = p[1] - q[1], L = Math.hypot(dx, dy); add(C(.05, .05, L), M.b, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + .2, .4], [0, 0, Math.atan2(dy, dx) - PI / 2]); });
+      add(Cone(.18, .4, 16), M.b, [1.45, 1.75, .4], [0, 0, -.7]);
+      add(B(3.4, .08, .9), M.b, [0, -1.55, 0]);
+      break;
+    }
+    case "leaf": {   // ayurveda, organic
+      [[0, .2, 0, 1], [-.85, -.25, .9, .8], [.85, -.3, -.8, .8]].forEach(([x, y, r, s]) => { add(S(.8 * s), M.a, [x, y, 0], [0, 0, r], [.5, 1.3, .14]); add(C(.02, .02, 1.9 * s), M.c, [x, y, .12], [0, 0, r]); });
+      add(Lathe([[0, 0], [.75, 0], [.95, .55], [.9, .7], [0, .5]]), M.b, [0, -1.85, 0]);
+      for (let i = 0; i < 5; i++) add(S(.12), M.c, [Math.cos(i * 1.3) * .55, -1.25, Math.sin(i * 1.3) * .55]);
+      break;
+    }
+    case "factory": {   // manufacturing
+      add(B(3, 1.2, 1.4), M.c, [0, -.9, 0]);
+      for (let i = 0; i < 3; i++) add(B(1, .55, 1.4), M.a, [-1 + i, -.05, 0], [0, 0, .45]);
+      [[.9, 1.8], [1.35, 1.4]].forEach(([x, h]) => add(C(.2, .25, h), M.b, [x, h / 2 - .3, -.3]));
+      for (let i = 0; i < 4; i++) { const s = add(S(.22), M.c, [.9, 1.6, -.3]); ticks.push(t => { const p = (t * .35 + i / 4) % 1; s.position.set(.9 + p * .6, 1.6 + p * 1, -.3); s.scale.setScalar(.6 + p * 1.2); }); }
+      [-1, 0, 1].forEach(x => add(B(.4, .4, .05), M.b, [x, -.9, .72]));
+      break;
+    }
+    case "ship": {   // import export
+      add(B(3.6, .5, 1.1), M.a, [0, -1, 0]); add(Cone(.55, .7, 4), M.a, [2.05, -1, 0], [0, 0, -PI / 2], [1, 1, 1.4]);
+      [[M.b, M.c, M.b], [M.c, M.b, M.a]].forEach((row, y) => row.forEach((m, x) => add(B(.85, .42, .95), m, [-1.05 + x * .9, -.52 + y * .44, 0])));
+      add(B(.6, 1, .8), M.c, [-1.4, .45, 0]); add(C(.1, .1, .5), M.b, [-1.4, 1.15, 0]);
+      add(C(2.6, 2.6, .05, 48), M.b, [0, -1.3, 0], [0, 0, 0], [1, 1, .5]);
+      break;
+    }
+    case "tent": {   // tent house, desert camp
+      add(Cone(1.7, 1.9, 6), M.c, [0, .1, 0]);
+      add(Cone(1.75, .35, 6), M.a, [0, -.58, 0], [PI, 0, 0]);
+      add(Cone(.5, 1, 3), M.a, [0, -.4, 1.3], [0, PI / 6, 0]);
+      add(C(.03, .03, .7), M.b, [0, 1.35, 0]);
+      const fl = add(B(.45, .26, .02), M.b, [.22, 1.55, 0]); ticks.push(t => fl.rotation.y = Math.sin(t * 3) * .4);
+      add(C(2.2, 2.2, .08), M.b, [0, -.85, 0]);
+      for (let i = 0; i < 6; i++) add(S(.08), M.b, [Math.cos(i) * 1.95, -.7, Math.sin(i) * 1.95]);
+      break;
+    }
+    case "bulb": {   // consulting, smart home
+      add(Lathe([[0, -.5], [.4, -.45], [.42, -.1], [.75, .5], [.9, 1.1], [.75, 1.6], [.4, 1.85], [0, 1.9]]), M.c, [0, -.4, 0]);
+      for (let i = 0; i < 3; i++) add(C(.43, .43, .12), M.a, [0, -1 - i * .16, 0]);
+      add(S(.2), M.a, [0, -1.48, 0]);
+      const f = add(T(.25, .04), M.b, [0, .75, 0]);
+      for (let i = 0; i < 6; i++) { const ray = add(B(.06, .35, .06), M.b, [Math.cos(i * PI / 5 + PI * .1) * 1.4, .7 + Math.sin(i * PI / 5 + PI * .1) * 1.4, 0], [0, 0, i * PI / 5 + PI * .1 - PI / 2]); ticks.push(t => ray.scale.y = 1 + Math.sin(t * 3 + i) * .4); }
+      ticks.push(t => f.rotation.y = t * 2);
+      break;
+    }
+    case "zodiac": {   // astrology
+      add(T(1.7, .1), M.b); add(T(1.25, .05), M.b);
+      for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; add(B(.05, .45, .05), M.b, [Math.cos(a) * 1.47, Math.sin(a) * 1.47, 0], [0, 0, a - PI / 2]); add(new THREE.OctahedronGeometry(.1), M.a, [Math.cos(a + .26) * 1.47, Math.sin(a + .26) * 1.47, 0]); }
+      const sun = add(S(.5), M.a); const orb = new THREE.Group(); G.add(orb); orb.add(mesh(S(.2), M.c, [.95, 0, 0]));
+      ticks.push(t => { orb.rotation.z = t * .8; sun.rotation.y = t; });
+      break;
+    }
+    case "play": {   // YouTube creator
+      const sh = new THREE.Shape(); const w = 1.6, h = 1.1, r = .35;
+      sh.moveTo(-w + r, -h); sh.lineTo(w - r, -h); sh.quadraticCurveTo(w, -h, w, -h + r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h); sh.lineTo(-w + r, h); sh.quadraticCurveTo(-w, h, -w, h - r); sh.lineTo(-w, -h + r); sh.quadraticCurveTo(-w, -h, -w + r, -h);
+      add(new THREE.ExtrudeGeometry(sh, { depth: .35, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 3 }), M.a, [0, 0, -.18]);
+      add(Cone(.55, .9, 3), M.c, [.08, 0, .3], [0, 0, -PI / 2], [1, 1, .3]);
+      [[-1.7, 1.4], [1.8, -1.3]].forEach(([x, y], i) => { const hrt = add(S(.15), M.b, [x, y, .3]); ticks.push(t => hrt.position.y = y + Math.sin(t * 2 + i) * .2); });
+      break;
+    }
+    case "heart": {   // influencer, IVF
+      const sh = new THREE.Shape(); sh.moveTo(0, -1); sh.bezierCurveTo(-.2, -.75, -1.25, -.25, -1.25, .35); sh.bezierCurveTo(-1.25, .95, -.55, 1.15, 0, .65); sh.bezierCurveTo(.55, 1.15, 1.25, .95, 1.25, .35); sh.bezierCurveTo(1.25, -.25, .2, -.75, 0, -1);
+      const hrt = add(new THREE.ExtrudeGeometry(sh, { depth: .45, bevelEnabled: true, bevelSize: .12, bevelThickness: .12, bevelSegments: 6, curveSegments: 32 }), M.a, [0, 0, -.22]);
+      ticks.push(t => hrt.scale.setScalar(1 + Math.max(0, Math.sin(t * 4)) * .07));
+      for (let i = 0; i < 5; i++) { const s = add(S(.1), i % 2 ? M.b : M.c, [0, 0, .3]); ticks.push(t => { const a = t * .7 + i * 1.256; s.position.set(Math.cos(a) * 1.8, Math.sin(a) * 1.4, .3); }); }
+      break;
+    }
+    case "books": {   // school
+      [[M.a, 0, 0], [M.c, .1, .15], [M.b, -.05, -.1]].forEach(([m, x, r], i) => { add(B(2.2, .42, 1.5), m, [x, -1.2 + i * .44, 0], [0, r, 0]); add(B(2.1, .34, 1.42), M.c, [x + .06, -1.2 + i * .44, 0], [0, r, 0]); });
+      add(S(.45), M.a, [0, .1, 0], [0, 0, 0], [1, 1, 1]); add(S(.12), M.b, [0, .62, 0]); add(C(.03, .03, .3), M.c, [.05, .55, 0], [0, 0, .3]);
+      break;
+    }
+    case "vase": {   // handicrafts
+      add(Lathe([[0, 0], [.55, 0], [.95, .6], [1.05, 1.05], [.85, 1.6], [.42, 2.05], [.38, 2.5], [.55, 2.7], [.5, 2.75], [0, 2.6]]), M.a, [0, -1.6, 0]);
+      for (let i = 0; i < 3; i++) add(T([.97, 1.02, .55][i], .04), M.b, [0, [-.9, -.45, .65][i], 0], [PI / 2, 0, 0]);
+      for (let i = 0; i < 8; i++) add(new THREE.OctahedronGeometry(.08), M.c, [Math.cos(i * PI / 4) * 1.05, -.55, Math.sin(i * PI / 4) * 1.05]);
+      add(C(1.5, 1.5, .1), M.c, [0, -1.65, 0]);
+      break;
+    }
+    case "dunes": {   // desert resort
+      add(S(2.2, 0, PI * 2, 0, PI / 2), M.a, [-.5, -1.4, 0], [0, 0, 0], [1, .35, .8]);
+      add(S(1.6, 0, PI * 2, 0, PI / 2), M.c, [1.1, -1.4, .4], [0, 0, 0], [1, .45, .8]);
+      const sun = add(S(.55), M.b, [.6, .9, -.6]);
+      add(Cone(.55, .9, 6), M.c, [-1, -.55, .7]); add(C(.02, .02, .4), M.b, [-1, .05, .7]);
+      [[-1.6, .6], [1.7, .2]].forEach(([x, y]) => { add(C(.06, .09, 1.2), M.b, [x, y - .7, .2]); for (let i = 0; i < 5; i++) add(S(.4), M.a, [x + Math.cos(i * 1.26) * .35, y, .2 + Math.sin(i * 1.26) * .35], [0, -i * 1.26, .8], [1, .12, .35]); });
+      ticks.push(t => sun.scale.setScalar(1 + Math.sin(t * 1.5) * .06));
+      break;
+    }
+    case "palace": {   // royal Rajasthani wedding / heritage
+      add(B(3, 1.1, 1.2), M.c, [0, -.95, 0]);
+      for (let i = 0; i < 5; i++) add(B(.35, .65, .05), M.a, [-1.2 + i * .6, -.85, .62]);
+      add(S(.8, 0, PI * 2, 0, PI / 2), M.b, [0, -.4, 0], [0, 0, 0], [1, 1.2, 1]);
+      add(Cone(.12, .5, 16), M.b, [0, .75, 0]);
+      [-1, 1].forEach(s => { add(C(.22, .24, 1.9), M.c, [s * 1.45, -.45, 0]); add(S(.3, 0, PI * 2, 0, PI / 2), M.b, [s * 1.45, .5, 0], [0, 0, 0], [1, 1.3, 1]); add(Cone(.06, .3, 12), M.b, [s * 1.45, .98, 0]); });
+      add(B(3.4, .12, 1.4), M.b, [0, -1.55, 0]);
+      break;
+    }
+    case "dress": {   // fashion designer
+      add(Lathe([[0, -1.6], [1.15, -1.6], [.9, -.6], [.45, .15], [.38, .5], [.45, .95], [.3, 1.2], [0, 1.25]]), M.a);
+      add(T(.42, .05), M.b, [0, .2, 0], [PI / 2, 0, 0]);
+      add(C(.03, .03, .55), M.c, [0, 1.5, 0]); add(T(.25, .03, PI), M.c, [0, 1.9, 0]);
+      for (let i = 0; i < 10; i++) add(S(.05), M.c, [Math.cos(i * .63) * (.95 - (i % 3) * .1), -1.2 + (i % 3) * .3, Math.sin(i * .63) * (.95 - (i % 3) * .1)]);
+      break;
+    }
+    case "washer": {   // laundry
+      add(B(2.2, 2.5, 1.9), M.c);
+      add(C(.75, .75, .1), M.a, [0, -.15, .96], [PI / 2, 0, 0]); add(T(.78, .1), M.b, [0, -.15, 1]);
+      add(B(2.2, .4, .05), M.a, [0, 1.02, .96]); [-.7, -.3].forEach(x => add(C(.1, .1, .08), M.b, [x, 1.02, 1], [PI / 2, 0, 0]));
+      const drum = new THREE.Group(); drum.position.set(0, -.15, 1.02); G.add(drum);
+      for (let i = 0; i < 3; i++) drum.add(mesh(S(.16), [M.b, M.c, M.a][i], [Math.cos(i * 2.1) * .38, Math.sin(i * 2.1) * .38, 0]));
+      ticks.push(t => drum.rotation.z = t * 3);
+      for (let i = 0; i < 4; i++) { const b = add(S(.14), M.c, [1.4, 0, .5]); ticks.push(t => { const p = (t * .4 + i / 4) % 1; b.position.set(1.3 + Math.sin(p * 9) * .2, -1 + p * 3, .6); b.scale.setScalar(1 - p * .6); }); }
+      break;
+    }
+    case "icecream": {   // ice cream
+      add(Cone(.65, 1.9, 32), M.c, [0, -.95, 0], [PI, 0, 0]);
+      add(S(.68), M.a, [0, .2, 0]); add(S(.58), M.b, [0, .85, 0]); add(S(.45), M.a, [0, 1.38, 0], [0, 0, 0], [1, .9, 1]);
+      add(S(.12), M.b, [0, 1.82, 0]);
+      for (let i = 0; i < 10; i++) add(B(.12, .04, .04), [M.c, M.b][i % 2], [Math.cos(i) * .55, .55 + Math.sin(i * 2) * .2, Math.sin(i) * .55], [0, i, i]);
+      break;
+    }
+    case "tiffin": {   // tiffin / cloud kitchen
+      for (let i = 0; i < 3; i++) { add(C(.9, .9, .7), i % 2 ? M.c : M.a, [0, -1.15 + i * .75, 0]); add(T(.9, .04), M.b, [0, -.8 + i * .75, 0], [PI / 2, 0, 0]); }
+      add(S(.9, 0, PI * 2, 0, PI / 2), M.c, [0, 1.1, 0], [0, 0, 0], [1, .3, 1]);
+      add(T(.55, .06, PI), M.b, [0, 1.38, 0]);
+      [-1, 1].forEach(s => add(B(.08, 2.6, .12), M.b, [s * .95, -.1, 0]));
+      for (let i = 0; i < 3; i++) { const st = add(T(.12, .025, PI), M.c, [-.3 + i * .3, 1.7, 0], [0, 0, PI / 2]); ticks.push(t => { const p = (t * .5 + i / 3) % 1; st.position.y = 1.7 + p * .6; st.scale.setScalar(1 - p * .5); }); }
+      break;
+    }
+    case "anchor": {   // tattoo studio
+      add(T(.3, .08), M.b, [0, 1.4, 0]);
+      add(B(.2, 2.3, .2), M.a, [0, .05, 0]);
+      add(B(1.3, .16, .16), M.a, [0, .85, 0]);
+      add(T(1.1, .12, PI), M.a, [0, -.3, 0], [0, 0, PI]);
+      [-1, 1].forEach(s => add(Cone(.2, .4, 4), M.a, [s * 1.1, -.2, 0]));
+      add(T(1.6, .025), M.c, [0, 0, -.3]);
+      break;
+    }
+    case "laddoo": {   // sweet shop
+      add(C(1.7, 1.5, .25, 48), M.c, [0, -1.15, 0]); add(T(1.7, .06), M.b, [0, -1.02, 0], [PI / 2, 0, 0]);
+      [[0, -.55, 0], [-.7, -.6, .3], [.7, -.6, .3], [-.35, -.62, -.6], [.4, -.6, -.6], [0, .1, .1], [-.35, 0, -.25], [.38, 0, -.2], [0, .65, -.05]].forEach(([x, y, z]) => add(S(.38), M.a, [x, y, z]));
+      for (let i = 0; i < 14; i++) add(S(.04), M.b, [Math.cos(i) * .4, .2 + (i % 4) * .2, Math.sin(i * 2.2) * .5]);
+      add(B(.8, .08, .8), M.b, [1.3, -.98, .5], [0, .5, 0]);
+      break;
+    }
+    case "cctv": {   // CCTV & security systems
+      const cam = new THREE.Group(); cam.position.set(.1, .3, 0); G.add(cam);
+      cam.add(mesh(B(2, .8, .85), M.c)); cam.add(mesh(B(2.2, .12, 1.05), M.a, [.1, .48, 0]));
+      cam.add(mesh(C(.33, .33, .2), M.a, [1.05, 0, 0], [0, 0, PI / 2])); cam.add(mesh(C(.2, .2, .22), M.b, [1.1, 0, 0], [0, 0, PI / 2]));
+      const led = mesh(S(.06), M.b, [.95, .25, .3]); cam.add(led);
+      add(B(.2, 1.4, .2), M.a, [-.7, -.7, 0]); add(B(.9, .12, .9), M.a, [-.7, -1.45, 0]);
+      ticks.push(t => { cam.rotation.y = Math.sin(t * .8) * .6; led.visible = Math.sin(t * 5) > 0; });
+      break;
+    }
+    case "bolt": {   // electric vehicles
+      const sh = new THREE.Shape(); sh.moveTo(.35, 1.6); sh.lineTo(-.85, -.1); sh.lineTo(-.05, -.1); sh.lineTo(-.4, -1.6); sh.lineTo(.9, .25); sh.lineTo(.08, .25); sh.lineTo(.35, 1.6);
+      const b = add(new THREE.ExtrudeGeometry(sh, { depth: .35, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 3 }), M.a, [0, 0, -.18]);
+      add(T(1.85, .07), M.b); const r2 = add(T(1.85, .03), M.c, [0, 0, 0], [PI / 2, 0, 0]);
+      ticks.push(t => { r2.rotation.y = t; b.position.z = -.18 + Math.sin(t * 3) * .05; });
+      break;
+    }
+    case "chat": {   // AI chatbot agency
+      const bub = (x, y, w, m, flip) => { add(B(w, 1, .4), m, [x, y, 0]); [-1, 1].forEach(s => add(C(.5, .5, .4), m, [x + s * (w / 2), y, 0], [PI / 2, 0, 0])); add(Cone(.25, .5, 3), m, [x + (flip ? .8 : -.8), y - .65, 0], [0, 0, flip ? -.6 : .6]); };
+      bub(-.35, .75, 2, M.c, false); bub(.45, -.75, 1.6, M.a, true);
+      const dots = [0, 1, 2].map(i => add(S(.13), M.b, [-.85 + i * .5, .75, .25]));
+      ticks.push(t => dots.forEach((d, i) => d.position.y = .75 + Math.max(0, Math.sin(t * 5 - i)) * .15));
+      break;
+    }
+    case "flag": {   // political portfolio
+      add(C(.06, .06, 3.6), M.c, [-1.2, 0, 0]); add(S(.13), M.b, [-1.2, 1.85, 0]);
+      // waving cloth: 10 vertical slices, each with three colour bands
+      const segs = []; for (let i = 0; i < 10; i++) { const s = new THREE.Group(); s.position.set(-1.05 + i * .25, 1, 0); [M.a, M.c, M.b].forEach((m, j) => s.add(mesh(B(.26, .5, .06), m, [0, .5 - j * .5, 0]))); G.add(s); segs.push(s); }
+      ticks.push(t => segs.forEach((s, i) => s.position.z = Math.sin(t * 3 - i * .5) * .25 * i / 10));
+      add(C(.5, .6, .25), M.b, [-1.2, -1.8, 0]);
+      break;
+    }
+    case "bottle": {   // organic dairy / beverages
+      add(Lathe([[0, 0], [.6, 0], [.65, .15], [.65, 1.5], [.35, 2.1], [.3, 2.5], [0, 2.5]]), M.c, [-.4, -1.5, 0]);
+      add(C(.66, .66, .7), M.a, [-.4, -.4, 0]); add(C(.33, .33, .2), M.b, [-.4, 1.08, 0]);
+      add(S(.6), M.b, [1.1, -.9, .2], [0, 0, 0], [1, .85, 1]); add(S(.2), M.a, [1.1, -.3, .2], [0, 0, .4], [1, .3, .6]);
+      break;
+    }
+    default: {   // "knot": agency & anything else
+      add(new THREE.TorusKnotGeometry(1.35, .45, 220, 32), M.c);
+      add(new THREE.IcosahedronGeometry(.75, 0), M.a);
+    }
+  }
+  G.userData.tick = t => ticks.forEach(f => f(t));
+  return G;
+}
+
+  // the business's own 3D model (BIZ.model) in a faceted low-poly finish, inside a wireframe cage
+  const core = makeModel(THREE, BIZ.model || "knot", { a: matA, b: matB, c: matC }); group.add(core);
+  const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(2.75, 1), new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: .16 })); group.add(wire);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.1, .03, 16, 120), new THREE.MeshBasicMaterial());
+  ring.rotation.x = Math.PI / 2.4; group.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.6, .015, 16, 120), new THREE.MeshBasicMaterial());
+  ring2.rotation.y = Math.PI / 3; group.add(ring2);
+
+  // floating small shapes
+  const minis = [];
+  const geos = [new THREE.OctahedronGeometry(.25), new THREE.TetrahedronGeometry(.3), new THREE.BoxGeometry(.3, .3, .3)];
+  for (let i = 0; i < 14; i++) {
+    const m = new THREE.Mesh(geos[i % 3], i % 2 ? matA : matB);
+    const a = Math.random() * Math.PI * 2, r = 3 + Math.random() * 2.5;
+    m.position.set(Math.cos(a) * r, (Math.random() - .5) * 5, Math.sin(a) * r - 1);
+    m.userData = { s: .3 + Math.random(), o: Math.random() * 10 };
+    minis.push(m); group.add(m);
+  }
+
+  // particles
+  const N = 1800, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N * 3; i++) pos[i] = (Math.random() - .5) * 30;
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const stars = new THREE.Points(pg, new THREE.PointsMaterial({ size: .03, transparent: true }));
+  scene.add(stars);
+
+  // colours follow the page's CSS brand colours + current theme
+  const cssColor = n => new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(n).trim());
+  const paint = () => {
+    const a = cssColor("--a"), b = cssColor("--b"), dark = document.documentElement.dataset.theme === "dark";
+    matA.color.copy(a); matB.color.copy(b); ring.material.color.copy(a); ring2.material.color.copy(b);
+    wire.material.color.copy(b); l1.color.copy(a); l2.color.copy(b);
+    stars.material.color.copy(dark ? new THREE.Color(0xffffff) : a); stars.material.opacity = dark ? .7 : .45;
+  };
+  addEventListener("themechange", paint); paint();
+
+  const mouse = { x: 0, y: 0 };
+  addEventListener("mousemove", e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    // object sits in the centre of its own box and is scaled to fit inside it
+    group.position.set(0, 0, 0);
+    group.scale.setScalar(Math.min(1, 4.16 * Math.min(camera.aspect, 1) / 4.4));
+  }
+  new ResizeObserver(resize).observe(canvas); resize();   // the canvas box can change size (window resize, offer strip closed)
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const t = clock.getElapsedTime();
+    core.rotation.x = .18 + Math.sin(t * .5) * .1; core.rotation.y = Math.sin(t * .45) * .85; core.userData.tick(t);
+    wire.rotation.y = -t * .15; wire.rotation.z = t * .1;
+    ring.rotation.z = t * .4; ring2.rotation.x = t * .3;
+    minis.forEach(m => { m.rotation.x += .01 * m.userData.s; m.rotation.y += .015; m.position.y += Math.sin(t * m.userData.s + m.userData.o) * .004; });
+    group.rotation.y += (mouse.x * .8 - group.rotation.y) * .05;
+    group.rotation.x += (mouse.y * .5 - group.rotation.x) * .05;
+    stars.rotation.y = t * .02;
+    camera.position.y = -scrollY * .002;
+    renderer.render(scene, camera);
+  });
+</script>
+<!-- ===== DEMO BAR: delete this whole block (down to END DEMO BAR) before delivering the page to a client ===== -->
+<div class="demo-bar">
+  <span class="db-tag" title="This is a demo website">DEMO</span>
+  <a href="../../index.html#demos" class="db-back">← <span class="db-full">All Demos</span><span class="db-short">Demos</span></a>
+  <a class="db-int" id="dbInt" target="_blank" rel="noopener">💬 <span class="db-full">Get This Website</span><span class="db-short">Get This</span></a>
+</div>
+<div class="demo-pop" id="demoPop" role="dialog" aria-modal="true" aria-labelledby="demoPopT">
+  <div class="dp-box">
+    <span class="dp-tag">DEMO WEBSITE</span>
+    <h3 id="demoPopT">👋 This is a demo website</h3>
+    <p>Everything here (name, photos, prices, reviews) is sample content to show the design.<br><b>Want a website like this for your business?</b> Message us on WhatsApp.</p>
+    <a class="dp-wa dp-build" id="dpBuild" hidden>🛠️ Build It Now · 5 min</a>
+    <a class="dp-wa db-wa" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+    <button type="button" class="dp-close" id="demoPopClose">View the demo →</button>
+    <a class="dp-by" href="https://amjamsolutions.com/" target="_blank" rel="noopener"><img src="../../assets/amjam-logo.png" alt="" onerror="this.remove()"><span>Designed by <b>AMJAM Solutions</b></span></a>
+  </div>
+</div>
+<style>
+  .demo-bar{position:fixed;left:18px;bottom:22px;z-index:160;display:flex;align-items:center;gap:6px;padding:6px;border-radius:60px;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 40px -14px rgba(0,0,0,.35);backdrop-filter:blur(14px)}
+  .demo-bar a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:40px;font-family:inherit;font-weight:700;font-size:.88rem;line-height:1.2;text-decoration:none;color:var(--text);white-space:nowrap;transition:background .25s,transform .25s}
+  .demo-bar .db-tag{padding:6px 10px;border-radius:30px;background:#f59e0b;color:#1a1200;font-weight:900;font-size:.7rem;letter-spacing:1.5px}
+  .demo-bar .db-back:hover{background:var(--soft)}
+  .demo-bar .db-int{background:#25d366;color:#fff}
+  .demo-bar .db-int:hover{transform:translateY(-2px)}
+  .demo-bar .db-short{display:none}
+  /* first-visit notice: "this is a demo, want one? WhatsApp us" */
+  .demo-pop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(8,8,16,.6);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .35s}
+  .demo-pop.on{opacity:1;pointer-events:auto}
+  .dp-box{max-width:420px;width:100%;padding:32px 28px;border-radius:24px;background:var(--card,#fff);color:var(--text,#111);text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);transform:scale(.94);transition:transform .35s}
+  .demo-pop.on .dp-box{transform:none}
+  .dp-tag{display:inline-block;padding:5px 12px;border-radius:30px;background:#f59e0b;color:#1a1200;font-weight:900;font-size:.72rem;letter-spacing:2px}
+  .dp-box h3{font-size:1.5rem;margin:14px 0 10px;line-height:1.25}
+  .dp-box p{color:var(--muted,#555);font-size:.95rem;line-height:1.6;margin-bottom:20px}
+  .dp-box p b{color:var(--text,#111)}
+  .dp-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;background:#25d366;color:#fff;font-weight:800;font-size:1rem;text-decoration:none}
+  .dp-build{background:linear-gradient(90deg,var(--a,#7c5cff),var(--b,#0891b2));margin-bottom:10px}
+  .dp-build[hidden]{display:none}
+  .dp-by{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line,#eee);font-size:.8rem;color:var(--muted,#666);text-decoration:none}
+  .dp-by img{height:26px;width:auto}
+  .dp-by b{color:var(--text,#111)}
+  .dp-close{margin-top:12px;border:0;background:none;color:var(--muted,#555);font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+  /* phones: sit just under the nav (over the decorative 3D area) so it never covers buttons or the bottom bar */
+  @media(max-width:640px){.demo-bar{left:50%;transform:translateX(-50%);top:calc(80px + var(--top-off,0px));bottom:auto;padding:4px}.demo-bar a{padding:8px 12px;font-size:.8rem}.demo-bar .db-tag{padding:5px 8px;font-size:.62rem}.demo-bar .db-full{display:none}.demo-bar .db-short{display:inline}
+    /* pages without a top nav (visiting card, link-in-bio, menu…): small, in the top-left corner */
+    body:not(:has(nav)) .demo-bar{top:10px;left:10px;transform:none;padding:3px}
+    body:not(:has(nav)) .demo-bar a{padding:6px 10px;font-size:.76rem}}
+</style>
+<script>
+  (() => {
+    const info = "Plan: Standard (₹1,999)\nBusiness type: Fashion Designer", sheet = "", build = "../../builder.html?plan=standard-1999&cat=fashiondesigner";
+    const wa = "https://wa.me/918278455190?text=" + encodeURIComponent("Hi! I saw your demo website and I want a website like this for my business.\n" + info + "\nDemo: " + location.href);
+    // "Get This Website": the self-serve builder (fill details -> preview -> pay) when this design supports it, else WhatsApp
+    const getBtn = document.getElementById("dbInt");
+    if (build) { getBtn.href = build; getBtn.removeAttribute("target"); const b = document.getElementById("dpBuild"); b.href = build; b.hidden = false; }
+    else getBtn.classList.add("db-wa");
+    document.querySelectorAll(".db-wa").forEach(a => {
+      a.href = wa;
+      // also log the click in your Google Sheet (if set in build.ps1)
+      if (sheet) a.addEventListener("click", () => { try { fetch(sheet, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ time: new Date().toLocaleString("en-IN"), form: "Wants this website (demo)", details: info.replace(/\n/g, " | "), page: location.href }) }); } catch (e) {} });
+    });
+    // show the "this is a demo" notice once per visit (not again on every demo page)
+    const pop = document.getElementById("demoPop");
+    const close = () => pop.classList.remove("on");
+    document.getElementById("demoPopClose").onclick = close;
+    pop.addEventListener("click", e => { if (e.target === pop) close(); });
+    pop.querySelector(".dp-wa").addEventListener("click", close);
+    addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    let seen = false;
+    try { seen = sessionStorage.getItem("demoNotice") === "1"; sessionStorage.setItem("demoNotice", "1"); } catch (e) {}
+    if (!seen) setTimeout(() => pop.classList.add("on"), 2400);   // after the premium preloader has finished
+  })();
+</script>
+<!-- ===== END DEMO BAR ===== -->
+
+</body>
+</html>

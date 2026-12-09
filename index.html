@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>AMJAM Solutions | 3D Websites & Landing Pages</title>
+<meta name="description" content="AMJAM Solutions: premium 3D animated websites and landing pages for every business, starting at ₹999.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AMJAM Solutions | 3D Websites &amp; Landing Pages from ₹999">
+<meta property="og:description" content="110+ business templates, 22 special pages, live 3D demos. Pick a design, see it on mobile and get your website in 24–72 hours.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/amjam-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--a:#0b63b0;--b:#00a3dc;--c:#36c5f0;--gold:#d97706;--bg:#f7f7fc;--card:#fff;--text:#14142b;--muted:#5f5f7a;--line:rgba(20,20,60,.1);--soft:rgba(20,20,60,.04);--panel:rgba(255,255,255,.85);--ok:#16a34a;--no:#a3a3b8;--on:#fff;--shadow:0 14px 44px -20px rgba(30,30,80,.28)}
+  :root[data-theme="dark"]{--a:#3b9bff;--b:#00d4ff;--c:#7ee3ff;--gold:#ffc65c;--bg:#05050a;--card:#0e0e18;--text:#f2f2f8;--muted:#9d9db8;--line:rgba(255,255,255,.09);--soft:rgba(255,255,255,.05);--panel:rgba(14,14,24,.82);--ok:#3dff9a;--no:#4a4a62;--on:#05050a;--shadow:none}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;transition:background-color .4s,color .4s}
+  button,input,select,textarea{font-family:inherit}
+  h1,h2,h3{line-height:1.08;letter-spacing:-.5px}
+  a{color:inherit;text-decoration:none}
+  em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .wrap{max-width:1240px;margin:auto;padding:0 22px;position:relative;z-index:2}
+
+  /* animated 3D background */
+  .bg{position:fixed;inset:0;z-index:0;perspective:900px;overflow:hidden;pointer-events:none}
+  .grid3d{position:absolute;left:-50%;right:-50%;bottom:-30%;height:80%;transform:rotateX(70deg);
+    background-image:linear-gradient(rgba(0,140,210,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(0,140,210,.22) 1px,transparent 1px);
+    background-size:60px 60px;animation:gridmove 4s linear infinite;mask-image:linear-gradient(transparent,#000 60%);-webkit-mask-image:linear-gradient(transparent,#000 60%)}
+  @keyframes gridmove{to{background-position:0 60px}}
+  .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.32}
+  .b1{width:500px;height:500px;background:var(--a);top:-150px;left:-100px;animation:drift 14s ease-in-out infinite}
+  .b2{width:420px;height:420px;background:var(--c);top:20%;right:-120px;animation:drift 18s ease-in-out infinite reverse}
+  @keyframes drift{50%{transform:translate(80px,60px) scale(1.15)}}
+  .shape{position:absolute;transform-style:preserve-3d;animation:tumble 12s linear infinite}
+  .shape i{position:absolute;inset:0;border:1.5px solid rgba(0,180,230,.45);background:rgba(0,120,200,.06)}
+  .shape i:nth-child(1){transform:translateZ(var(--h))}.shape i:nth-child(2){transform:rotateY(180deg) translateZ(var(--h))}
+  .shape i:nth-child(3){transform:rotateY(90deg) translateZ(var(--h))}.shape i:nth-child(4){transform:rotateY(-90deg) translateZ(var(--h))}
+  .shape i:nth-child(5){transform:rotateX(90deg) translateZ(var(--h))}.shape i:nth-child(6){transform:rotateX(-90deg) translateZ(var(--h))}
+  @keyframes tumble{to{transform:rotateX(360deg) rotateY(720deg)}}
+
+  nav{padding:24px 0;position:relative;z-index:5}
+  .brandlogo img{height:46px;width:auto;display:block}
+  .brandlogo span{font-weight:900;letter-spacing:.5px;color:#0b4f8a}
+  :root[data-theme="dark"] .brandlogo span{color:#e6f4ff}
+  :root[data-theme="dark"] .brandlogo img,:root[data-theme="dark"] .fbrand img{filter:drop-shadow(0 0 10px rgba(0,180,255,.35))}
+  .fbrand{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--text);margin-bottom:8px}
+  .fbrand img{height:34px}
+  @media(max-width:520px){.brandlogo span{display:none}}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .logo{font-weight:800;font-size:1.35rem;display:flex;gap:10px;align-items:center}
+  .logo b{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#fff}
+  .nav-r{display:flex;align-items:center;gap:10px}
+  .theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--text);cursor:pointer;font-size:1.05rem;display:grid;place-items:center;transition:transform .4s,border-color .3s;flex-shrink:0}
+  .theme-btn:hover{transform:rotate(25deg);border-color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;border-radius:60px;font-weight:700;transition:.3s;border:1px solid transparent;cursor:pointer;font-family:inherit;font-size:.98rem;color:var(--text);background:none}
+  .btn-main{background:linear-gradient(90deg,var(--a),var(--b));color:var(--on);box-shadow:0 14px 40px -14px var(--a)}
+  .btn-main:hover{transform:translateY(-3px);box-shadow:0 22px 50px -12px var(--a)}
+  .btn-ghost{border-color:var(--line);background:var(--soft);backdrop-filter:blur(10px)}
+  .btn-ghost:hover{border-color:var(--b)}
+
+  .hero{text-align:center;padding:70px 0 40px}
+  .tag{display:inline-block;padding:8px 18px;border-radius:50px;border:1px solid var(--line);background:var(--soft);font-size:.88rem;font-weight:600;margin-bottom:26px}
+  .hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800;margin-bottom:24px;letter-spacing:-1px}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:640px;margin:0 auto 36px}
+  .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* PLAN FINDER: business search + 3-question quiz */
+  .finder{max-width:940px;margin:30px auto 0;padding:40px 36px;border-radius:30px;background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .step{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+  .step.s2{margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
+  .num{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--a),var(--b));color:var(--on)}
+  .step h2{font-size:1.25rem;margin-bottom:4px;line-height:1.3}
+  .step p{color:var(--muted);font-size:.92rem}
+  .search{width:100%;padding:15px 20px;border-radius:16px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-family:inherit;font-size:1rem;outline:none;margin-bottom:16px;transition:border-color .3s,box-shadow .3s}
+  .search:focus{border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 18%,transparent)}
+  .finder .chips{max-height:232px;overflow-y:auto;padding:4px}
+  .nomatch{margin-top:14px;text-align:center;color:var(--muted)}
+  .nomatch a{color:var(--b);font-weight:700}
+  .qq{margin-bottom:22px}
+  .qq h3{font-size:1rem;margin-bottom:10px;line-height:1.4}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .opts button{text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-family:inherit;cursor:pointer;transition:.25s;display:flex;gap:12px;align-items:flex-start}
+  .opts button:hover{border-color:var(--a)}
+  .opts button.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);box-shadow:0 0 0 1px var(--a)}
+  .opts i{font-style:normal;font-size:1.4rem;line-height:1.2}
+  .opts b{display:block;font-size:.95rem}
+  .opts small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4;margin-top:2px}
+  .result{margin-top:6px;padding:30px 24px;border-radius:22px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 14%,transparent),color-mix(in srgb,var(--b) 10%,transparent));border:1px solid color-mix(in srgb,var(--a) 40%,transparent);animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+  .result small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:.74rem}
+  .result h3{font-size:clamp(1.5rem,4vw,2.1rem);margin:8px 0 12px;line-height:1.2}
+  .result p{color:var(--muted);max-width:600px;margin:0 auto 12px}
+  .result .note{color:var(--text);font-size:.92rem;padding:10px 16px;border-radius:12px;background:var(--soft);display:inline-block}
+  .res-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 12px}
+  .result .more{font-size:.88rem;color:var(--b);font-weight:700}
+  .plan.rec{box-shadow:0 0 0 3px var(--b),0 24px 60px -24px var(--b);border-radius:30px}
+  .plan.rec::after{content:"✓ Recommended for you";position:absolute;bottom:-15px;left:50%;transform:translateX(-50%) translateZ(60px);padding:6px 16px;border-radius:30px;font-size:.76rem;font-weight:800;white-space:nowrap;background:var(--b);color:var(--on)}
+  @media(max-width:700px){.opts{grid-template-columns:1fr}.finder{padding:28px 18px}}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .chips button{padding:10px 16px;border-radius:40px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);color:var(--text);font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:.25s}
+  .chips button:hover{border-color:var(--a)}
+  .chips button.on{background:linear-gradient(90deg,var(--a),var(--b));color:var(--on);border-color:transparent;box-shadow:0 10px 30px -12px var(--a)}
+
+  /* PRICING */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:40px 0 110px;perspective:1400px;align-items:stretch}
+  .plan{position:relative;border-radius:30px;padding:2px;background:var(--line);transform-style:preserve-3d;transition:transform .15s ease-out}
+  .plan-in{height:100%;border-radius:28px;padding:40px 34px;background:var(--panel);backdrop-filter:blur(20px);display:flex;flex-direction:column;transform-style:preserve-3d;box-shadow:var(--shadow)}
+  .plan.pro{background:linear-gradient(160deg,var(--a),var(--b),var(--c))}
+  .plan.elite{background:linear-gradient(160deg,var(--gold),#ff8a3d,var(--c))}
+  .pop{position:absolute;top:-15px;left:50%;transform:translateX(-50%) translateZ(60px);padding:7px 18px;border-radius:30px;font-size:.78rem;font-weight:800;letter-spacing:1px;white-space:nowrap;background:linear-gradient(90deg,var(--a),var(--b));color:var(--on)}
+  .elite .pop{background:linear-gradient(90deg,var(--gold),#ff8a3d);color:#fff}
+  .plan h3{font-size:1.5rem;transform:translateZ(40px)}
+  .plan .for{color:var(--muted);font-size:.92rem;margin:6px 0 20px;transform:translateZ(30px)}
+  .price{font-size:3.4rem;font-weight:800;line-height:1;transform:translateZ(50px)}
+  .price s{font-size:1.15rem;color:var(--muted);font-weight:600;margin-left:6px}
+  .plan .extra{color:var(--muted);font-size:.82rem;font-weight:600;margin-top:10px;transform:translateZ(30px)}
+  .plan ul{list-style:none;margin:22px 0 32px;display:grid;gap:12px;flex:1;transform:translateZ(25px)}
+  .plan li{display:flex;gap:10px;font-size:.94rem}
+  .plan li::before{content:"✓";flex-shrink:0;width:21px;height:21px;border-radius:7px;display:grid;place-items:center;font-size:.7rem;font-weight:800;background:color-mix(in srgb,var(--b) 15%,transparent);color:var(--b);margin-top:2px}
+  .plan li.no{color:var(--no);text-decoration:line-through}
+  .plan li.no::before{content:"✕";background:var(--soft);color:var(--no)}
+  .plan li b{color:var(--gold)}
+  .acts{display:grid;gap:10px;transform:translateZ(40px)}
+  .elite .btn-main{background:linear-gradient(90deg,var(--gold),#ff8a3d);color:#fff;box-shadow:0 14px 40px -14px #ff8a3d}
+
+  .head{text-align:center;margin-bottom:46px}
+  .head h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+  .head p{color:var(--muted);margin-top:12px}
+
+  /* ALL DEMOS */
+  .demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-bottom:110px}
+  .demo{padding:24px;border-radius:22px;background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);transition:.35s}
+  .demo:hover{transform:translateY(-6px);border-color:var(--a)}
+  .demo .top{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .demo .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;flex-shrink:0}
+  .demo h3{font-size:1.05rem}
+  .demo small{color:var(--muted)}
+  .demo .links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .demo .links a{padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:var(--soft);text-align:center;font-size:.82rem;font-weight:700;transition:.25s}
+  .demo-note{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-24px 0 26px;padding:16px 20px;border-radius:18px;border:1px dashed #f59e0b;background:color-mix(in srgb,#f59e0b 10%,var(--panel));font-size:.95rem}
+  .demo-note span{flex:1;min-width:220px}
+  .demo-note .btn{padding:11px 20px;font-size:.9rem;background:#25d366;color:#fff;box-shadow:none}
+  .demo .links.two{grid-template-columns:1fr 1fr}
+  /* marketplace */
+  .mk{margin:-6px 0 22px}
+  .mk-bar{display:grid;grid-template-columns:1fr auto auto auto auto;gap:10px;align-items:center}
+  .mk-bar .search{margin:0}
+  .mk-bar>*{min-width:0;max-width:100%}
+  .mk-bar select,.mk-fav{padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+  .mk-bar select option{background:var(--card);color:var(--text)}
+  .mk-fav[aria-pressed="true"]{background:linear-gradient(90deg,#e11d48,#f43f5e);color:#fff;border-color:transparent}
+  .mk-fav b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--soft);font-size:.75rem;margin-left:4px}
+  .mk-groups{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .mk-groups button{padding:8px 14px;font-size:.84rem}
+  .mk-groups button small{opacity:.7;margin-left:4px}
+  .mk-count{margin-top:14px;color:var(--muted);font-size:.92rem;font-weight:600}
+  .mk-count b{color:var(--text)}
+  .mk-more{text-align:center;margin:-80px 0 110px}
+  .mk-empty{color:var(--muted)} .mk-empty button,.mk-empty a{color:var(--b);font-weight:700;background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline}
+  .demo{position:relative;display:flex;flex-direction:column}
+  .demo .pvb{margin-top:auto}
+  .demo .meta{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px}
+  .demo .meta span{font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:20px;background:var(--soft);color:var(--muted);text-transform:capitalize}
+  .demo .meta .nw{background:linear-gradient(90deg,var(--a),var(--b));color:var(--on)}
+  .demo .heart{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:1.05rem;cursor:pointer;transition:.2s}
+  .demo .heart[aria-pressed="true"],.pv-heart[aria-pressed="true"]{color:#e11d48;border-color:#e11d48;background:color-mix(in srgb,#e11d48 12%,transparent)}
+  .demo .heart:hover{transform:scale(1.1)}
+  .demo .top{padding-right:34px}
+  .demo .pvb{width:100%;margin-bottom:8px;padding:10px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--a),var(--b));color:var(--on);font:inherit;font-weight:700;font-size:.86rem;cursor:pointer}
+  .demo .links a.only{grid-column:1/-1}
+  .pv{width:min(1400px,96vw);height:94vh;max-height:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);overflow:hidden;box-shadow:0 40px 120px -20px #0008}
+  .pv[open]{display:flex;flex-direction:column}
+  .pv::backdrop{background:#0b0b1acc;backdrop-filter:blur(6px)}
+  .pv-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .pv-t{display:flex;gap:10px;align-items:center;min-width:0;flex:1 1 180px}
+  .pv-t h3,.pv-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pv-t>div{min-width:0}
+  .pv-t span{font-size:1.6rem}
+  .pv-t h3{font-size:1rem}.pv-t small{color:var(--muted);font-size:.8rem}
+  .pv-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft)}
+  .pv-tabs button{padding:7px 12px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+  .pv-tabs button[aria-pressed="true"]{background:linear-gradient(90deg,var(--a),var(--b));color:var(--on)}
+  .pv-acts{display:flex;gap:8px;align-items:center}
+  .pv-btn,.pv-x,.pv-heart{padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--text);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+  .pv-btn.main{background:linear-gradient(90deg,var(--a),var(--b));color:var(--on);border-color:transparent}
+  .pv-stage{flex:1;min-height:0;display:flex;justify-content:center;background:var(--soft);padding:14px;overflow:auto}
+  .pv-frame{width:100%;height:100%;transition:width .35s ease;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px -10px #0005;background:#fff}
+  .pv-frame iframe{width:100%;height:100%;border:0;display:block}
+  .pv-rel{display:flex;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);overflow-x:auto;white-space:nowrap;font-size:.85rem}
+  .pv-rel div{display:flex;gap:8px}
+  .pv-rel button{padding:7px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+  .pv-rel button:hover{border-color:var(--a)}
+  @media(max-width:1500px){.pv-tabs button span{display:none}.pv-tabs button{padding:7px 10px}}
+  @media(max-width:900px){.mk-bar{grid-template-columns:1fr 1fr}.mk-bar .search{grid-column:1/-1}.mk-fav{grid-column:span 1}}
+  @media(max-width:700px){.mk-groups{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.mk-groups button{flex-shrink:0}.pv{width:100vw;height:100dvh;border-radius:0}.pv-tabs button span{display:none}.pv-head{padding:10px}.pv-stage{padding:6px}.pv-t small{display:none}}
+  /* our work */
+  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-bottom:110px}
+  .wk{border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.35s}
+  .wk:hover{transform:translateY(-6px);border-color:var(--a)}
+  .wk img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--soft)}
+  .wk .in{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .wk small{color:var(--muted);font-weight:600}
+  .wk q{color:var(--muted);font-style:italic;font-size:.92rem}
+  .wk .by{font-size:.85rem;font-weight:700}
+  .wk a.go{margin-top:auto;font-weight:700;color:var(--b);font-size:.9rem}
+  /* enquiry form in the final section */
+  .final{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;text-align:left}
+  .eform{display:grid;gap:12px;padding:28px;border-radius:24px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .eform h3{font-size:1.3rem}
+  .erow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .eform input,.eform select,.eform textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:.94rem;outline:none}
+  .eform input:focus,.eform select:focus,.eform textarea:focus{border-color:var(--a)}
+  .eform select option{background:var(--card);color:var(--text)}
+  .eform .btn{width:100%}
+  .emsg{font-size:.88rem;font-weight:600;color:var(--ok);min-height:1em}
+  @media(max-width:860px){.final{grid-template-columns:1fr;text-align:center}.erow{grid-template-columns:1fr}.eform{text-align:left}}
+  .demo .sdesc{color:var(--muted);font-size:.9rem;margin:-4px 0 18px;line-height:1.55}
+  .demo .links a:hover{background:linear-gradient(90deg,var(--a),var(--b));color:var(--on);border-color:transparent}
+
+  /* COMPARE */
+  .tbl-wrap{overflow-x:auto;border-radius:24px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(16px);margin-bottom:110px;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;min-width:640px}
+  th,td{padding:16px 22px;text-align:center;border-bottom:1px solid var(--line);font-size:.94rem}
+  th:first-child,td:first-child{text-align:left;color:var(--muted)}
+  thead th{font-size:1.1rem;background:var(--soft)}
+  thead th span{display:block;font-size:.85rem;color:var(--b)}
+  td.y{color:var(--ok);font-weight:800}td.n{color:var(--no)}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:color-mix(in srgb,var(--a) 6%,transparent)}
+
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:110px}
+  .why div{padding:30px;border-radius:22px;background:var(--panel);border:1px solid var(--line);transition:.4s;box-shadow:var(--shadow)}
+  .why div:hover{transform:translateY(-8px);border-color:var(--a)}
+  .why i{font-style:normal;font-size:2rem;display:block;margin-bottom:14px}
+  .addons{margin-bottom:60px}
+  .addons a{display:inline-block;margin-top:12px;font-size:.86rem;font-weight:700;color:var(--b)}
+  .why h3{font-size:1.1rem;margin-bottom:8px}
+  .why p{color:var(--muted);font-size:.9rem}
+
+  .final{text-align:center;padding:70px 30px;border-radius:32px;margin-bottom:60px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 25%,transparent),color-mix(in srgb,var(--c) 12%,transparent));border:1px solid var(--line)}
+  .final h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px}
+  .final p{color:var(--muted);margin-bottom:30px}
+  footer{text-align:center;color:var(--muted);font-size:.88rem;padding:30px 0 40px;position:relative;z-index:2}
+
+  .rv{opacity:0;transform:translateY(50px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+  .rv.show{opacity:1;transform:none}
+  .plan.rv.show{transition:opacity 1s,transform .15s ease-out}
+
+  @media(max-width:980px){.plans{grid-template-columns:1fr;max-width:480px;margin:auto}.why{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.why{grid-template-columns:1fr}.nav-r .btn{display:none}.plan-in{padding:34px 24px}}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="grid3d"></div>
+  <div class="shape" style="--h:30px;width:60px;height:60px;top:18%;left:8%"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="shape" style="--h:20px;width:40px;height:40px;top:30%;right:10%;animation-duration:9s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="shape" style="--h:40px;width:80px;height:80px;top:62%;left:4%;animation-duration:16s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<nav><div class="wrap">
+  <a href="https://amjamsolutions.com/" class="logo brandlogo" target="_blank" rel="noopener"><img src="assets/amjam-logo.png" alt="AMJAM Solutions logo"><span>AMJAM <em>SOLUTIONS</em></span></a>
+  <div class="nav-r"><button class="theme-btn" id="themeBtn" aria-label="Switch light / dark theme" title="Light / Dark">&#127769;</button><a class="btn btn-ghost" data-wa="General enquiry" target="_blank">💬 WhatsApp</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tag rv">⚡ Live in 24–72 hours · <span id="catCount"></span> business categories</span>
+  <h1 class="rv">Premium <em>3D Animated</em><br>Landing Pages</h1>
+  <p class="rv">Make your business look like a big brand. Stunning 3D design, mobile-friendly, with a contact form that delivers leads to your WhatsApp or email.</p>
+  <div class="cta rv"><a href="builder.html" class="btn btn-main">🛠️ Build Your Website</a><a href="#finder" class="btn btn-ghost">🎯 Find My Plan</a><a href="#pricing" class="btn btn-ghost">See Plans ↓</a><a href="#demos" class="btn btn-ghost">Browse All Demos</a></div>
+</div></header>
+
+<main class="wrap">
+  <section class="finder rv" id="finder">
+    <div class="step"><span class="num">1</span><div><h2>What's your business?</h2><p>Search or tap your category. Every demo button on this page will open a page made for it.</p></div></div>
+    <input class="search" id="catSearch" type="search" placeholder="Search: dentist, cake shop, tuition, gym, tailor…" aria-label="Search your business type" autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <p class="nomatch" id="noMatch" hidden>Not listed? No problem, we make pages for every kind of business. <a id="customWa" target="_blank">💬 Ask us on WhatsApp →</a></p>
+
+    <div class="step s2"><span class="num">2</span><div><h2>Not sure which plan? Answer 3 quick questions</h2><p>We'll suggest the plan that fits your business best.</p></div></div>
+    <div id="quiz"></div>
+    <div class="result" id="result" hidden></div>
+  </section>
+
+  <div class="plans" id="pricing">
+    <div class="plan rv">
+      <div class="plan-in">
+        <h3>Basic</h3><p class="for">For small shops & freelancers starting online</p>
+        <div class="price">₹999<s>₹1,999</s></div>
+        <p class="extra">+ Domain & hosting charges will be extra</p>
+        <ul>
+          <li>1-page landing (8 sections)</li>
+          <li>CSS 3D animated hero (rotating cube)</li>
+          <li>Animated stats bar & About with years badge</li>
+          <li>6 services + "Why Choose Us"</li>
+          <li>Customer reviews & opening hours</li>
+          <li>Contact form → WhatsApp / Email</li>
+          <li>WhatsApp & call buttons, full footer</li>
+          <li>Light & dark theme · Mobile responsive</li>
+          <li>Delivery in 24 hours · 1 revision</li>
+          <li class="no">WebGL 3D scene</li>
+          <li class="no">Gallery, pricing & Google Map</li>
+        </ul>
+        <div class="acts"><a data-demo="basic-999" target="_blank" class="btn btn-ghost"></a><a class="btn btn-main" data-build="basic-999" href="builder.html?plan=basic-999">🛠️ Build & Preview Basic</a></div>
+      </div>
+    </div>
+    <div class="plan pro rv">
+      <span class="pop">★ MOST POPULAR</span>
+      <div class="plan-in">
+        <h3>Standard</h3><p class="for">For growing businesses that want more leads</p>
+        <div class="price">₹1,999<s>₹3,999</s></div>
+        <p class="extra">+ Domain & hosting charges will be extra</p>
+        <ul>
+          <li><b>Everything in Basic, plus:</b></li>
+          <li>Interactive Three.js 3D hero</li>
+          <li>14 sections incl. 6 services</li>
+          <li>3D tilt cards & animated counters</li>
+          <li>Trust badges & "Why Choose Us"</li>
+          <li>4-step process & pricing packages</li>
+          <li>Photo gallery with zoom</li>
+          <li>Reviews slider, offer banner & FAQ</li>
+          <li>Contact form + Google Map + hours</li>
+          <li>Social links & SEO tags</li>
+          <li>Delivery in 48 hours · 2 revisions</li>
+        </ul>
+        <div class="acts"><a data-demo="standard-1999" target="_blank" class="btn btn-ghost"></a><a class="btn btn-main" data-build="standard-1999" href="builder.html?plan=standard-1999">🛠️ Build & Preview Standard</a></div>
+      </div>
+    </div>
+    <div class="plan elite rv">
+      <span class="pop">👑 PREMIUM</span>
+      <div class="plan-in">
+        <h3>Premium</h3><p class="for">For brands that want a wow-factor website</p>
+        <div class="price">₹2,999<s>₹5,999</s></div>
+        <p class="extra">+ Domain & hosting charges will be extra</p>
+        <ul>
+          <li><b>Everything in Standard, plus:</b></li>
+          <li>Interactive 3D glass hero scene</li>
+          <li>Preloader, custom cursor, magnetic buttons</li>
+          <li>20 sections, world-class design</li>
+          <li>Bento "Why Us" grid & achievements band</li>
+          <li>3D flip cards & filterable gallery</li>
+          <li>Offer section with live countdown</li>
+          <li>Team, Instagram feed, pricing</li>
+          <li>Booking form (date & time) + Google Map</li>
+          <li>Business hours, newsletter, mobile CTA bar</li>
+          <li>Schema SEO for Google</li>
+          <li>Delivery in 72 hours · 3 revisions</li>
+        </ul>
+        <div class="acts"><a data-demo="premium-2999" target="_blank" class="btn btn-ghost"></a><a class="btn btn-main" data-build="premium-2999" href="builder.html?plan=premium-2999">🛠️ Build & Preview Premium</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="head rv" id="demos"><h2>All <em><span id="demoCount"></span> Live Demos</em></h2><p>Every business category, in every package. Click to open.</p></div>
+  <div class="demo-note rv">📌 <span>All pages below are <b>demo websites</b> with sample names, photos and prices. Want a website like this for your business?</span><a class="btn btn-main" data-wa="Hi! I saw your demo websites and I want a website like this for my business." target="_blank">💬 WhatsApp Us</a></div>
+  <!-- TEMPLATE MARKETPLACE: search, filters, favourites, sort, load more, device preview -->
+  <div class="mk rv" id="market">
+    <div class="mk-bar">
+      <input class="search" id="mSearch" type="search" placeholder="🔍 Search templates: perfume, AI startup, sweet shop, tattoo…" aria-label="Search templates">
+      <select id="mStyle" aria-label="Filter by theme"><option value="">🎨 All themes</option><option value="modern">Modern</option><option value="elegant">Elegant</option><option value="bold">Bold</option><option value="friendly">Friendly</option></select>
+      <select id="mAnim" aria-label="Filter by animation"><option value="">✨ All animations</option><option value="0">CSS 3D · Basic ₹999</option><option value="1">WebGL 3D · Standard ₹1,999</option><option value="2">3D Glass · Premium ₹2,999</option></select>
+      <select id="mSort" aria-label="Sort templates"><option value="featured">⭐ Featured</option><option value="new">🆕 Newest first</option><option value="az">🔤 A to Z</option><option value="za">🔤 Z to A</option></select>
+      <button type="button" class="mk-fav" id="mFav" aria-pressed="false">♡ Favourites <b id="favN">0</b></button>
+    </div>
+    <div class="chips mk-groups" id="mGroups" role="group" aria-label="Filter by category"></div>
+    <p class="mk-count" id="mCount" role="status" aria-live="polite"></p>
+  </div>
+  <div class="demos" id="demoGrid"></div>
+  <div class="mk-more"><button type="button" class="btn btn-ghost" id="mMore">Load more templates ↓</button><p class="mk-empty" id="mEmpty" hidden>No templates match. <button type="button" id="mReset">Clear all filters</button> or <a data-wa="Hi! I need a landing page for a business type I couldn't find in your templates." target="_blank">ask us on WhatsApp</a>, we design for any business.</p></div>
+
+  <dialog class="pv" id="pv" aria-labelledby="pvTitle">
+    <div class="pv-head">
+      <div class="pv-t"><span id="pvIc"></span><div><h3 id="pvTitle"></h3><small id="pvSub"></small></div></div>
+      <div class="pv-tabs" id="pvPlans" role="group" aria-label="Plan"></div>
+      <div class="pv-tabs" id="pvDev" role="group" aria-label="Device preview">
+        <button type="button" data-w="100%" aria-pressed="true" title="Desktop">🖥️<span> Desktop</span></button><button type="button" data-w="820px" aria-pressed="false" title="Tablet">📱<span> Tablet</span></button><button type="button" data-w="390px" aria-pressed="false" title="Mobile">📲<span> Mobile</span></button>
+      </div>
+      <div class="pv-acts"><button type="button" class="pv-heart" id="pvFav" aria-pressed="false" aria-label="Add to favourites">♡</button><a id="pvOpen" target="_blank" class="pv-btn">Open ↗</a><a id="pvBuild" class="pv-btn main">🛠️ Build this</a><button type="button" class="pv-x" id="pvClose" aria-label="Close preview">✕</button></div>
+    </div>
+    <div class="pv-stage"><div class="pv-frame" id="pvFrame"><iframe id="pvIframe" title="Template preview" loading="lazy"></iframe></div></div>
+    <div class="pv-rel"><b>Related templates</b><div id="pvRel"></div></div>
+  </dialog>
+
+  <div class="head rv" id="special"><h2>Special <em>Page Types</em></h2><p>Ready-made pages for festive offers, weddings, events, restaurants, NGOs and more.</p></div>
+  <div class="demo-note rv">📌 <span>These are <b>demo pages</b> too. Need one with your own details?</span><a class="btn btn-main" data-wa="Hi! I saw your special page demos and I want one for my business." target="_blank">💬 WhatsApp Us</a></div>
+  <div class="demos" id="specGrid"></div>
+
+  <!-- OUR WORK: real client websites, filled from _source\our-work.json (hidden while the list is empty) -->
+  <section id="work" hidden>
+    <div class="head rv"><h2>Our <em>Work</em></h2><p>Real websites we've built for real businesses.</p></div>
+    <div class="works" id="workGrid"></div>
+  </section>
+
+  <div class="head rv"><h2>Compare <em>All Features</em></h2><p>Pick what fits your business today and upgrade anytime.</p></div>
+  <div class="tbl-wrap rv"><table>
+    <thead><tr><th>Feature</th><th>Basic<span>₹999</span></th><th>Standard<span>₹1,999</span></th><th>Premium<span>₹2,999</span></th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table></div>
+
+  <div class="head rv" id="addons"><h2>Power-Up <em>Add-Ons</em></h2><p>Add these to any plan. Ask us on WhatsApp for pricing.</p></div>
+  <div class="why addons" id="addonGrid"></div>
+
+  <div class="why">
+    <div class="rv"><i>⚡</i><h3>Super Fast</h3><p>Lightweight code that loads in seconds even on 4G.</p></div>
+    <div class="rv"><i>📱</i><h3>Mobile First</h3><p>Looks perfect on every phone, tablet and laptop.</p></div>
+    <div class="rv"><i>📩</i><h3>Lead Ready</h3><p>Contact form sends every enquiry to your WhatsApp or email.</p></div>
+    <div class="rv"><i>🎨</i><h3>Your Brand</h3><p>Your logo, colours, photos and content, fully custom.</p></div>
+  </div>
+
+  <div class="final rv" id="enquire">
+    <div class="final-l">
+      <h2>Ready To Look <em>Premium?</em></h2>
+      <p>Tell us about your business and we'll get back to you on WhatsApp within minutes.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-main" href="builder.html">🛠️ Build It Yourself · 5 min</a><a class="btn btn-ghost" data-wa="Hi! I want a 3D landing page for my business." target="_blank">💬 WhatsApp Us</a></div>
+    </div>
+    <form class="eform" id="eform">
+      <h3>Get Your Website</h3>
+      <div class="erow"><input name="name" placeholder="Your Name" required autocomplete="name"><input name="phone" type="tel" placeholder="WhatsApp Number" required pattern="[0-9+\s\-]{10,15}" autocomplete="tel"></div>
+      <select name="business" id="eBiz" required aria-label="Business type"></select>
+      <div class="erow"><select name="plan" aria-label="Plan"><option value="">Plan (optional)</option><option>Basic ₹999</option><option>Standard ₹1,999</option><option>Premium ₹2,999</option><option>Special page</option><option>Not sure, please suggest</option></select><input name="city" placeholder="City" autocomplete="address-level2"></div>
+      <textarea name="message" rows="3" placeholder="Anything else? (business name, what you need, deadline…)"></textarea>
+      <button type="submit" class="btn btn-main">Send Enquiry →</button>
+      <p class="emsg" id="emsg" role="status"></p>
+    </form>
+  </div>
+</main>
+<footer><a href="https://amjamsolutions.com/" target="_blank" rel="noopener" class="fbrand"><img src="assets/amjam-logo.png" alt=""> AMJAM Solutions</a><br>© <span id="yr"></span> AMJAM Solutions · <a href="https://amjamsolutions.com/" target="_blank" rel="noopener">amjamsolutions.com</a> · Domain & hosting charges will be extra</footer>
+
+<script>
+  const WHATSAPP = "918278455190";   // set your number in _source\build.ps1 ($SellerWhatsApp)
+
+  const CATS = [
+    { key: "restaurant", label: "Restaurant & Cafe", emoji: "🍽️", brand: "Spice Garden", la: "#ea580c", lb: "#d97706", group: "Food & Drinks", style: "friendly", n: 1, isNew: false, tags: "" },
+    { key: "gym", label: "Gym & Fitness", emoji: "💪", brand: "IronFit Gym", la: "#16a34a", lb: "#0891b2", group: "Fitness & Sports", style: "bold", n: 2, isNew: false, tags: "" },
+    { key: "clinic", label: "Clinic & Healthcare", emoji: "🩺", brand: "CarePlus Clinic", la: "#0284c7", lb: "#0d9488", group: "Health & Wellness", style: "modern", n: 3, isNew: false, tags: "" },
+    { key: "realestate", label: "Real Estate", emoji: "🏡", brand: "Prime Estates", la: "#b8860b", lb: "#92400e", group: "Real Estate & Construction", style: "modern", n: 4, isNew: false, tags: "" },
+    { key: "salon", label: "Salon & Spa", emoji: "💇", brand: "Glow Studio", la: "#db2777", lb: "#9333ea", group: "Beauty & Fashion", style: "elegant", n: 5, isNew: false, tags: "" },
+    { key: "agency", label: "Digital Agency & IT", emoji: "🚀", brand: "PixelCraft Digital", la: "#6d28d9", lb: "#0891b2", group: "Business & Finance", style: "modern", n: 6, isNew: false, tags: "" },
+    { key: "education", label: "Coaching & Education", emoji: "🎓", brand: "BrightPath Academy", la: "#2563eb", lb: "#ca8a04", group: "Education & Coaching", style: "modern", n: 7, isNew: false, tags: "" },
+    { key: "retail", label: "Retail & Fashion Store", emoji: "🛍️", brand: "Urban Cart", la: "#e11d48", lb: "#ea580c", group: "Products & Shops", style: "modern", n: 8, isNew: false, tags: "" },
+    { key: "photography", label: "Photography Studio", emoji: "📸", brand: "Lens & Light Studio", la: "#b45309", lb: "#be185d", group: "Creators & Personal Brands", style: "elegant", n: 9, isNew: false, tags: "" },
+    { key: "hotel", label: "Hotel & Travel", emoji: "🏨", brand: "The Grand Stay", la: "#a16207", lb: "#0369a1", group: "Travel & Hospitality", style: "elegant", n: 10, isNew: false, tags: "" },
+    { key: "legal", label: "CA, Legal & Finance", emoji: "⚖️", brand: "Sharma & Associates", la: "#1e40af", lb: "#4338ca", group: "Business & Finance", style: "elegant", n: 11, isNew: false, tags: "" },
+    { key: "construction", label: "Construction & Interiors", emoji: "🏗️", brand: "BuildRight Interiors", la: "#ca8a04", lb: "#c2410c", group: "Real Estate & Construction", style: "bold", n: 12, isNew: false, tags: "" },
+    { key: "dental", label: "Dental Clinic", emoji: "🦷", brand: "SmileCare Dental", la: "#0284c7", lb: "#0d9488", group: "Health & Wellness", style: "modern", n: 13, isNew: false, tags: "" },
+    { key: "optical", label: "Eye Care & Optical", emoji: "👓", brand: "ClearView Optics", la: "#2563eb", lb: "#7c3aed", group: "Health & Wellness", style: "modern", n: 14, isNew: false, tags: "" },
+    { key: "yoga", label: "Yoga & Meditation", emoji: "🧘", brand: "Prana Yoga Studio", la: "#65a30d", lb: "#0f766e", group: "Fitness & Sports", style: "friendly", n: 15, isNew: false, tags: "" },
+    { key: "petcare", label: "Pet Clinic & Grooming", emoji: "🐾", brand: "Paws & Care", la: "#ea580c", lb: "#ca8a04", group: "Home & Local Services", style: "friendly", n: 16, isNew: false, tags: "" },
+    { key: "diagnostic", label: "Pathology & Diagnostic Lab", emoji: "🔬", brand: "TrueCare Diagnostics", la: "#0891b2", lb: "#4f46e5", group: "Health & Wellness", style: "modern", n: 17, isNew: false, tags: "" },
+    { key: "nutrition", label: "Dietitian & Nutritionist", emoji: "🥗", brand: "NourishWell", la: "#16a34a", lb: "#d97706", group: "Health & Wellness", style: "friendly", n: 18, isNew: false, tags: "" },
+    { key: "carservice", label: "Car Service & Detailing", emoji: "🚗", brand: "AutoShine Garage", la: "#e11d48", lb: "#ea580c", group: "Auto & Transport", style: "bold", n: 19, isNew: false, tags: "" },
+    { key: "bikeservice", label: "Bike Showroom & Service", emoji: "🏍️", brand: "RideOn Motors", la: "#dc2626", lb: "#b45309", group: "Auto & Transport", style: "bold", n: 20, isNew: false, tags: "" },
+    { key: "homeservices", label: "Home Repair Services", emoji: "🔧", brand: "FixIt Home Services", la: "#ca8a04", lb: "#0284c7", group: "Home & Local Services", style: "bold", n: 21, isNew: false, tags: "" },
+    { key: "cleaning", label: "Cleaning Services", emoji: "🧹", brand: "SparkleClean", la: "#0d9488", lb: "#2563eb", group: "Home & Local Services", style: "friendly", n: 22, isNew: false, tags: "" },
+    { key: "packers", label: "Packers & Movers", emoji: "🚚", brand: "SafeShift Packers & Movers", la: "#ea580c", lb: "#1d4ed8", group: "Auto & Transport", style: "bold", n: 23, isNew: false, tags: "" },
+    { key: "printing", label: "Printing & Signage", emoji: "🖨️", brand: "PrintPoint Graphics", la: "#db2777", lb: "#0891b2", group: "Business & Finance", style: "modern", n: 24, isNew: false, tags: "" },
+    { key: "mobilerepair", label: "Mobile & Laptop Repair", emoji: "📱", brand: "QuickFix Mobile Care", la: "#4f46e5", lb: "#059669", group: "Home & Local Services", style: "modern", n: 25, isNew: false, tags: "" },
+    { key: "wedding", label: "Wedding & Event Planner", emoji: "💍", brand: "Shubh Utsav Events", la: "#db2777", lb: "#b45309", group: "Weddings & Events", style: "elegant", n: 26, isNew: false, tags: "" },
+    { key: "bakery", label: "Bakery & Cake Shop", emoji: "🎂", brand: "Sweet Crumbs Bakery", la: "#e11d48", lb: "#b45309", group: "Food & Drinks", style: "friendly", n: 27, isNew: false, tags: "" },
+    { key: "cafe", label: "Cafe & Coffee House", emoji: "☕", brand: "Brew & Bloom Cafe", la: "#92400e", lb: "#b45309", group: "Food & Drinks", style: "friendly", n: 28, isNew: false, tags: "" },
+    { key: "banquet", label: "Banquet Hall & Lawn", emoji: "🎪", brand: "Royal Celebrations Banquet", la: "#9333ea", lb: "#b45309", group: "Weddings & Events", style: "elegant", n: 29, isNew: false, tags: "" },
+    { key: "florist", label: "Florist & Decorator", emoji: "💐", brand: "Petals & Co.", la: "#be185d", lb: "#4d7c0f", group: "Weddings & Events", style: "elegant", n: 30, isNew: false, tags: "" },
+    { key: "makeup", label: "Bridal Makeup Artist", emoji: "💄", brand: "Glam by Riya", la: "#a21caf", lb: "#e11d48", group: "Beauty & Fashion", style: "elegant", n: 31, isNew: false, tags: "" },
+    { key: "musicdance", label: "Music & Dance Academy", emoji: "🎵", brand: "Sur Taal Academy", la: "#7c3aed", lb: "#db2777", group: "Education & Coaching", style: "friendly", n: 32, isNew: false, tags: "" },
+    { key: "catax", label: "CA & Tax Consultant", emoji: "📊", brand: "Mehta & Associates", la: "#047857", lb: "#1d4ed8", group: "Business & Finance", style: "modern", n: 33, isNew: false, tags: "" },
+    { key: "insurance", label: "Insurance & Financial Advisor", emoji: "🛡️", brand: "SecureLife Advisors", la: "#1d4ed8", lb: "#047857", group: "Business & Finance", style: "modern", n: 34, isNew: false, tags: "" },
+    { key: "architect", label: "Architect & Interior Designer", emoji: "📐", brand: "Form & Space Studio", la: "#3f3f46", lb: "#b45309", group: "Real Estate & Construction", style: "elegant", n: 35, isNew: false, tags: "" },
+    { key: "travel", label: "Travel Agency & Tours", emoji: "✈️", brand: "Wanderlust Holidays", la: "#0369a1", lb: "#b45309", group: "Travel & Hospitality", style: "modern", n: 36, isNew: false, tags: "" },
+    { key: "coaching", label: "Coaching Institute", emoji: "🎯", brand: "Target Academy", la: "#c2410c", lb: "#4338ca", group: "Education & Coaching", style: "modern", n: 37, isNew: false, tags: "" },
+    { key: "visa", label: "Visa & Immigration Consultant", emoji: "🌍", brand: "GlobalPath Immigration", la: "#1e40af", lb: "#dc2626", group: "Travel & Hospitality", style: "modern", n: 38, isNew: false, tags: "" },
+    { key: "pg", label: "PG, Hostel & Co-Living", emoji: "🏠", brand: "NestStay Co-Living", la: "#0f766e", lb: "#be185d", group: "Real Estate & Construction", style: "modern", n: 39, isNew: false, tags: "" },
+    { key: "playschool", label: "Play School & Daycare", emoji: "🧸", brand: "Little Sprouts Preschool", la: "#ca8a04", lb: "#e11d48", group: "Education & Coaching", style: "friendly", n: 40, isNew: false, tags: "" },
+    { key: "driving", label: "Driving School", emoji: "🚘", brand: "SafeDrive Motor Training", la: "#a16207", lb: "#15803d", group: "Auto & Transport", style: "bold", n: 41, isNew: false, tags: "" },
+    { key: "sports", label: "Sports Academy", emoji: "🏏", brand: "Champions Sports Academy", la: "#15803d", lb: "#1d4ed8", group: "Fitness & Sports", style: "bold", n: 42, isNew: false, tags: "" },
+    { key: "boutique", label: "Boutique & Tailoring", emoji: "🧵", brand: "Silk Thread Boutique", la: "#a21caf", lb: "#b45309", group: "Beauty & Fashion", style: "elegant", n: 43, isNew: false, tags: "" },
+    { key: "jewellery", label: "Jewellery Store", emoji: "💎", brand: "Swarna Jewellers", la: "#b45309", lb: "#be185d", group: "Beauty & Fashion", style: "elegant", n: 44, isNew: false, tags: "" },
+    { key: "farmhouse", label: "Farm House & Resort", emoji: "🌾", brand: "Green Acres Farm Stay", la: "#4d7c0f", lb: "#b45309", group: "Travel & Hospitality", style: "friendly", n: 45, isNew: false, tags: "" },
+    { key: "luxuryvillas", label: "Luxury Real Estate", emoji: "🏰", brand: "Aurelia Estates", la: "#9a6b16", lb: "#b45309", group: "Real Estate & Construction", style: "elegant", n: 46, isNew: true, tags: "luxury villa penthouse premium property bungalow farmhouse sale nri" },
+    { key: "interior", label: "Interior Design", emoji: "🛋️", brand: "Nest & Nook Interiors", la: "#8a5a34", lb: "#52796f", group: "Real Estate & Construction", style: "elegant", n: 47, isNew: true, tags: "interior designer home decor modular kitchen wardrobe false ceiling renovation furnishing" },
+    { key: "solar", label: "Solar Energy Company", emoji: "☀️", brand: "SunGrid Solar", la: "#ca8a04", lb: "#15803d", group: "Business & Finance", style: "bold", n: 48, isNew: true, tags: "solar panel rooftop solar installation subsidy pm surya ghar inverter renewable energy" },
+    { key: "logistics", label: "Logistics & Transportation", emoji: "🚚", brand: "SwiftLane Logistics", la: "#1d4ed8", lb: "#c2410c", group: "Auto & Transport", style: "bold", n: 49, isNew: true, tags: "transport truck fleet cargo freight courier warehouse ftl ptl supply chain" },
+    { key: "importexport", label: "Import Export Company", emoji: "🚢", brand: "Oceanic Trade Links", la: "#0369a1", lb: "#0f766e", group: "Business & Finance", style: "modern", n: 50, isNew: true, tags: "export import exim trading merchant exporter shipping container customs iec global trade" },
+    { key: "manufacturing", label: "Manufacturing Industry", emoji: "🏭", brand: "Precision Forge Industries", la: "#334155", lb: "#b45309", group: "Business & Finance", style: "bold", n: 51, isNew: true, tags: "factory manufacturer industry oem cnc machining fabrication plant industrial b2b" },
+    { key: "consulting", label: "Business Consulting", emoji: "💼", brand: "Northstar Advisory", la: "#4338ca", lb: "#0e7490", group: "Business & Finance", style: "modern", n: 52, isNew: true, tags: "business consultant strategy management consulting growth advisor startup mentor sme" },
+    { key: "recruitment", label: "Recruitment Agency", emoji: "🧑‍💼", brand: "TalentBridge Staffing", la: "#6d28d9", lb: "#047857", group: "Business & Finance", style: "modern", n: 53, isNew: true, tags: "placement agency jobs hiring manpower staffing hr consultancy headhunting recruitment" },
+    { key: "aisaas", label: "AI SaaS Platform", emoji: "🤖", brand: "Cognify AI", la: "#7c3aed", lb: "#0891b2", group: "Technology & AI", style: "modern", n: 54, isNew: true, tags: "ai software saas product platform machine learning startup analytics dashboard gpt" },
+    { key: "chatbotagency", label: "AI Chatbot Agency", emoji: "💬", brand: "ChatNova Labs", la: "#15803d", lb: "#1d4ed8", group: "Technology & AI", style: "modern", n: 55, isNew: true, tags: "chatbot whatsapp bot ai assistant customer support automation conversational gpt agent" },
+    { key: "automation", label: "AI Automation Agency", emoji: "⚡", brand: "FlowForge Automation", la: "#c2410c", lb: "#6d28d9", group: "Technology & AI", style: "modern", n: 56, isNew: true, tags: "automation workflow zapier make n8n ai agents rpa crm automation business process" },
+    { key: "cybersecurity", label: "Cybersecurity Company", emoji: "🛡️", brand: "IronVault Cyber", la: "#0e7490", lb: "#4d7c0f", group: "Technology & AI", style: "modern", n: 57, isNew: true, tags: "cyber security vapt penetration testing firewall soc data protection ethical hacking iso 27001" },
+    { key: "cloudhosting", label: "Cloud Hosting", emoji: "☁️", brand: "StratoHost Cloud", la: "#0284c7", lb: "#4f46e5", group: "Technology & AI", style: "modern", n: 58, isNew: true, tags: "web hosting cloud server vps domain wordpress hosting data centre aws managed hosting" },
+    { key: "applaunch", label: "Mobile App Launch", emoji: "🚀", brand: "Spendly App", la: "#be185d", lb: "#6d28d9", group: "Technology & AI", style: "modern", n: 59, isNew: true, tags: "app launch mobile app startup product launch android ios fintech expense tracker" },
+    { key: "softwaredev", label: "Software Development Agency", emoji: "👨‍💻", brand: "CodeCraft Studios", la: "#0e7490", lb: "#4338ca", group: "Technology & AI", style: "modern", n: 60, isNew: true, tags: "software company app development web development it company custom software erp crm developer outsourcing" },
+    { key: "robotics", label: "Robotics Company", emoji: "🦾", brand: "Axon Robotics", la: "#be123c", lb: "#0369a1", group: "Technology & AI", style: "bold", n: 61, isNew: true, tags: "robots robotics automation industrial robot amr cobot warehouse robot stem robotics lab drones" },
+    { key: "smarthome", label: "Smart Home Technology", emoji: "🏡", brand: "HomeIQ Automation", la: "#0f766e", lb: "#b45309", group: "Technology & AI", style: "modern", n: 62, isNew: true, tags: "home automation smart home alexa google home smart lights smart lock security camera iot" },
+    { key: "fintech", label: "FinTech Startup", emoji: "💳", brand: "PayLoom", la: "#047857", lb: "#4338ca", group: "Technology & AI", style: "modern", n: 63, isNew: true, tags: "fintech payments payment gateway upi neo bank lending startup finance app credit invest" },
+    { key: "perfume", label: "Luxury Perfume", emoji: "🌸", brand: "Maison Itra", la: "#a21caf", lb: "#b45309", group: "Products & Shops", style: "elegant", n: 64, isNew: true, tags: "perfume fragrance attar itra eau de parfum scent luxury gift deodorant" },
+    { key: "watches", label: "Luxury Watches", emoji: "⌚", brand: "Chronos & Co.", la: "#8a6d1d", lb: "#475569", group: "Products & Shops", style: "elegant", n: 65, isNew: true, tags: "watch watches luxury watch automatic chronograph swiss timepiece showroom dealer smartwatch" },
+    { key: "sneakers", label: "Sneakers Brand", emoji: "👟", brand: "Stride Lab", la: "#b91c1c", lb: "#a16207", group: "Products & Shops", style: "bold", n: 66, isNew: true, tags: "sneakers shoes footwear streetwear running shoes trainers brand d2c limited drop" },
+    { key: "luxurycars", label: "Luxury Car Showcase", emoji: "🏎️", brand: "Prestige Motors", la: "#334155", lb: "#b91c1c", group: "Auto & Transport", style: "elegant", n: 67, isNew: true, tags: "luxury car dealer pre-owned luxury cars supercar showroom sedan suv premium cars" },
+    { key: "ev", label: "Electric Vehicles", emoji: "⚡", brand: "VoltRide EV", la: "#15803d", lb: "#0e7490", group: "Auto & Transport", style: "bold", n: 68, isNew: true, tags: "ev electric scooter electric bike electric car charging station e-rickshaw battery dealer" },
+    { key: "gaming", label: "Gaming Accessories", emoji: "🎮", brand: "NeonGrip Gaming", la: "#7e22ce", lb: "#0e7490", group: "Products & Shops", style: "bold", n: 69, isNew: true, tags: "gaming accessories controller keyboard mouse headset gaming chair pc gaming console rgb" },
+    { key: "headphones", label: "Premium Headphones", emoji: "🎧", brand: "Aural One", la: "#c2410c", lb: "#334155", group: "Products & Shops", style: "modern", n: 70, isNew: true, tags: "headphones earbuds audio speakers anc noise cancelling wireless earphones sound brand" },
+    { key: "smartphone", label: "Smartphone Launch", emoji: "📱", brand: "Nova X Phones", la: "#2563eb", lb: "#db2777", group: "Products & Shops", style: "modern", n: 71, isNew: true, tags: "smartphone mobile phone launch new phone 5g android phone pre-order mobile store" },
+    { key: "furniture", label: "Luxury Furniture", emoji: "🪑", brand: "Oakhaven Living", la: "#8b5e34", lb: "#3f6b4b", group: "Products & Shops", style: "elegant", n: 72, isNew: true, tags: "furniture store sofa bed dining table wooden furniture luxury furniture showroom home decor" },
+    { key: "skincare", label: "Skincare Products", emoji: "🧴", brand: "Dewy Botanics", la: "#db2777", lb: "#16a34a", group: "Products & Shops", style: "friendly", n: 73, isNew: true, tags: "skincare serum moisturiser sunscreen face wash cosmetics clean beauty d2c ayurvedic skincare" },
+    { key: "cosmetics", label: "Cosmetics Brand", emoji: "💄", brand: "Velvet Muse Cosmetics", la: "#be123c", lb: "#7e22ce", group: "Products & Shops", style: "elegant", n: 74, isNew: true, tags: "cosmetics makeup brand lipstick foundation kajal eyeliner beauty products nail paint" },
+    { key: "chocolate", label: "Premium Chocolate", emoji: "🍫", brand: "Cacao Royale", la: "#5c3317", lb: "#be185d", group: "Food & Drinks", style: "elegant", n: 75, isNew: true, tags: "chocolate chocolatier truffles gift hampers artisanal chocolate cocoa dessert brand corporate gifts" },
+    { key: "burger", label: "Burger Restaurant", emoji: "🍔", brand: "Stack Shack Burgers", la: "#b45309", lb: "#b91c1c", group: "Food & Drinks", style: "bold", n: 76, isNew: true, tags: "burger joint fast food qsr fries shakes takeaway delivery food truck cloud kitchen" },
+    { key: "coffeebrand", label: "Coffee Brand", emoji: "☕", brand: "Hillside Roasters", la: "#78350f", lb: "#4d7c0f", group: "Food & Drinks", style: "friendly", n: 77, isNew: true, tags: "coffee beans roastery specialty coffee filter coffee cold brew coffee subscription d2c coffee brand" },
+    { key: "royalwedding", label: "Royal Rajasthani Wedding", emoji: "👑", brand: "Rajwada Weddings", la: "#b45309", lb: "#9f1239", group: "Weddings & Events", style: "elegant", n: 78, isNew: true, tags: "destination wedding royal wedding palace wedding udaipur jaipur rajasthan wedding planner heritage venue" },
+    { key: "tenthouse", label: "Tent House & Decoration", emoji: "⛺", brand: "Shree Ganesh Tent & Decor", la: "#c2410c", lb: "#a16207", group: "Weddings & Events", style: "friendly", n: 79, isNew: true, tags: "tent house shamiana decoration pandal light decoration chairs catering tent wedding decor jagran" },
+    { key: "catering", label: "Catering Services", emoji: "🍛", brand: "Annapurna Caterers", la: "#c2410c", lb: "#15803d", group: "Food & Drinks", style: "friendly", n: 80, isNew: true, tags: "caterers catering service wedding catering party food buffet halwai live counters tiffin corporate catering" },
+    { key: "astrology", label: "Astrology & Kundli", emoji: "🔮", brand: "Jyotish Darpan", la: "#6d28d9", lb: "#b45309", group: "Indian Heritage & Spiritual", style: "elegant", n: 81, isNew: true, tags: "astrologer jyotish kundli horoscope vastu numerology palmistry matchmaking gemstone pandit" },
+    { key: "ayurveda", label: "Ayurvedic Products", emoji: "🌿", brand: "Vedaroots Ayurveda", la: "#3f6212", lb: "#b45309", group: "Indian Heritage & Spiritual", style: "friendly", n: 82, isNew: true, tags: "ayurveda ayurvedic medicine herbal products ayush wellness hair oil chyawanprash organic herbs panchakarma" },
+    { key: "computerinstitute", label: "Computer Training Institute", emoji: "🖥️", brand: "TechSkill Computer Academy", la: "#1d4ed8", lb: "#15803d", group: "Education & Coaching", style: "modern", n: 83, isNew: true, tags: "computer classes computer course tally gst excel ccc basic computer programming python web designing institute" },
+    { key: "school", label: "School Admission", emoji: "🏫", brand: "Greenwood International School", la: "#15803d", lb: "#1d4ed8", group: "Education & Coaching", style: "friendly", n: 84, isNew: true, tags: "school admission cbse school icse international school k12 day boarding nursery to 12 admissions open" },
+    { key: "political", label: "Political Portfolio", emoji: "🗳️", brand: "Sunil Rathore", la: "#c2410c", lb: "#15803d", group: "Creators & Personal Brands", style: "bold", n: 85, isNew: true, tags: "politician neta leader mla candidate election campaign public representative social worker portfolio jan seva" },
+    { key: "handicrafts", label: "Rajasthani Handicrafts", emoji: "🏺", brand: "Kalaghar Crafts", la: "#1e40af", lb: "#b45309", group: "Indian Heritage & Spiritual", style: "elegant", n: 86, isNew: true, tags: "handicrafts handmade blue pottery block print textiles home decor artisan rajasthani art marble wooden crafts export" },
+    { key: "desertresort", label: "Hotel & Desert Resort", emoji: "🏜️", brand: "Sam Sands Desert Resort", la: "#b45309", lb: "#c2410c", group: "Travel & Hospitality", style: "elegant", n: 87, isNew: true, tags: "desert camp jaisalmer resort luxury tents camel safari dune bashing swiss tents desert stay rajasthan tour" },
+    { key: "influencer", label: "Influencer Portfolio", emoji: "🌟", brand: "Aarohi Sen", la: "#db2777", lb: "#7c3aed", group: "Creators & Personal Brands", style: "elegant", n: 88, isNew: true, tags: "influencer instagram creator content creator brand collaboration media kit ugc lifestyle blogger" },
+    { key: "youtuber", label: "YouTube Creator", emoji: "▶️", brand: "Tech With Kabir", la: "#b91c1c", lb: "#c2410c", group: "Creators & Personal Brands", style: "bold", n: 89, isNew: true, tags: "youtuber youtube channel creator tech reviewer vlogger content creator sponsorship podcast" },
+    { key: "videographer", label: "Cinematic Videographer", emoji: "🎬", brand: "Frame & Fable Films", la: "#b45309", lb: "#475569", group: "Creators & Personal Brands", style: "elegant", n: 90, isNew: true, tags: "videographer cinematographer wedding films pre wedding shoot ad film corporate video drone shoot video production" },
+    { key: "musicartist", label: "Music Artist", emoji: "🎤", brand: "Rehaan Live", la: "#a21caf", lb: "#a16207", group: "Creators & Personal Brands", style: "bold", n: 91, isNew: true, tags: "singer musician band live performance artist booking sufi bollywood singer concert wedding singer dj" },
+    { key: "esports", label: "Gaming & Esports", emoji: "🕹️", brand: "Phoenix Esports", la: "#c2410c", lb: "#7e22ce", group: "Creators & Personal Brands", style: "bold", n: 92, isNew: true, tags: "esports team gaming tournament bgmi valorant free fire gaming cafe streamer gaming academy lan" },
+    { key: "fitnesscoach", label: "Fitness Trainer", emoji: "🏋️", brand: "Coach Rhea Fitness", la: "#047857", lb: "#be123c", group: "Fitness & Sports", style: "bold", n: 93, isNew: true, tags: "personal trainer fitness coach online coaching weight loss transformation home workout diet coach" },
+    { key: "fashiondesigner", label: "Fashion Designer", emoji: "👗", brand: "Ira Khanna Couture", la: "#9f1239", lb: "#8a6d1d", group: "Beauty & Fashion", style: "elegant", n: 94, isNew: true, tags: "fashion designer couture bridal lehenga designer wear label custom outfits trousseau indo western" },
+    { key: "personalbrand", label: "Personal Branding", emoji: "🧑‍🏫", brand: "Dr. Arjun Bhatia", la: "#0369a1", lb: "#b45309", group: "Creators & Personal Brands", style: "modern", n: 95, isNew: true, tags: "personal brand speaker author coach consultant thought leader linkedin keynote mentor portfolio" },
+    { key: "physiotherapy", label: "Physiotherapy Clinic", emoji: "🦴", brand: "MoveWell Physio", la: "#0e7490", lb: "#4d7c0f", group: "Health & Wellness", style: "modern", n: 96, isNew: true, tags: "physiotherapist physio back pain knee pain sports injury rehab neck pain paralysis home physiotherapy" },
+    { key: "ivf", label: "IVF & Fertility Centre", emoji: "👶", brand: "Ankur Fertility Centre", la: "#be185d", lb: "#0369a1", group: "Health & Wellness", style: "elegant", n: 97, isNew: true, tags: "ivf fertility clinic iui icsi infertility test tube baby gynaecologist egg freezing pregnancy" },
+    { key: "carrental", label: "Car Rental", emoji: "🚗", brand: "RoadPal Rentals", la: "#1d4ed8", lb: "#a16207", group: "Auto & Transport", style: "bold", n: 98, isNew: true, tags: "car rental self drive cars taxi outstation cab hire airport transfer tempo traveller chauffeur" },
+    { key: "coworking", label: "Co-working Space", emoji: "🧑‍💻", brand: "HiveWorks Coworking", la: "#b45309", lb: "#4338ca", group: "Real Estate & Construction", style: "modern", n: 99, isNew: true, tags: "coworking space shared office office space hot desk virtual office meeting room managed office startup" },
+    { key: "laundry", label: "Laundry & Dry Cleaning", emoji: "🧺", brand: "FreshFold Laundry", la: "#0284c7", lb: "#7c3aed", group: "Home & Local Services", style: "friendly", n: 100, isNew: true, tags: "laundry dry cleaning dry cleaner ironing wash and fold shoe cleaning carpet cleaning pickup delivery" },
+    { key: "pestcontrol", label: "Pest Control Services", emoji: "🐜", brand: "SafeHome Pest Control", la: "#15803d", lb: "#b91c1c", group: "Home & Local Services", style: "bold", n: 101, isNew: true, tags: "pest control termite treatment cockroach bed bugs mosquito rodent control fumigation disinfection" },
+    { key: "icecream", label: "Ice Cream Parlour", emoji: "🍦", brand: "Scoop Street", la: "#db2777", lb: "#d97706", group: "Food & Drinks", style: "friendly", n: 102, isNew: true, tags: "ice cream parlour gelato sundae waffles desserts kulfi frozen yogurt dessert shop" },
+    { key: "tiffin", label: "Tiffin & Cloud Kitchen", emoji: "🍱", brand: "Ghar Ka Khana Tiffins", la: "#b45309", lb: "#15803d", group: "Food & Drinks", style: "friendly", n: 103, isNew: true, tags: "tiffin service home food dabba meal subscription cloud kitchen lunch box pg food office lunch" },
+    { key: "organicdairy", label: "Organic Dairy & Farm Fresh", emoji: "🥛", brand: "Gaushala Fresh A2 Dairy", la: "#15803d", lb: "#b45309", group: "Food & Drinks", style: "friendly", n: 104, isNew: true, tags: "milk delivery a2 milk desi cow ghee organic dairy farm fresh paneer curd milk subscription" },
+    { key: "tattoo", label: "Tattoo Studio", emoji: "🖋️", brand: "Inkwell Tattoo Studio", la: "#9f1239", lb: "#404040", group: "Beauty & Fashion", style: "bold", n: 105, isNew: true, tags: "tattoo studio tattoo artist piercing permanent tattoo cover up tattoo removal body art ink" },
+    { key: "pharmacy", label: "Pharmacy & Medical Store", emoji: "💊", brand: "CareWell Pharmacy", la: "#047857", lb: "#1d4ed8", group: "Health & Wellness", style: "modern", n: 106, isNew: true, tags: "pharmacy chemist medical store medicines delivery generic medicines health products prescription online pharmacy" },
+    { key: "sweetshop", label: "Sweet Shop & Mithai", emoji: "🍬", brand: "Shree Mishthan Bhandar", la: "#b45309", lb: "#be123c", group: "Food & Drinks", style: "friendly", n: 107, isNew: true, tags: "sweet shop mithai halwai namkeen laddoo kaju katli diwali gift box ghee sweets bengali sweets" },
+    { key: "cctv", label: "CCTV & Security Systems", emoji: "📹", brand: "Sentinel Security Systems", la: "#1d4ed8", lb: "#b91c1c", group: "Home & Local Services", style: "bold", n: 108, isNew: true, tags: "cctv camera installation security camera video door phone biometric attendance alarm system access control" },
+    { key: "trading", label: "Stock Market Academy", emoji: "📈", brand: "Bull's Eye Trading Academy", la: "#15803d", lb: "#0369a1", group: "Education & Coaching", style: "modern", n: 109, isNew: true, tags: "stock market course trading classes share market training options trading technical analysis investing course nism" },
+    { key: "ielts", label: "IELTS & Spoken English", emoji: "🗣️", brand: "FluentEdge Academy", la: "#4338ca", lb: "#be123c", group: "Education & Coaching", style: "friendly", n: 110, isNew: true, tags: "ielts coaching pte toefl spoken english english speaking course personality development study abroad english classes" }
+  ];
+  const PACKS = [["basic-999", "₹999"], ["standard-1999", "₹1,999"], ["premium-2999", "₹2,999"]];
+  const demoUrl = (pack, key) => `${pack}/${key}/index.html`;
+  const waUrl = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+  document.querySelectorAll("[data-wa]").forEach(a => a.href = waUrl(a.dataset.wa));
+
+  // ---------- plan finder: 3 questions -> recommended plan ----------
+  const QUIZ = [
+    { q: "What should your website do for you?", opts: [
+      ["🪪", "Just get me online", "Business info, services and a contact form"],
+      ["📸", "Show my work & build trust", "Photos, customer reviews, FAQ and Google Map"],
+      ["📅", "Get bookings & sell packages", "Prices, date & time booking form, wow-factor 3D"] ] },
+    { q: "What's your budget?", opts: [
+      ["💰", "₹999", "Keep it simple"],
+      ["💳", "Up to ₹2,000", "Best value for more enquiries"],
+      ["💎", "Up to ₹3,000", "Look like a big brand"] ] },
+    { q: "When do you need it live?", opts: [
+      ["⚡", "Tomorrow", "Within 24 hours"],
+      ["📆", "In 2 days", "Within 48 hours"],
+      ["🗓️", "3 days is fine", "Within 72 hours"] ] }
+  ];
+  const PLAN_INFO = [
+    { name: "Basic", price: "₹999", pack: "basic-999", icon: "🚀", why: "A clean, fast one-page site with a 3D hero, your services and a contact form that sends every enquiry to your WhatsApp." },
+    { name: "Standard", price: "₹1,999", pack: "standard-1999", icon: "⭐", why: "Adds an interactive 3D scene, photo gallery, customer reviews, FAQ and Google Map, ideal for building trust and getting more enquiries." },
+    { name: "Premium", price: "₹2,999", pack: "premium-2999", icon: "👑", why: "Our showstopper: a 3D glass hero, your prices and packages, team and business hours, plus a booking form with date & time." }
+  ];
+  const ans = QUIZ.map(() => null);
+  const quizEl = document.getElementById("quiz"), resultEl = document.getElementById("result");
+  quizEl.innerHTML = QUIZ.map((x, i) => `<div class="qq"><h3>${i + 1}. ${x.q}</h3><div class="opts">${x.opts.map((o, j) =>
+    `<button type="button" data-q="${i}" data-o="${j}"><i>${o[0]}</i><span><b>${o[1]}</b><small>${o[2]}</small></span></button>`).join("")}</div></div>`).join("");
+  quizEl.addEventListener("click", e => {
+    const b = e.target.closest("button[data-q]"); if (!b) return;
+    ans[b.dataset.q] = +b.dataset.o;
+    quizEl.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x => x.classList.toggle("on", x === b));
+    const next = quizEl.querySelectorAll(".qq")[+b.dataset.q + 1];
+    if (next && ans[+b.dataset.q + 1] === null) next.scrollIntoView({ behavior: "smooth", block: "center" });
+    renderResult(true);
+  });
+  function renderResult(scroll) {
+    if (ans.includes(null)) return;
+    // the plan you need, capped by budget and by how soon you need it (24h / 48h / 72h delivery)
+    const need = ans[0], rec = Math.min(need, ans[1], ans[2]), p = PLAN_INFO[rec], c = CATS.find(x => x.key === sel);
+    const msg = [`Hi! I want the ${p.name} plan (${p.price}) for my ${c.label} business.`,
+      `Goal: ${QUIZ[0].opts[ans[0]][1]}`, `Budget: ${QUIZ[1].opts[ans[1]][1]}`, `Needed: ${QUIZ[2].opts[ans[2]][1]}`].join("\n");
+    resultEl.innerHTML = `<small>Recommended for your ${c.label} business</small>
+      <h3>${p.icon} ${p.name} Plan · <em>${p.price}</em></h3>
+      <p>${p.why}</p>
+      ${rec < need ? `<p class="note">💡 For what you want, <b>${PLAN_INFO[need].name}</b> is the ideal fit. Start with ${p.name} now and upgrade anytime.</p>` : ""}
+      <div class="res-acts"><a class="btn btn-ghost" href="${demoUrl(p.pack, c.key)}" target="_blank">👁 See ${c.label} Demo</a><a class="btn btn-main" href="builder.html?plan=${p.pack}&cat=${c.key}">🛠️ Build & Preview Now</a><a class="btn btn-ghost" href="${waUrl(msg)}" target="_blank">💬 Ask on WhatsApp</a></div>
+      <p style="font-size:.82rem;margin:0 0 6px">+ Domain & hosting charges will be extra</p>
+      <a href="#pricing" class="more">Compare all plans ↓</a>`;
+    resultEl.hidden = false;
+    document.querySelectorAll(".plans .plan").forEach((el, i) => el.classList.toggle("rec", i === rec));
+    if (scroll) resultEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // extra search words so clients find their category by what they call their business
+  const TAGS = {
+    restaurant: "food dhaba biryani catering dining hotel restaurant", gym: "fitness crossfit workout bodybuilding",
+    clinic: "doctor hospital physician physiotherapy medical", realestate: "property builder broker flats plots real estate",
+    salon: "parlour parlor beauty spa barber hair unisex", agency: "digital marketing web design it company software seo",
+    education: "school college institute academy", retail: "shop store kirana electronics supermarket",
+    photography: "photographer studio video videographer", hotel: "lodge homestay rooms stay guest house",
+    legal: "lawyer advocate law firm court", construction: "contractor builder renovation civil",
+    dental: "dentist teeth tooth orthodontist", optical: "optician eye glasses spectacles specs lens",
+    yoga: "meditation pilates wellness", petcare: "vet veterinary dog cat pet shop grooming animal",
+    diagnostic: "lab pathology blood test x-ray scan", nutrition: "dietitian diet weight loss nutritionist",
+    carservice: "car wash garage mechanic workshop detailing", bikeservice: "bike scooter two wheeler motorcycle showroom ev",
+    homeservices: "ac repair plumber electrician pest control carpenter appliance", cleaning: "housekeeping deep cleaning sofa cleaning",
+    packers: "movers shifting relocation transport logistics", printing: "print press flex banner signboard visiting card",
+    mobilerepair: "phone repair laptop repair computer service", wedding: "event management planner decoration",
+    bakery: "cake pastry bread sweets confectionery", cafe: "coffee tea cafeteria",
+    banquet: "marriage hall lawn party hall venue", florist: "flowers flower shop bouquet",
+    makeup: "makeup artist bridal mua", musicdance: "music dance guitar singing piano classes",
+    catax: "ca accountant gst tax itr chartered", insurance: "lic financial advisor mutual fund investment sip",
+    architect: "interior designer architecture", travel: "tour tours holiday travel agent tickets",
+    coaching: "tuition jee neet classes institute", visa: "immigration ielts study abroad overseas",
+    pg: "hostel co-living paying guest rooms", playschool: "preschool daycare creche kindergarten nursery",
+    driving: "driving school car training", sports: "cricket swimming football badminton academy",
+    boutique: "tailor fashion designer clothes stitching", jewellery: "jeweller jewelry gold diamond silver",
+    farmhouse: "resort farm picnic villa"
+  };
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  document.getElementById("catCount").textContent = CATS.length;
+  document.getElementById("demoCount").textContent = CATS.length * PACKS.length;
+
+  // category picker -> updates the three "View demo" buttons
+  let sel = CATS[0].key;
+  try { const s = localStorage.getItem("demoCat"); if (CATS.some(c => c.key === s)) sel = s; } catch (e) {}
+  const chips = document.getElementById("chips");
+  chips.innerHTML = CATS.map(c => `<button type="button" data-k="${c.key}">${c.emoji} ${c.label}</button>`).join("");
+  function pick(key) {
+    sel = key;
+    const c = CATS.find(x => x.key === key);
+    chips.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === key));
+    document.querySelectorAll("[data-demo]").forEach(a => { a.href = demoUrl(a.dataset.demo, key); a.textContent = `👁 View ${c.label} Demo`; });
+    document.querySelectorAll("[data-build]").forEach(a => a.href = `builder.html?plan=${a.dataset.build}&cat=${key}`);
+    try { localStorage.setItem("demoCat", key); } catch (e) {}
+    renderResult(false);
+  }
+  chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.k); });
+  pick(sel);
+
+  // business search: match all typed words, else any word
+  const search = document.getElementById("catSearch"), noMatch = document.getElementById("noMatch");
+  const haystack = c => `${c.label} ${c.key} ${c.brand} ${c.group} ${c.style} ${c.tags || ""} ${TAGS[c.key] || ""}`.toLowerCase();
+  search.addEventListener("input", () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let hits = CATS.filter(c => words.every(w => haystack(c).includes(w)));
+    if (!hits.length) hits = CATS.filter(c => words.some(w => w.length > 2 && haystack(c).includes(w)));
+    const keys = new Set(words.length ? hits.map(c => c.key) : CATS.map(c => c.key));
+    chips.querySelectorAll("button").forEach(b => b.hidden = !keys.has(b.dataset.k));
+    noMatch.hidden = keys.size > 0;
+    document.getElementById("customWa").href = waUrl(`Hi! I have a ${search.value.trim()} business. Can you make a landing page for it?`);
+    if (keys.size === 1) pick([...keys][0]);
+  });
+  search.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const first = chips.querySelector("button:not([hidden])");
+    if (first) pick(first.dataset.k);
+  });
+
+  // ---------- template marketplace ----------
+  const PLAN_NAMES = ["Basic", "Standard", "Premium"], ANIM = ["CSS 3D", "WebGL 3D", "3D Glass"];
+  const PAGE = 24, $ = id => document.getElementById(id);
+  const mk = { q: "", group: "", style: "", anim: "", sort: "featured", favOnly: false, shown: PAGE };
+  let favs = [];
+  try { favs = JSON.parse(localStorage.getItem("favTemplates") || "[]").filter(k => CATS.some(c => c.key === k)); } catch (e) {}
+  const saveFavs = () => { try { localStorage.setItem("favTemplates", JSON.stringify(favs)); } catch (e) {} $("favN").textContent = favs.length; };
+  const isFav = k => favs.includes(k);
+  const toggleFav = k => { favs = isFav(k) ? favs.filter(x => x !== k) : [...favs, k]; saveFavs(); };
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const groups = [...new Set(CATS.map(c => c.group))].sort();
+
+  function matches(c, skipGroup) {
+    const words = mk.q.toLowerCase().split(/\s+/).filter(Boolean);
+    return (!words.length || words.every(w => haystack(c).includes(w)))
+      && (skipGroup || !mk.group || c.group === mk.group)
+      && (!mk.style || c.style === mk.style)
+      && (!mk.favOnly || isFav(c.key));
+  }
+  function sorted(list) {
+    const l = [...list];
+    if (mk.sort === "az") l.sort((a, b) => a.label.localeCompare(b.label));
+    else if (mk.sort === "za") l.sort((a, b) => b.label.localeCompare(a.label));
+    else if (mk.sort === "new") l.sort((a, b) => b.n - a.n);
+    else if (mk.favOnly) l.sort((a, b) => favs.indexOf(a.key) - favs.indexOf(b.key));
+    return l;
+  }
+  function renderGroups() {
+    const base = CATS.filter(c => matches(c, true));
+    $("mGroups").innerHTML = [["", "All", base.length], ...groups.map(g => [g, g, base.filter(c => c.group === g).length])]
+      .map(([v, t, n]) => `<button type="button" data-g="${esc(v)}" aria-pressed="${mk.group === v}" class="${mk.group === v ? "on" : ""}"${n || mk.group === v ? "" : " hidden"}>${esc(t)}<small>${n}</small></button>`).join("");
+  }
+  function card(c) {
+    const plans = mk.anim === "" ? [0, 1, 2] : [+mk.anim];
+    return `<div class="demo" data-k="${c.key}">
+      <button type="button" class="heart" data-fav="${c.key}" aria-pressed="${isFav(c.key)}" aria-label="${isFav(c.key) ? "Remove" : "Add"} ${esc(c.label)} ${isFav(c.key) ? "from" : "to"} favourites">${isFav(c.key) ? "♥" : "♡"}</button>
+      <div class="top"><div class="ic" style="background:linear-gradient(135deg,${c.la}33,${c.lb}22)">${c.emoji}</div><div><h3>${esc(c.label)}</h3><small>e.g. ${esc(c.brand)}</small></div></div>
+      <div class="meta">${c.isNew ? '<span class="nw">New</span>' : ""}<span>${esc(c.group)}</span><span>${c.style}</span></div>
+      <button type="button" class="pvb" data-pv="${c.key}" data-plan="${plans[plans.length - 1]}">👁 Live Preview <small style=\"opacity:.8;font-weight:600\">· 🖥️ 📱 📲</small></button>
+      <div class="links">${plans.map(i => `<a class="${plans.length === 1 ? "only" : ""}" href="${demoUrl(PACKS[i][0], c.key)}" target="_blank" title="${PLAN_NAMES[i]} · ${ANIM[i]}">${PACKS[i][1]}${plans.length === 1 ? ` · ${PLAN_NAMES[i]} · ${ANIM[i]}` : ""}</a>`).join("")}</div>
+    </div>`;
+  }
+  function renderMarket() {
+    renderGroups();
+    const list = sorted(CATS.filter(c => matches(c))), show = list.slice(0, mk.shown);
+    const perT = mk.anim === "" ? PACKS.length : 1;
+    $("demoGrid").innerHTML = show.map(card).join("");
+    $("mCount").innerHTML = `Showing <b>${show.length}</b> of <b>${list.length}</b> templates · <b>${list.length * perT}</b> live demos` +
+      (list.length < CATS.length ? ` <span>(filtered from ${CATS.length} templates)</span>` : "");
+    $("mMore").hidden = show.length >= list.length;
+    $("mMore").textContent = `Load ${Math.min(PAGE, list.length - show.length)} more templates ↓`;
+    $("mEmpty").hidden = list.length > 0;
+  }
+  const resetShown = () => { mk.shown = PAGE; renderMarket(); };
+  let qT; $("mSearch").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { mk.q = e.target.value; resetShown(); }, 150); });
+  $("mStyle").onchange = e => { mk.style = e.target.value; resetShown(); };
+  $("mAnim").onchange = e => { mk.anim = e.target.value; renderMarket(); };
+  $("mSort").onchange = e => { mk.sort = e.target.value; resetShown(); };
+  $("mFav").onclick = () => { mk.favOnly = !mk.favOnly; $("mFav").setAttribute("aria-pressed", mk.favOnly); resetShown(); };
+  $("mGroups").onclick = e => { const b = e.target.closest("button[data-g]"); if (b) { mk.group = b.dataset.g; resetShown(); } };
+  $("mMore").onclick = () => { mk.shown += PAGE; renderMarket(); };
+  $("mReset").onclick = () => {
+    Object.assign(mk, { q: "", group: "", style: "", anim: "", favOnly: false });
+    ["mSearch", "mStyle", "mAnim"].forEach(id => $(id).value = ""); $("mFav").setAttribute("aria-pressed", "false"); resetShown();
+  };
+  $("demoGrid").addEventListener("click", e => {
+    const h = e.target.closest("[data-fav]");
+    if (h) {
+      const k = h.dataset.fav, c = CATS.find(x => x.key === k); toggleFav(k);
+      if (mk.favOnly) return renderMarket();
+      h.setAttribute("aria-pressed", isFav(k)); h.textContent = isFav(k) ? "♥" : "♡";
+      h.setAttribute("aria-label", `${isFav(k) ? "Remove" : "Add"} ${c.label} ${isFav(k) ? "from" : "to"} favourites`);
+      return;
+    }
+    const p = e.target.closest("[data-pv]");
+    if (p) openPreview(p.dataset.pv, +p.dataset.plan);
+  });
+
+  // preview dialog: plan tabs, device widths, related templates
+  const pv = $("pv"); let pvKey, pvPlan = 2, pvW = "100%";
+  $("pvPlans").innerHTML = PACKS.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="false">${PLAN_NAMES[i]} ${p[1]}</button>`).join("");
+  function openPreview(key, plan = pvPlan) {
+    const c = CATS.find(x => x.key === key); if (!c) return;
+    pvKey = key; pvPlan = plan;
+    const url = demoUrl(PACKS[plan][0], key);
+    $("pvIc").textContent = c.emoji; $("pvTitle").textContent = c.label;
+    $("pvSub").textContent = `${PLAN_NAMES[plan]} ${PACKS[plan][1]} · ${ANIM[plan]} · ${c.group}`;
+    $("pvPlans").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.p === plan));
+    $("pvOpen").href = url; $("pvBuild").href = `builder.html?plan=${PACKS[plan][0]}&cat=${key}`;
+    $("pvFav").setAttribute("aria-pressed", isFav(key)); $("pvFav").textContent = isFav(key) ? "♥" : "♡";
+    if ($("pvIframe").getAttribute("src") !== url) $("pvIframe").src = url;
+    const rel = CATS.filter(x => x.group === c.group && x.key !== key);
+    const more = CATS.filter(x => x.style === c.style && x.group !== c.group && x.key !== key);
+    $("pvRel").innerHTML = [...rel, ...more].slice(0, 8).map(x => `<button type="button" data-rel="${x.key}">${x.emoji} ${esc(x.label)}</button>`).join("");
+    if (!pv.open) { pv.showModal(); document.body.style.overflow = "hidden"; }
+    try { history.replaceState(null, "", `#preview=${key}/${plan}`); } catch (e) {}
+  }
+  function setDevice(w) { pvW = w; $("pvFrame").style.width = w; $("pvDev").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === w)); }
+  $("pvDev").onclick = e => { const b = e.target.closest("button"); if (b) setDevice(b.dataset.w); };
+  $("pvPlans").onclick = e => { const b = e.target.closest("button"); if (b) openPreview(pvKey, +b.dataset.p); };
+  $("pvRel").onclick = e => { const b = e.target.closest("button"); if (b) openPreview(b.dataset.rel, pvPlan); };
+  $("pvFav").onclick = () => { toggleFav(pvKey); openPreview(pvKey, pvPlan); renderMarket(); };
+  $("pvClose").onclick = () => pv.close();
+  pv.addEventListener("click", e => { if (e.target === pv) pv.close(); });
+  pv.addEventListener("close", () => { document.body.style.overflow = ""; $("pvIframe").src = "about:blank"; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
+  saveFavs(); renderMarket();
+  // deep link: index.html#preview=perfume/2
+  const dl = location.hash.match(/^#preview=([\w-]+)(?:\/(\d))?/);
+  if (dl) openPreview(dl[1], Math.min(2, +(dl[2] ?? 2)));
+
+  // OUR WORK: real client sites from _source\our-work.json (section stays hidden while empty)
+  const WORK = [];
+  if (WORK.length) {
+    document.getElementById("work").hidden = false;
+    document.getElementById("workGrid").innerHTML = WORK.map(w => `<div class="wk rv">${w.image ? `<img src="${w.image}" alt="${w.name} website" loading="lazy" onerror="this.remove()">` : ""}
+      <div class="in"><h3>${w.name}</h3><small>${w.type || ""}${w.city ? " · " + w.city : ""}</small>${w.review ? `<q>${w.review}</q><span class="by">${w.reviewer || ""}</span>` : ""}
+      ${w.link ? `<a class="go" href="${w.link}" target="_blank" rel="noopener">Visit website ↗</a>` : ""}</div></div>`).join("");
+  }
+
+  // enquiry form: opens WhatsApp with the details (and saves a row in your Google Sheet if set in build.ps1)
+  const SHEET = "";
+  document.getElementById("eform").addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const text = ["*New website enquiry*", `Name: ${d.name}`, `Phone: ${d.phone}`, `Business: ${d.business}`, d.plan && `Plan: ${d.plan}`, d.city && `City: ${d.city}`, d.message && `Message: ${d.message}`].filter(Boolean).join("\n");
+    if (SHEET) { try { fetch(SHEET, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ time: new Date().toLocaleString("en-IN"), form: "Showcase enquiry", ...d }) }); } catch (err) {} }
+    window.open(waUrl(text), "_blank");
+    document.getElementById("emsg").textContent = "✓ Opening WhatsApp with your details… We'll reply shortly.";
+    e.target.reset();
+  });
+
+  // add-ons (upsells): ask price on WhatsApp
+  const ADDONS = [
+    ["🌐", "Domain & Hosting Setup", "Your own .com / .in website address, set up and live."],
+    ["💳", "Online Payments", "UPI QR, Razorpay or PhonePe link to take advance bookings."],
+    ["📊", "Analytics & Ads Tracking", "Google Analytics + Meta Pixel to see visitors and track ad leads."],
+    ["📋", "Leads in Google Sheet", "Every enquiry saved automatically in your own Google Sheet."],
+    ["⭐", "Google Reviews", "Review button and rating linked to your Google Business Profile."],
+    ["🗣️", "Hindi & Regional Languages", "Let visitors switch to Hindi, Marathi, Gujarati, Tamil and more."],
+    ["📱", "QR Code for Your Shop", "Print-ready QR for your counter, visiting card and flex."],
+    ["🔧", "Monthly Maintenance", "We update your offers, photos and prices whenever you need."],
+    ["🤖", "AI Chatbot", "A 24×7 AI assistant trained on your services, prices and FAQs that answers visitors instantly."],
+    ["💬", "WhatsApp Automation", "Auto-replies, welcome messages, catalogue and follow-ups on WhatsApp Business API."],
+    ["🎲", "Custom 3D Models", "Your own product, logo or mascot as an interactive 3D model in the hero."],
+    ["🛒", "Payment Gateway & Checkout", "Razorpay / Cashfree / Stripe checkout with GST invoices and order emails."],
+    ["🤝", "CRM Integration", "Send every lead to Zoho, HubSpot, LeadSquared or your own CRM automatically."],
+    ["🔎", "Advanced SEO", "Keyword research, local SEO, Google Business Profile, sitemap and schema for every page."],
+    ["📅", "Booking System", "Online slot booking with calendar, reminders and staff availability."],
+    ["🗂️", "Dynamic Catalogue", "Products or menu managed from a Google Sheet, updates live without code."],
+    ["📈", "Lead Dashboard", "A private dashboard to see, filter and export all your enquiries in one place."],
+    ["📧", "Email & SMS Campaigns", "Send offers and festival greetings to your customer list in one click."],
+    ["🎨", "Logo & Brand Kit", "A professional logo, colours and fonts that match your new website."],
+    ["📸", "Social Media Kit", "Matching Instagram posts, stories and WhatsApp status designs for your launch."]
+  ];
+  document.getElementById("addonGrid").innerHTML = ADDONS.map(a => `<div class="rv"><i>${a[0]}</i><h3>${a[1]}</h3><p>${a[2]}</p><a href="${waUrl(`Hi! I'd like the "${a[1]}" add-on. What's the price?`)}" target="_blank">💬 Ask price →</a></div>`).join("");
+
+  // special page types (offer page, wedding invitation, property project…)
+  const SPECIALS = [
+    { key: "offer", label: "Festive Offer / Sale Page", emoji: "🎉", desc: "Countdown timer, deal cards with % off, coupon code and one-tap WhatsApp claims. Perfect for Diwali, grand openings and clearance sales.", la: "#e5361b", lb: "#d97706" },
+    { key: "wedding-invite", label: "Digital Wedding Invitation", emoji: "💌", desc: "3D opening doors, falling petals, countdown, event timeline with maps & calendar, and WhatsApp RSVP. Share one link with every guest.", la: "#9f1239", lb: "#b8862b" },
+    { key: "property-project", label: "Real Estate Project Page", emoji: "🏙️", desc: "3D tower, price list, interactive floor plans, EMI calculator, location map and site-visit booking for builders and channel partners.", la: "#047857", lb: "#1d4ed8" },
+    { key: "course", label: "Online Course / Webinar Page", emoji: "🎓", desc: "3D module cards, batch countdown, curriculum, trainer profile, pricing and registration. For coaches, trainers and online academies.", la: "#6d28d9", lb: "#0369a1" },
+    { key: "event", label: "Event / Workshop Registration", emoji: "🎟️", desc: "3D ticket, countdown, speakers, agenda timeline, pass tiers with seats left, venue map and registration on WhatsApp.", la: "#be185d", lb: "#c2410c" },
+    { key: "linkbio", label: "Link-in-Bio Page", emoji: "🔗", desc: "One link for Instagram bio: 3D profile card, all links, featured products with WhatsApp ordering and a collaboration form.", la: "#e11d48", lb: "#d97706" },
+    { key: "vcard", label: "Digital Visiting Card", emoji: "👤", desc: "3D flip card with QR on the back, one-tap Call / WhatsApp / Directions, Save Contact (vCard), Share and appointment booking.", la: "#0f766e", lb: "#4f46e5" },
+    { key: "menu", label: "Restaurant QR Menu", emoji: "🍽️", desc: "Scan-to-order menu: categories, veg filter, search, cart and order on WhatsApp with table number. One QR per table.", la: "#c2410c", lb: "#be123c" },
+    { key: "ngo", label: "NGO / Donation Page", emoji: "❤️", desc: "Cause progress bars, impact numbers, UPI donation with QR and amount picker, 80G receipt request and volunteer sign-up.", la: "#dc2626", lb: "#d97706" },
+    { key: "coming-soon", label: "Coming Soon / Launch Page", emoji: "🚀", desc: "3D logo cube, launch countdown, progress bar, launch offer and 'Notify Me' sign-ups before you open.", la: "#92400e", lb: "#6d28d9" },
+    { key: "app", label: "App Download Page", emoji: "📲", desc: "3D phone mockup with live screens, features, ratings, reviews, Play Store / App Store buttons and a download QR.", la: "#059669", lb: "#0891b2" },
+    { key: "product-launch", label: "Product Launch Page", emoji: "🚀", desc: "Rotating 3D product, launch countdown, colour picker, specs, roadmap, stock meter and no-payment pre-order form.", la: "#4338ca", lb: "#be185d" },
+    { key: "lead-funnel", label: "Lead Generation Funnel", emoji: "🧲", desc: "4-step quiz form with progress bar, live EMI estimate, trust stats and reviews. Turns visitors into qualified leads on WhatsApp.", la: "#047857", lb: "#0369a1" },
+    { key: "appointment", label: "Appointment Booking Page", emoji: "📅", desc: "Pick a service, date and free time slot with a live summary card. Booked and past slots auto-disabled. For clinics, salons and consultants.", la: "#0e7490", lb: "#1d4ed8" },
+    { key: "comparison", label: "Product Comparison Page", emoji: "⚖️", desc: "Side-by-side comparison table, show-only-differences toggle, choose models to compare and a 2-question best-match finder.", la: "#0369a1", lb: "#15803d" },
+    { key: "crowdfunding", label: "Crowdfunding / Fundraiser", emoji: "💛", desc: "Animated funding meter, live impact message per amount, reward tiers, budget breakdown, campaign diary and pledge form.", la: "#b45309", lb: "#b91c1c" },
+    { key: "membership", label: "Membership / Club Page", emoji: "♠️", desc: "3D flip membership card that shows your name live, monthly/yearly price toggle, tier cards, perks and invite request form.", la: "#92400e", lb: "#6d28d9" },
+    { key: "waitlist", label: "Waitlist / Pre-Launch Page", emoji: "⏳", desc: "Join form with live queue position, referral link, WhatsApp share and unlockable rewards. Floating 3D phone mock-up.", la: "#6d28d9", lb: "#0e7490" },
+    { key: "affiliate", label: "Affiliate / Partner Program", emoji: "🤝", desc: "3D coin stack, live earnings calculator with commission tiers, how-it-works steps and partner application form.", la: "#b45309", lb: "#047857" },
+    { key: "newsletter", label: "Newsletter Signup Page", emoji: "📬", desc: "3D envelope animation, topic chips, frequency choice, expandable past issues and reader reviews.", la: "#be123c", lb: "#c2410c" },
+    { key: "careers", label: "Job Recruitment / Careers Page", emoji: "💼", desc: "Searchable job board with department and location filters, expandable job details, perks, hiring steps and application form.", la: "#6d28d9", lb: "#1d4ed8" },
+    { key: "portfolio", label: "Interactive Portfolio", emoji: "🖼️", desc: "Filterable 3D-tilt project grid, full-screen lightbox with prev/next, skill bars, career timeline and project brief form.", la: "#7e22ce", lb: "#b45309" }
+  ];
+  document.getElementById("specGrid").innerHTML = SPECIALS.map(s => `
+    <div class="demo rv">
+      <div class="top"><div class="ic" style="background:linear-gradient(135deg,${s.la}33,${s.lb}22)">${s.emoji}</div><div><h3>${s.label}</h3></div></div>
+      <p class="sdesc">${s.desc}</p>
+      <div class="links two"><a href="special/${s.key}/index.html" target="_blank">👁 View Demo</a><a href="${waUrl(`Hi! I'm interested in the ${s.label}. What's the price?`)}" target="_blank">💬 Ask Price</a></div>
+    </div>`).join("");
+  // business types for the enquiry form
+  document.getElementById("eBiz").innerHTML = `<option value="">Your business type</option>` +
+    CATS.map(c => `<option>${c.label}</option>`).join("") + SPECIALS.map(s => `<option>${s.label}</option>`).join("") + "<option>Other</option>";
+
+  const rows = [
+    ["3D animated hero", "CSS 3D", "WebGL", "WebGL 3D glass"],
+    ["Number of sections", "8", "14", "20"],
+    ["Services shown", "6", "6 (3D tilt)", "6 (3D flip)"],
+    ["Stats / counters", "Bar", "Cards", "Hero + band"],
+    ["Why Choose Us", "Cards", "With photo", "Bento grid"],
+    ["Customer reviews", "3 cards", "Slider", "Infinite marquee"],
+    ["Opening hours", 1, 1, 1],
+    ["Trust badges", 0, "Scrolling", 1],
+    ["4-step process", 0, 1, "Animated timeline"],
+    ["Pricing packages", 0, 1, 1],
+    ["Offer banner", "Text", "Banner", "Live countdown"],
+    ["Contact form → WhatsApp / Email", 1, 1, "+ date & time booking"],
+    ["Light & dark theme", 1, 1, 1],
+    ["Mobile responsive", 1, 1, 1],
+    ["WhatsApp & call buttons", 1, 1, 1],
+    ["Scroll animations", 1, 1, 1],
+    ["Gallery", 0, 1, "With filters"],
+    ["FAQ accordion", 0, 1, 1],
+    ["Google Map embed", 0, 1, 1],
+    ["Team & Instagram feed", 0, 0, 1],
+    ["Preloader & custom cursor", 0, 0, 1],
+    ["Newsletter signup", 0, 0, 1],
+    ["SEO", "Basic", "Basic + social", "Social + Schema"],
+    ["Delivery time", "24 hrs", "48 hrs", "72 hrs"],
+    ["Revisions", "1", "2", "3"]
+  ];
+  const cell = v => v === 1 ? '<td class="y">✓</td>' : v === 0 ? '<td class="n">—</td>' : `<td>${v}</td>`;
+  document.getElementById("cmp").innerHTML = rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(cell).join("")}</tr>`).join("");
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("show");
+    setTimeout(() => e.target.style.transitionDelay = "", 1400);   // keep hover tilt snappy after reveal
+  }), { threshold: .12 });
+  document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * .08 + "s"; io.observe(el); });
+
+  // 3D tilt on pricing cards
+  document.querySelectorAll(".plan").forEach(p => {
+    p.addEventListener("mousemove", e => {
+      const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      p.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(20px)`;
+    });
+    p.addEventListener("mouseleave", () => p.style.transform = "");
+  });
+
+  // light / dark theme toggle (light is the default)
+  const themeBtn = document.getElementById("themeBtn");
+  const syncTheme = () => themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "\u{1F319}";
+  themeBtn.onclick = () => {
+    const root = document.documentElement, dark = root.dataset.theme !== "dark";
+    if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    syncTheme();
+  };
+  syncTheme();
+</script>
+</body>
+</html>
