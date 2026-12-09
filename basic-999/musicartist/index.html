@@ -164,6 +164,10 @@
     .stats .wrap>*,.stats>*,.stat{min-width:0}
     .stat{padding-left:10px;padding-right:10px}
     .stat h3{font-size:clamp(1.45rem,7.4vw,2.4rem);overflow-wrap:anywhere}
+    h1,h2,h3,p{overflow-wrap:break-word}
+    .wrap{max-width:100%}
+    .cinfo,.cform,.contact>*,.contact .wrap>*{min-width:0}
+    .ci,.cinfo a,.cinfo p{overflow-wrap:anywhere}
   }
 
   *{margin:0;padding:0;box-sizing:border-box}
@@ -204,6 +208,9 @@
   .face{position:absolute;inset:0;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;
         background:linear-gradient(135deg,color-mix(in srgb,var(--a) 35%,transparent),color-mix(in srgb,var(--b) 15%,transparent));
         border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:inset 0 0 40px color-mix(in srgb,var(--a) 35%,transparent)}
+  /* photo faces: the business photos wrap the spinning cube, with a service icon chip */
+  .face.ph{background-size:cover;background-position:center;align-items:flex-end;justify-content:flex-start;padding:12px;border-color:rgba(255,255,255,.45)}
+  .face.ph span{font-size:1.25rem;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.9);box-shadow:0 6px 16px -6px #0007}
   .f1{transform:translateZ(110px)} .f2{transform:rotateY(180deg) translateZ(110px)}
   .f3{transform:rotateY(90deg) translateZ(110px)} .f4{transform:rotateY(-90deg) translateZ(110px)}
   .f5{transform:rotateX(90deg) translateZ(110px)} .f6{transform:rotateX(-90deg) translateZ(110px)}
@@ -490,12 +497,12 @@ const BIZ = {
     ["How early should we book?","Wedding season dates book 4–6 months ahead."]
   ],
   "reviews": [
-    ["Mehra Family","Wedding Hosts",12,"The whole sangeet was on its feet for three hours."],
-    ["Infotech Annual Day","Corporate Client",47,"Best entertainment we've ever had. Brilliant energy."],
-    ["Anika & Dev","Couple",44,"The custom song for our entry gave everyone goosebumps."],
-    ["Rahul Bhatia","Event Planner",33,"Professional crew and a spectacular show."],
-    ["Sufi Nights Festival","Organisers",15,"Sold-out show and a magical performance."],
-    ["Tanya Gill","Bride",25,"Our reception felt like a concert."]
+    ["Mehra Family","Wedding Hosts",0,"The whole sangeet was on its feet for three hours."],
+    ["Infotech Annual Day","Corporate Client",0,"Best entertainment we've ever had. Brilliant energy."],
+    ["Anika & Dev","Couple",0,"The custom song for our entry gave everyone goosebumps."],
+    ["Rahul Bhatia","Event Planner",17,"Professional crew and a spectacular show."],
+    ["Sufi Nights Festival","Organisers",0,"Sold-out show and a magical performance."],
+    ["Tanya Gill","Bride",34,"Our reception felt like a concert."]
   ],
   "hours": [
     ["Collab Enquiries","Mon – Sat, 10 AM – 7 PM"],
@@ -528,6 +535,13 @@ const CONFIG = {
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 // photo: an Unsplash id ("1517248135467-4c7edcad34c4"), or your own image link / file ("photos/shop.jpg", "https://...")
 const IMG = (id, w = 1000) => /[/.]/.test(id) ? id : `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+// reviewer photo: a number = photo id, 0 / "" = initials badge in the brand colours (for families, couples, companies)
+const AV = (r, size = 100) => {
+  const n = +r[2]; if (n > 0) return `https://i.pravatar.cc/${size}?img=${n}`;
+  const ini = String(r[0]).replace(/^(Dr|Mr|Mrs|Ms).?s+/i, "").split(/[s&,]+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "★";
+  const col = (BIZ.colors || {}), a = col.la || "#6366f1", b = col.lb || "#ec4899";
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="38" fill="#fff">${ini}</text></svg>`);
+};
 const waLink = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 
 $$("[data-brand]").forEach(e => e.textContent = BIZ.brand);
@@ -649,7 +663,7 @@ if (document.documentElement.dataset.style) {
     const show = () => {
       if (stopped || document.hidden) return;
       const r = BIZ.reviews[n++ % BIZ.reviews.length];
-      toast.innerHTML = `<img src="https://i.pravatar.cc/80?img=${r[2]}" alt=""><div><div class="st">★★★★★</div><p>"${r[3]}"</p><small>${r[0]} · ${r[1]}</small></div><button type="button" aria-label="Close">×</button>`;
+      toast.innerHTML = `<img src="${AV(r, 80)}" alt=""><div><div class="st">★★★★★</div><p>"${r[3]}"</p><small>${r[0]} · ${r[1]}</small></div><button type="button" aria-label="Close">×</button>`;
       toast.querySelector("button").onclick = () => { stopped = true; toast.classList.remove("on"); };
       toast.classList.add("on"); clearTimeout(hideT); hideT = setTimeout(() => toast.classList.remove("on"), 6500);
     };
@@ -839,7 +853,11 @@ const hideIfEmpty = (sel, arr) => { if (!arr.length) { const s = $(sel); s && s.
 $("#hTag").textContent = BIZ.tag;
 $("#hTitle").innerHTML = BIZ.title;
 $("#hSub").textContent = BIZ.sub;
-$("#cube").innerHTML = BIZ.services.slice(0, 6).map((s, i) => `<div class="face f${i + 1}">${s[0]}</div>`).join("");
+// cube: 4 sides show the business photos (gallery), top & bottom show service icons
+const cubePics = (BIZ.gallery || []).slice(0, 4);
+$("#cube").innerHTML = BIZ.services.slice(0, 6).map((s, i) => cubePics[i] && i < 4
+  ? `<div class="face ph f${i + 1}" style="background-image:url(&quot;${IMG(cubePics[i][0], 500)}&quot;)"><span>${s[0]}</span></div>`
+  : `<div class="face f${i + 1}">${s[0]}</div>`).join("");
 $("#stats").innerHTML = list("stats").slice(0, 4).map(s => `<div class="stat"><h3><em data-count="${s[0]}" data-suf="${s[1]}">0</em></h3><p>${s[2]}</p></div>`).join("");
 hideIfEmpty(".stats", list("stats"));
 $("#aImg").src = IMG(BIZ.gallery[0][0], 900);
@@ -851,7 +869,7 @@ $("#aChecks").innerHTML = BIZ.about.checks.map(c => `<li>${c}</li>`).join("");
 $("#svc").innerHTML = BIZ.services.slice(0, 6).map(s => `<div class="card reveal"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("");
 $("#whyGrid").innerHTML = list("why").slice(0, 4).map(w => `<div class="reveal"><span>${w[0]}</span><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join("");
 hideIfEmpty("section#why", list("why"));
-$("#revs").innerHTML = list("reviews").slice(0, 3).map(r => `<div class="rev reveal"><div class="st">★★★★★</div><p>"${r[3]}"</p><div class="who"><img src="https://i.pravatar.cc/100?img=${r[2]}" alt="" loading="lazy"><div><b>${r[0]}</b><br><small>${r[1]}</small></div></div></div>`).join("");
+$("#revs").innerHTML = list("reviews").slice(0, 3).map(r => `<div class="rev reveal"><div class="st">★★★★★</div><p>"${r[3]}"</p><div class="who"><img src="${AV(r)}" alt="" loading="lazy"><div><b>${r[0]}</b><br><small>${r[1]}</small></div></div></div>`).join("");
 hideIfEmpty("#reviews", list("reviews"));
 $("#hours").innerHTML = list("hours").map(h => `<div><span>${h[0]}</span><b>${h[1]}</b></div>`).join("") || "<div><span>Call us for timings</span></div>";
 $("#bnText").textContent = BIZ.offer || "Walk in, call or WhatsApp us. We would love to help you.";

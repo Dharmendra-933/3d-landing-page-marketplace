@@ -167,6 +167,10 @@
     .stats .wrap>*,.stats>*,.stat{min-width:0}
     .stat{padding-left:10px;padding-right:10px}
     .stat h3{font-size:clamp(1.45rem,7.4vw,2.4rem);overflow-wrap:anywhere}
+    h1,h2,h3,p{overflow-wrap:break-word}
+    .wrap{max-width:100%}
+    .cinfo,.cform,.contact>*,.contact .wrap>*{min-width:0}
+    .ci,.cinfo a,.cinfo p{overflow-wrap:anywhere}
   }
 
   *{margin:0;padding:0;box-sizing:border-box}
@@ -201,6 +205,20 @@
   /* 3D lives in its own fixed box (right half, or left half in reverse layout) so it never covers the nav or text */
   #webgl{position:absolute;top:calc(100px + var(--top-off,0px));left:50%;width:50%;height:calc(100vh - 150px - var(--top-off,0px));z-index:0;pointer-events:none}
   [data-layout="reverse"] #webgl{left:0}
+
+  /* hero photo: the business's own photo (BIZ.heroImg or first gallery photo) behind the 3D model */
+  .hero-pic{position:absolute;top:calc(100px + var(--top-off,0px));left:50%;width:50%;height:calc(100vh - 150px - var(--top-off,0px));z-index:0;display:grid;place-items:center end;padding:0 3%;pointer-events:none;perspective:1300px}
+  [data-layout="reverse"] .hero-pic{left:0;place-items:center start}
+  .hero-pic figure{position:relative;width:min(56%,380px);aspect-ratio:4/5;max-height:84%;border-radius:30px;overflow:hidden;background:var(--soft);border:1px solid var(--line);
+    box-shadow:0 50px 90px -34px color-mix(in srgb,var(--a) 65%,#000);transform:rotateY(-13deg) rotateX(5deg);animation:picf 9s ease-in-out infinite;opacity:0;transition:opacity .8s}
+  [data-layout="reverse"] .hero-pic figure{transform:rotateY(13deg) rotateX(5deg);animation-name:picr}
+  .hero-pic figure.on{opacity:1}
+  .hero-pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-pic figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55));pointer-events:none}
+  .hero-pic figcaption{position:absolute;left:16px;bottom:16px;z-index:1;padding:8px 14px;border-radius:30px;background:rgba(255,255,255,.92);color:#111;font-size:.82rem;font-weight:700;box-shadow:0 8px 20px -8px #0006}
+  @keyframes picf{50%{transform:rotateY(-7deg) rotateX(2deg) translateY(-12px)}}
+  @keyframes picr{50%{transform:rotateY(7deg) rotateX(2deg) translateY(-12px)}}
+  @media(max-width:1000px){.hero-pic,[data-layout="reverse"] .hero-pic{top:calc(76px + var(--top-off,0px));left:0;width:100%;height:40vh;place-items:center end;padding:0 5%}.hero-pic figure{width:min(54%,250px);max-height:94%}}
   main,footer{position:relative;z-index:2}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;border-radius:60px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:1rem;transition:background .3s,box-shadow .3s,color .3s;position:relative;color:var(--text)}
@@ -492,6 +510,7 @@
 <div id="loader"><div class="l-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="lpct">0%</div></div>
 <div class="cur" id="cur"></div><div class="cur-r" id="curR"></div>
 <div id="prog"></div>
+<div class="hero-pic" id="heroPic" aria-hidden="true"></div>
 <canvas id="webgl"></canvas>
 
 <nav id="nav"><div class="wrap"><div class="bar">
@@ -687,12 +706,12 @@ const BIZ = {
     ["Can I order an ice cream cake?","Yes, with 24 hours' notice."]
   ],
   "reviews": [
-    ["Ishaan, Age 8","Biggest Fan",12,"The chocolate brownie sundae is the best thing ever!"],
-    ["Ritu Sharma","Mom",47,"Love that there are no artificial colours."],
-    ["Varun Mehta","Diabetic Customer",33,"Sugar-free flavours actually taste amazing."],
-    ["Ananya Das","Party Host",44,"Live counter was the hit of my daughter's birthday."],
-    ["Karan Joshi","Gelato Lover",15,"Pistachio gelato is as good as Italy."],
-    ["Neha Pillai","Regular",49,"Happy hours are my favourite part of the week."]
+    ["Ishaan, Age 8","Biggest Fan",0,"The chocolate brownie sundae is the best thing ever!"],
+    ["Ritu Sharma","Mom",36,"Love that there are no artificial colours."],
+    ["Varun Mehta","Diabetic Customer",66,"Sugar-free flavours actually taste amazing."],
+    ["Ananya Das","Party Host",5,"Live counter was the hit of my daughter's birthday."],
+    ["Karan Joshi","Gelato Lover",17,"Pistachio gelato is as good as Italy."],
+    ["Neha Pillai","Regular",28,"Happy hours are my favourite part of the week."]
   ],
   "hours": [
     ["Mon – Thu","12:00 PM – 11:30 PM"],
@@ -725,6 +744,13 @@ const CONFIG = {
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 // photo: an Unsplash id ("1517248135467-4c7edcad34c4"), or your own image link / file ("photos/shop.jpg", "https://...")
 const IMG = (id, w = 1000) => /[/.]/.test(id) ? id : `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+// reviewer photo: a number = photo id, 0 / "" = initials badge in the brand colours (for families, couples, companies)
+const AV = (r, size = 100) => {
+  const n = +r[2]; if (n > 0) return `https://i.pravatar.cc/${size}?img=${n}`;
+  const ini = String(r[0]).replace(/^(Dr|Mr|Mrs|Ms).?s+/i, "").split(/[s&,]+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "★";
+  const col = (BIZ.colors || {}), a = col.la || "#6366f1", b = col.lb || "#ec4899";
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="38" fill="#fff">${ini}</text></svg>`);
+};
 const waLink = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 
 $$("[data-brand]").forEach(e => e.textContent = BIZ.brand);
@@ -846,7 +872,7 @@ if (document.documentElement.dataset.style) {
     const show = () => {
       if (stopped || document.hidden) return;
       const r = BIZ.reviews[n++ % BIZ.reviews.length];
-      toast.innerHTML = `<img src="https://i.pravatar.cc/80?img=${r[2]}" alt=""><div><div class="st">★★★★★</div><p>"${r[3]}"</p><small>${r[0]} · ${r[1]}</small></div><button type="button" aria-label="Close">×</button>`;
+      toast.innerHTML = `<img src="${AV(r, 80)}" alt=""><div><div class="st">★★★★★</div><p>"${r[3]}"</p><small>${r[0]} · ${r[1]}</small></div><button type="button" aria-label="Close">×</button>`;
       toast.querySelector("button").onclick = () => { stopped = true; toast.classList.remove("on"); };
       toast.classList.add("on"); clearTimeout(hideT); hideT = setTimeout(() => toast.classList.remove("on"), 6500);
     };
@@ -1046,6 +1072,10 @@ $("#hTag").textContent = BIZ.tag;
 $("#hTitle").innerHTML = BIZ.title.replace(/<em>(.*?)<\/em>|(\S+)/g, (m, em, w) =>
   em ? em.split(" ").map(x => `<span class="w"><span><em>${x}</em></span></span>`).join(" ") : `<span class="w"><span>${w}</span></span>`);
 $("#hSub").textContent = BIZ.sub;
+// hero photo: the gallery photo named in BIZ.heroImg, else the first gallery photo (a client's uploaded photos replace both)
+(() => { const gal = BIZ.gallery || [], g = gal.find(x => x[0] === BIZ.heroImg) || gal[0], box = $("#heroPic"); if (!g || !box) return;
+  box.innerHTML = `<figure><img src="${IMG(g[0], 900)}" alt="${String(g[1] || BIZ.brand).replace(/"/g, "&quot;")}" fetchpriority="high"><figcaption>${BIZ.emoji || ""} ${g[1] || BIZ.brand}</figcaption></figure>`;
+  const f = box.firstChild, img = f.querySelector("img"); img.onload = () => f.classList.add("on"); img.onerror = () => box.remove(); if (img.complete && img.naturalWidth) f.classList.add("on"); })();
 $("#hStats").innerHTML = BIZ.stats.slice(0, 3).map(s => `<div><h3><em data-n="${s[0]}" data-s="${s[1]}">0</em></h3><p>${s[2]}</p></div>`).join("");
 $("#mq").innerHTML = [...BIZ.services, ...BIZ.services].map(s => `<span>${s[1]}</span>`).join("");
 $("#aImg").src = IMG(BIZ.gallery[0][0]);
@@ -1064,7 +1094,7 @@ $("#planList").innerHTML = BIZ.plans.map((p, i) => `<div class="glass plan rv${i
     <a href="#contact" class="btn ${i === 1 ? "btn-main" : "btn-ghost"}" data-plan="${p[0]}">Choose ${p[0]}</a></div>`).join("");
 $("#faqList").innerHTML = BIZ.faq.map(f => `<div class="q glass rv"><button type="button">${f[0]} <i>+</i></button><div class="ans"><div>${f[1]}</div></div></div>`).join("");
 $("#hours").innerHTML = BIZ.hours.map(h => `<div><span>${h[0]}</span><b>${h[1]}</b></div>`).join("");
-const tcard = r => `<div class="tcard glass"><div class="st">★★★★★</div><p>"${r[3]}"</p><div class="who"><img src="https://i.pravatar.cc/100?img=${r[2]}" alt=""><div><b>${r[0]}</b><br><small>${r[1]}</small></div></div></div>`;
+const tcard = r => `<div class="tcard glass"><div class="st">★★★★★</div><p>"${r[3]}"</p><div class="who"><img src="${AV(r)}" alt=""><div><b>${r[0]}</b><br><small>${r[1]}</small></div></div></div>`;
 const tRow = list => list.concat(list).map(tcard).join("");
 $("#tm").innerHTML = `<div class="tm-row">${tRow(BIZ.reviews)}</div><div class="tm-row rev">${tRow([...BIZ.reviews].reverse())}</div>`;
 

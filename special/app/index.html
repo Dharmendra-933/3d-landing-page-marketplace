@@ -158,6 +158,10 @@
     .stats .wrap>*,.stats>*,.stat{min-width:0}
     .stat{padding-left:10px;padding-right:10px}
     .stat h3{font-size:clamp(1.45rem,7.4vw,2.4rem);overflow-wrap:anywhere}
+    h1,h2,h3,p{overflow-wrap:break-word}
+    .wrap{max-width:100%}
+    .cinfo,.cform,.contact>*,.contact .wrap>*{min-width:0}
+    .ci,.cinfo a,.cinfo p{overflow-wrap:anywhere}
   }
 
   /* ===== shared base for special pages ===== */
@@ -407,6 +411,13 @@ const CONFIG = {
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 // photo: an Unsplash id ("1517248135467-4c7edcad34c4"), or your own image link / file ("photos/shop.jpg", "https://...")
 const IMG = (id, w = 1000) => /[/.]/.test(id) ? id : `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+// reviewer photo: a number = photo id, 0 / "" = initials badge in the brand colours (for families, couples, companies)
+const AV = (r, size = 100) => {
+  const n = +r[2]; if (n > 0) return `https://i.pravatar.cc/${size}?img=${n}`;
+  const ini = String(r[0]).replace(/^(Dr|Mr|Mrs|Ms).?s+/i, "").split(/[s&,]+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "★";
+  const col = (BIZ.colors || {}), a = col.la || "#6366f1", b = col.lb || "#ec4899";
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="38" fill="#fff">${ini}</text></svg>`);
+};
 const waLink = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 
 $$("[data-brand]").forEach(e => e.textContent = BIZ.brand);
@@ -528,7 +539,7 @@ if (document.documentElement.dataset.style) {
     const show = () => {
       if (stopped || document.hidden) return;
       const r = BIZ.reviews[n++ % BIZ.reviews.length];
-      toast.innerHTML = `<img src="https://i.pravatar.cc/80?img=${r[2]}" alt=""><div><div class="st">★★★★★</div><p>"${r[3]}"</p><small>${r[0]} · ${r[1]}</small></div><button type="button" aria-label="Close">×</button>`;
+      toast.innerHTML = `<img src="${AV(r, 80)}" alt=""><div><div class="st">★★★★★</div><p>"${r[3]}"</p><small>${r[0]} · ${r[1]}</small></div><button type="button" aria-label="Close">×</button>`;
       toast.querySelector("button").onclick = () => { stopped = true; toast.classList.remove("on"); };
       toast.classList.add("on"); clearTimeout(hideT); hideT = setTimeout(() => toast.classList.remove("on"), 6500);
     };
