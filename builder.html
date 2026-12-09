@@ -53,6 +53,11 @@
   .plan small{color:var(--muted);font-size:.8rem;display:block}
   .plan .pop{position:absolute;top:-10px;right:12px;padding:2px 10px;border-radius:20px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;font-size:.68rem;font-weight:800}
   .svc{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-bottom:8px}
+  .rev{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:14px;margin-bottom:10px}
+  .rev b{grid-column:1/-1;font-size:.8rem;color:var(--muted)}
+  .rev textarea{grid-column:1/-1;min-height:56px}
+  .up-btn{width:100%;padding:11px 13px;font-size:.9rem}
+  .up-btn.has{border-color:var(--ok);color:var(--ok)}
   .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   .swatches button{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:13px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:700;font-size:.96rem;cursor:pointer;text-decoration:none}
@@ -95,8 +100,28 @@
   .coupon[hidden]{display:none}
   .ok-box{text-align:center;padding:30px 20px}
   .ok-box .big{font-size:3rem}
+  /* live preview next to the form (step 2, wide screens) */
+  .wrap{transition:max-width .3s}
+  .live-pv{display:none}
+  @media(min-width:1100px){
+    body.live .wrap{max-width:1520px}
+    body.live .edit-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,30vw,460px);gap:22px;align-items:start}
+    body.live .live-pv{display:block;position:sticky;top:14px}
+  }
+  .lp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .lp-head b{display:flex;align-items:center;gap:8px;font-size:.95rem}
+  .lp-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+  .lp-dot.busy{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.22)}
+  .lp-seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .lp-seg button{padding:6px 11px;border:0;background:var(--card);color:var(--muted);font-weight:700;font-size:.78rem;cursor:pointer}
+  .lp-seg button.on{background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
+  .lp-box{position:relative;height:calc(100vh - 120px);min-height:420px;max-height:860px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .lp-box iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;transition:opacity .25s;background:#fff}
+  .lp-wait{position:absolute;inset:0;display:grid;place-items:center;color:#6b7280;font-size:.88rem;font-weight:600}
+  .lp-actions{display:flex;gap:8px;margin-top:10px}
+  .lp-actions .btn{flex:1;padding:10px 12px;font-size:.84rem}
   footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 50px}
-  @media(max-width:700px){#payGrid{grid-template-columns:1fr!important}.plans{grid-template-columns:1fr}.svc{grid-template-columns:1fr}.paymode{grid-template-columns:1fr}.steps button span{display:none}.steps button{min-width:0;justify-content:center}}
+  @media(max-width:700px){#payGrid{grid-template-columns:1fr!important}.plans{grid-template-columns:1fr}.svc,.rev{grid-template-columns:1fr}.paymode{grid-template-columns:1fr}.steps button span{display:none}.steps button{min-width:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -130,11 +155,14 @@
 
   <!-- STEP 2 -->
   <section class="panel" id="p1">
+   <div class="edit-grid">
+    <div class="edit-form">
     <div class="card">
       <h2>Business details</h2>
       <div class="grid">
         <div><label class="req">Business name</label><input id="f_brand" maxlength="40" placeholder="e.g. Sharma Dental Care"></div>
         <div><label>Logo emoji (optional)</label><input id="f_emoji" maxlength="4" placeholder="e.g. 🦷"></div>
+        <div><label>Logo image (optional)</label><button class="btn up-btn" type="button" id="logoBtn">⬆ Upload your logo</button></div>
         <div class="full"><label>Main headline</label><input id="f_title" maxlength="60" placeholder="e.g. Your Perfect Smile Starts"></div>
         <div><label>Highlighted words (coloured)</label><input id="f_highlight" maxlength="30" placeholder="e.g. Here"></div>
         <div><label>Main button text</label><input id="f_cta" maxlength="24" placeholder="e.g. Book Appointment"></div>
@@ -159,6 +187,11 @@
       <h2>Your services</h2>
       <p class="hint">Up to 6. Empty rows keep the sample service.</p>
       <div id="svcList"></div>
+    </div>
+    <div class="card">
+      <h2>Customer reviews (optional)</h2>
+      <p class="hint">Add up to 4 real reviews from your customers (Google, WhatsApp…). Empty rows keep the sample review.</p>
+      <div id="revList"></div>
     </div>
     <div class="card">
       <h2>Logo & photos (optional)</h2>
@@ -193,6 +226,15 @@
     <div class="nav"><button class="btn" type="button" data-go="0">← Back</button><button class="btn main" type="button" data-go="2">👁 See My Website →</button></div>
     <p class="msg err" id="m1"></p>
     <p class="hint" style="margin-top:6px">By continuing, you agree that we may contact you on WhatsApp / phone about your website.</p>
+    </div>
+    <aside class="live-pv" aria-label="Live preview of your website">
+      <div class="lp-head"><b><span class="lp-dot" id="lpDot"></span> Live preview</b>
+        <div class="lp-seg" role="group" aria-label="Preview size"><button type="button" class="on" data-lp="mobile">📱 Mobile</button><button type="button" data-lp="desktop">🖥 Desktop</button></div></div>
+      <div class="lp-box" id="lpBox"><div class="lp-wait">Loading your preview…</div></div>
+      <div class="lp-actions"><button class="btn" type="button" id="lpFull">↗ Full screen</button><button class="btn main" type="button" data-go="2">👁 Full preview</button></div>
+      <p class="hint" style="margin:8px 2px 0;font-size:.78rem">Updates as you type. Click a field to jump to that part of your website.</p>
+    </aside>
+   </div>
   </section>
 
   <!-- STEP 3 -->
@@ -440,13 +482,20 @@ function fillForm() {
   FIELDS.forEach(f => { const el = $("#f_" + f); if (el && state[f] !== undefined) el.value = state[f]; });
   if (!state.c1) { $("#f_c1").value = b.colors.la; $("#f_c2").value = b.colors.lb; }
   $("#svcList").innerHTML = b.services.slice(0, 6).map((s, i) => `<div class="svc"><input data-sn="${i}" maxlength="30" placeholder="${esc(s[1])}" value="${esc((state.services[i] || [])[0] || "")}" aria-label="Service ${i + 1} name"><input data-sd="${i}" maxlength="110" placeholder="${esc(s[2])}" value="${esc((state.services[i] || [])[1] || "")}" aria-label="Service ${i + 1} description"></div>`).join("");
+  const rv = state.reviews || [];
+  $("#revList").innerHTML = (b.reviews || []).slice(0, 4).map((r, i) => `<div class="rev"><b>Review ${i + 1}</b>
+    <input data-rn="${i}" maxlength="40" placeholder="Name, e.g. ${esc(r[0])}" value="${esc((rv[i] || [])[0] || "")}" aria-label="Review ${i + 1}: customer name">
+    <input data-rs="${i}" maxlength="40" placeholder="City / role, e.g. ${esc(r[1])}" value="${esc((rv[i] || [])[1] || "")}" aria-label="Review ${i + 1}: city or role">
+    <textarea data-rt="${i}" maxlength="240" placeholder="${esc(r[3])}" aria-label="Review ${i + 1}: review text">${esc((rv[i] || [])[2] || "")}</textarea></div>`).join("");
 }
 $("#swatches").innerHTML = PRESETS.map((p, i) => `<button type="button" data-i="${i}" title="Colour preset" style="background:linear-gradient(135deg,${p[0]} 50%,${p[1]} 50%)"></button>`).join("");
 $("#swatches").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; const p = PRESETS[b.dataset.i]; $("#f_c1").value = p[0]; $("#f_c2").value = p[1]; readForm(); };
 function readForm() {
   FIELDS.forEach(f => { const el = $("#f_" + f); if (el) state[f] = el.value.trim(); });
   state.services = [...$$("[data-sn]")].map((el, i) => [el.value.trim(), $(`[data-sd="${i}"]`).value.trim()]);
+  state.reviews = [...$$("[data-rn]")].map((el, i) => [el.value.trim(), $(`[data-rs="${i}"]`).value.trim(), $(`[data-rt="${i}"]`).value.trim()]);
   save();
+  if (typeof livePreview === "function") livePreview();
 }
 document.addEventListener("input", e => { if (e.target.closest("#p1")) readForm(); });
 function validate() {
@@ -492,7 +541,11 @@ function renderThumbs() {
   $("#upMsg").className = "msg " + (failed ? "err" : "ok");
   $("#upMsg").textContent = busy ? "Uploading photos…" : failed ? "Some photos couldn't upload. They still show in the preview; please also send them on WhatsApp." :
     all.length ? (UPLOAD.cloud ? "✓ Photos added and uploaded." : "✓ Photos added to your preview. Please also send them on WhatsApp after ordering.") : "";
+  $("#logoBtn").classList.toggle("has", !!media.logo);
+  $("#logoBtn").textContent = media.logo ? "✓ Logo added · change" : "⬆ Upload your logo";
+  livePreview(true);
 }
+$("#logoBtn").onclick = () => $("#f_logoFile").click();
 $("#f_logoFile").addEventListener("change", e => { if (e.target.files[0]) addMedia(e.target.files[0], "logo"); e.target.value = ""; });
 $("#f_photoFiles").addEventListener("change", e => { [...e.target.files].slice(0, 4 - media.photos.length).forEach(f => addMedia(f, "photo")); e.target.value = ""; });
 $("#thumbs").addEventListener("click", e => {
@@ -515,7 +568,7 @@ const lighten = (hex, amt) => {   // lighter colour for dark theme
 };
 const styleFor = key => state.style || (CATS.find(c => c.key === key) || {}).style || Object.keys(STYLE_OF).find(s => STYLE_OF[s].split(" ").includes(key)) || "modern";
 function applyOrder(biz, o) {
-  biz.brand = o.brand;
+  if (o.brand) biz.brand = o.brand;
   if (o.emoji) biz.emoji = o.emoji;
   if (o.title) biz.title = esc(o.title) + (o.highlight ? ` <em>${esc(o.highlight)}</em>` : "");
   if (o.sub) biz.sub = o.sub;
@@ -523,6 +576,8 @@ function applyOrder(biz, o) {
   if (o.about) biz.about.text = o.about;
   if (o.offer) biz.offer = o.offer;
   (o.services || []).forEach((s, i) => { if (s && s[0] && biz.services[i]) biz.services[i] = [biz.services[i][0], s[0], s[1] || biz.services[i][2]]; });
+  // client reviews [name, city/role, text] replace sample reviews; avatar 0 = initials badge (no stranger's photo)
+  (o.reviews || []).forEach((r, i) => { if (r && r[0] && r[2] && biz.reviews && biz.reviews[i]) biz.reviews[i] = [esc(r[0]), esc(r[1] || "Customer"), 0, esc(r[2])]; });
   if (o.hours) biz.hours = [["Timings", o.hours]];
   if (o.logo) biz.logo = o.logo;
   (o.photos || []).forEach((u, i) => { if (u && biz.gallery && biz.gallery[i]) biz.gallery[i][0] = u; });
@@ -547,14 +602,17 @@ function applyExtras(biz, o) {
     if (pts.length) biz.about.checks = pts;
   }
 }
-function buildPage() {
+// live = the small preview beside the form: half-filled fields keep the sample, no scroll animations or pop-ups
+function buildPage(live) {
   const o = { ...state, ...mediaFor(true) }, biz = applyOrder(JSON.parse(JSON.stringify(demo.biz)), o);
   const cfgSet = (h, k, v) => h.replace(new RegExp(`(\\n\\s*${k}: )"[^"]*"`), `$1${JSON.stringify(v)}`);
   let h = demo.html;
   const bS = h.indexOf("const BIZ = "), bE = h.indexOf("/* ====== CONTACT DETAILS");
   h = h.slice(0, bS) + "const BIZ = " + JSON.stringify(biz, null, 2) + ";\n" + h.slice(bE);
-  h = cfgSet(h, "phone", o.phone); h = cfgSet(h, "whatsapp", waNum(o.whatsapp)); h = cfgSet(h, "email", o.email || "");
-  h = cfgSet(h, "address", o.address || o.city); h = cfgSet(h, "mapQuery", o.address || o.city);
+  if (!live || digits(o.phone).length >= 10) h = cfgSet(h, "phone", o.phone);
+  if (!live || digits(o.whatsapp).length >= 10) h = cfgSet(h, "whatsapp", waNum(o.whatsapp));
+  if (!live || o.email) h = cfgSet(h, "email", o.email || "");
+  if (o.address || o.city) { h = cfgSet(h, "address", o.address || o.city); h = cfgSet(h, "mapQuery", o.address || o.city); }
   ["instagram", "facebook"].forEach(k => { if (o[k]) h = h.replace(new RegExp(`(social: \\{[^}]*${k}: )"[^"]*"`), `$1${JSON.stringify(o[k])}`); });
   h = h.replace(/(:root\{\s*--a:)[^;]+(; --b:)[^;]+/, `$1${biz.colors.la}$2${biz.colors.lb}`)
        .replace(/(:root\[data-theme="dark"\]\{\s*--a:)[^;]+(; --b:)[^;]+/, `$1${biz.colors.a}$2${biz.colors.b}`)
@@ -566,9 +624,13 @@ function buildPage() {
        .replace(/(<meta property="og:image" content=")[^"]*/, `$1${esc(ogImage(biz))}`)
        .replace(/(<meta name="theme-color" content=")[^"]*/, `$1${biz.colors.la}`)
        .replace(/<!-- ===== DEMO BAR[\s\S]*?END DEMO BAR ===== -->\n?/, "");
+  if (live) {
+    const calm = `<style>.reveal,.rv{opacity:1!important;transform:none!important;transition:none!important}.rv-toast{display:none!important}html{scroll-behavior:auto!important}</style>`;
+    const j = h.indexOf("</head>"); h = h.slice(0, j) + calm + h.slice(j);
+  }
   const ribbon = `<div style="position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:3000;pointer-events:none;padding:6px 14px;border-radius:30px;background:#f59e0b;color:#1a1200;font:800 12px Inter,sans-serif;letter-spacing:1px;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)">👁 PREVIEW${media.photos.length ? "" : " · sample photos"}</div>`;
   const i = h.lastIndexOf("</body>");
-  return h.slice(0, i) + ribbon + h.slice(i);
+  return live ? h : h.slice(0, i) + ribbon + h.slice(i);
 }
 
 /* ---------- step 3: preview ---------- */
@@ -579,6 +641,65 @@ async function showPreview() {
   $("#frame").srcdoc = lastPage;
 }
 $$(".seg button").forEach(b => b.onclick = () => { $$(".seg button").forEach(x => x.classList.toggle("on", x === b)); $("#frame").classList.toggle("mobile", b.dataset.dev === "mobile"); });
+
+/* ---------- live preview beside the form (step 2) ---------- */
+// the page is rebuilt a moment after typing stops; a new frame loads behind the old one and swaps in, keeping the scroll spot
+const LP = { dev: "mobile", t: 0, cur: null, seq: 0, html: "", spot: "" };
+const LP_WIDE = matchMedia("(min-width:1100px)");
+const liveOn = () => LP_WIDE.matches && $("#p1").classList.contains("on");
+const SPOT_OF = f => /^(about|years|points)$/.test(f) ? "#about" : /^(rating|customers)$/.test(f) ? "#stats,.stats,#about" : /^(phone|whatsapp|email|city|address|hours|instagram|facebook)$/.test(f) ? "#contact" : /^s[nd]$/.test(f) ? "#services" : /^r[nst]$/.test(f) ? "#reviews" : f === "photoFiles" ? "#work,#gallery,#about" : "";
+function lpFit(f) {
+  const box = $("#lpBox"), W = LP.dev === "mobile" ? 390 : 1280, s = box.clientWidth / W;
+  f.style.width = W + "px"; f.style.height = Math.ceil(box.clientHeight / s) + "px"; f.style.transform = `scale(${s})`;
+}
+function lpScroll(w, spot, smooth) {
+  try {
+    const el = spot && w.document.querySelector(spot);
+    w.scrollTo({ top: el ? el.getBoundingClientRect().top + w.scrollY - 10 : 0, behavior: smooth ? "smooth" : "auto" });
+  } catch (e) {}
+}
+function livePreview(now) {
+  clearTimeout(LP.t);
+  if (!liveOn()) return;
+  $("#lpDot").classList.add("busy");
+  LP.t = setTimeout(renderLive, now ? 0 : 600);
+}
+async function renderLive() {
+  if (!liveOn()) return;
+  try { await loadDemo(); } catch (e) { return; }
+  const html = buildPage(true) + LP.dev;
+  if (html === LP.html && LP.cur) { $("#lpDot").classList.remove("busy"); return; }
+  LP.html = html;
+  const old = LP.cur, seq = ++LP.seq;
+  // same size as before: keep the reader's spot; new size / first load: go to the part being edited
+  let y = -1; try { if (old && old.dataset.dev === LP.dev) y = old.contentWindow.scrollY; } catch (e) {}
+  const f = document.createElement("iframe");
+  f.title = "Live preview"; f.tabIndex = -1; f.style.opacity = "0"; f.dataset.dev = LP.dev;
+  lpFit(f); $("#lpBox").appendChild(f);
+  f.onload = () => {
+    if (seq !== LP.seq) { f.remove(); return; }
+    const w = f.contentWindow, put = () => { if (y >= 0) { try { w.scrollTo(0, y); } catch (e) {} } else lpScroll(w, LP.spot); };
+    put(); setTimeout(put, 120);
+    setTimeout(() => {
+      if (seq !== LP.seq) { f.remove(); return; }
+      f.style.opacity = "1"; LP.cur = f;
+      $$("#lpBox > :not(:last-child)").forEach(x => setTimeout(() => x.remove(), 260));
+      $("#lpDot").classList.remove("busy");
+    }, 180);
+  };
+  f.srcdoc = html.slice(0, -LP.dev.length);
+}
+document.addEventListener("focusin", e => {
+  const el = e.target; if (!el.closest || !el.closest("#p1 .edit-form")) return;
+  const f = ["sn", "sd", "rn", "rs", "rt"].find(k => el.dataset[k] !== undefined) || el.id.replace(/^f_/, "");
+  const spot = SPOT_OF(f);
+  if (spot === LP.spot) return;
+  LP.spot = spot;
+  if (LP.cur && LP.cur.dataset.dev === LP.dev) lpScroll(LP.cur.contentWindow, spot);
+});
+$$("[data-lp]").forEach(b => b.onclick = () => { LP.dev = b.dataset.lp; $$("[data-lp]").forEach(x => x.classList.toggle("on", x === b)); livePreview(true); });
+$("#lpFull").onclick = () => { const w = open(URL.createObjectURL(new Blob([buildPage()], { type: "text/html" })), "_blank"); if (!w) alert("Please allow pop-ups to open the full preview."); };
+addEventListener("resize", () => { clearTimeout(LP.rz); LP.rz = setTimeout(() => { if (liveOn()) { if (LP.cur) lpFit(LP.cur); else livePreview(true); } }, 150); });
 $("#openFull").onclick = () => { const w = open(URL.createObjectURL(new Blob([lastPage], { type: "text/html" })), "_blank"); if (!w) alert("Please allow pop-ups to open the full preview."); };
 
 /* ---------- step 4: payment ---------- */
@@ -637,6 +758,8 @@ $("#sendOrder").onclick = () => {
   const order = { v: 1, plan: state.plan, cat: state.cat, style: styleFor(state.cat) };
   FIELDS.forEach(f => order[f] = state[f] || "");
   order.services = state.services;
+  const revs = (state.reviews || []).filter(r => r[0] && r[2]);
+  if (revs.length) order.reviews = state.reviews;
   const up = mediaFor(false);   // only uploaded photo links travel with the order
   if (up.logo) order.logo = up.logo;
   if (up.photos.length) order.photos = up.photos;
@@ -672,6 +795,8 @@ async function go(n) {
   if (n === 3) { renderPayment(); logLead("reached payment"); }
   maxStep = Math.max(maxStep, Math.min(n, 3));
   $$(".panel").forEach((p, i) => p.classList.toggle("on", i === n));
+  document.body.classList.toggle("live", n === 1);
+  if (n === 1) { LP.html = ""; livePreview(true); }
   $$("#steps button").forEach((b, i) => { b.classList.toggle("on", i === n); b.classList.toggle("done", i < n); b.disabled = i > maxStep; });
   scrollTo({ top: 0, behavior: "smooth" });
 }
